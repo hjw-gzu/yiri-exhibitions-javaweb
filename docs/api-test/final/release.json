@@ -1,11 +1,11 @@
 {
-  "tag": "v1.0.1",
+  "tag": "v1.0.2",
   "applicationVersion": "1.0.0",
   "java": 21,
   "build": "Maven package / Vue production",
   "unitTests": 28,
   "openapiOperations": 58,
-  "jarSha256": "0aad19332bb0281ff88aab493b960d969fc5c10c61fd5c529d5793185d847748",
+  "jarSha256": "d0c4bb9c6685f44476ed233fcffa38070c2391a6bfb5990e5d72ffeeea00f1c0",
   "frontEndDistSha256": {
     "frontend/dist/index.html": "1fbe80ac6819c9cf6eba75310eb9d9795641fcc39cb997405ef655633c78fe09",
     "frontend/dist/art/city.svg": "79e83bfea95f239648022b16eab3e360c8bf7d8a2e25820a1e00aad758b71443",
@@ -18,9 +18,9 @@
     "frontend/dist/prototype/prototype.js": "0cbf3c36d1e449ea23d58d46028261af7a291b677a9ad5533505a1cf3cfac090"
   },
   "materialSha256": {
-    "课程设计报告.docx": "12b7f5378294c362d61c438e5067ffd999c0a2e50d432b0ad070122c2211a5b9",
-    "项目演示.pptx": "417da6802b6daae020e34e383af2c7e99499ec37009df2152eef2fe78774c5f6",
-    "运行演示.mp4": "709e97ff98253eeabe040861433e62e86486a24ebda85b650101c6efa04b3f76"
+    "课程设计报告.docx": "d4727a95177d6d768f7ab8edb7067722d8469f840bec11b294c6b6eb7cddd948",
+    "项目演示.pptx": "fa05c4731e9228e81682a989a0aebf6815a779b55ecca14767e9c5fb4d6c7aa2",
+    "运行演示.mp4": "b797bfdea27e11869b55a5a0ce777c5df2b2d734cc0db537c3d46032085b2739"
   },
   "wordPages": 13,
   "pptSlides": 9,

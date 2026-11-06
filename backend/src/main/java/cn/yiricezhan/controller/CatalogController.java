@@ -5,6 +5,7 @@ import cn.yiricezhan.service.CatalogService;
 import cn.yiricezhan.vo.Views;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 import jakarta.validation.constraints.*;
 
@@ -29,6 +30,8 @@ public class CatalogController {
 
     @GetMapping("/health")
     @Operation(summary = "健康与数据库连通探针")
+    @ApiResponse(responseCode = "200", description = "数据库可用，状态 UP", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "503", description = "数据库不可用，状态 DOWN", useReturnTypeSchema = true)
     public ResponseEntity<Result<Views.Health>> health() {
         boolean healthy = catalog.healthy();
         return ResponseEntity.status(healthy ? 200 : 503)

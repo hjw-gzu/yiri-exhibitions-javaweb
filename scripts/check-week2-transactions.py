@@ -57,6 +57,9 @@ def run():
         l=post('/loans','p',dict(exhibitionId=e,exhibitId=p,entryDate=s['entryDate'],returnDueDate=s['returnDueDate']))['id']
         command(l,'decisions','c',dict(decision='APPROVE',reason='策展确认'));return l
     one,two,other=approved(a,pieces[0]),approved(a,pieces[1]),approved(b,pieces[2])
+    initial_log = sql(f"SELECT COUNT(*) FROM state_change_log WHERE loan_id IN ({int(one)},{int(two)},{int(other)}) "
+                      "AND to_status='SUBMITTED' AND actor_id IS NOT NULL AND occurred_at IS NOT NULL AND TRIM(remark)<>''")
+    proof('未填申请备注时仍有提交人、操作时间与业务说明', int(initial_log), 3)
     def item(l,s):return dict(loanId=l,slotId=s,labelText='折页练习 / 铅笔与纸')
     def layout(e,items,status=200,code=None):
         old=get(f'/exhibitions/{e}/layout')

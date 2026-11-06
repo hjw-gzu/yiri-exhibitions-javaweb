@@ -8,7 +8,7 @@
 | 构建与接口 | Maven package 成功，28 项单元测试通过；Vue 生产构建成功；最终 JAR 启动并导出 58 个操作。[OpenAPI](api-doc/openapi-1.0.0.json) |
 | 认证和数据隔离 | Newman 60 个请求、196 项断言通过。含注册、登录、失效令牌、角色与单据归属。[集合](api-test/week1.postman_collection.json) · [结果](api-test/final/auth-newman.json) |
 | 业务接口 | Newman 133 个请求、266 项断言通过，含正常、异常及拒绝场景。[集合](api-test/final/business.postman_collection.json) · [结果](api-test/final/newman.json) |
-| HTTP 场景与事务 | 151 项 HTTP 检查，14 项并发与数据库故障注入检查通过。[HTTP](api-test/final/http.json) · [数据库](api-test/final/transactions.json) |
+| HTTP 场景与事务 | 151 项 HTTP 检查，15 项状态日志、并发与数据库故障注入检查通过。[HTTP](api-test/final/http.json) · [数据库](api-test/final/transactions.json) |
 | 桌面与手机 | 桌面异常流 20 项、28 次业务写请求；390 像素宽度正常流 19 项、22 次业务写请求，均从 Vue 界面触发。含跨角色操作、旧布局 409、双图读取、越权拒绝与单展统计。[桌面](api-test/week3-browser-incident.json) · [手机](api-test/week3-browser-normal.json) |
 | 账号管理与历史记录 | 按停用账号名查询，从页面启用并恢复停用；归还后仍可展开带展签的历史分配。[记录](api-test/final/history-admin.json) |
 | 文件校验 | PNG、JPEG、WebP 均上传成功；伪装图片、空文件及超过 10 MiB 限制的文件均以 400 拒绝。[结果](api-test/final/files.json) |
@@ -28,6 +28,10 @@
 
 ## 冻结与解压复验
 
-后端接口版本 1.0.0，提交标签 v1.0.1。本次交付检查发现快速切换页面时本地预览可能向已断开的连接发送图片。修复后专门验证了请求取消后的下一次健康请求，并从解压目录运行 JAR 和前端成品，在全新种子数据库登录、打开布展图、刷新深链接。两次统计回归应在其他测试停止写入同一隔离库后运行，避免其他用例改变分页与聚合的对照样本。
+后端接口版本 1.0.0，上一个提交标签 v1.0.1。本次交付检查发现快速切换页面时本地预览可能向已断开的连接发送图片。修复后专门验证了请求取消后的下一次健康请求，并从解压目录运行 JAR 和前端成品，在全新种子数据库登录、打开布展图、刷新深链接。两次统计回归应在其他测试停止写入同一隔离库后运行，避免其他用例改变分页与聚合的对照样本。
 
 复跑预览中断专项：在完整发布包根目录执行 `node --test scripts/preview-local.test.cjs`；生产模板保留原请求 Host 与端口，登录与读取私有记录使用同源接口。
+
+## v1.0.2 提交核对
+
+个人评分与 4.1—4.9 条逐项判定见[逐条验收](逐条验收.md)。补齐 data.sql 同名种子，纠正注册及健康探针文档，补全空申请备注的日志。完整运行包使用重新构建的 JAR 和前端，接口版本仍为 1.0.0。

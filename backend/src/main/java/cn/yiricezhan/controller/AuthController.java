@@ -9,7 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 
 import jakarta.validation.Valid;
 
-import org.springframework.http.*;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -22,10 +22,10 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "注册作品提供者")
-    public ResponseEntity<Result<Views.User>> register(
-            @Valid @RequestBody Requests.Register request) {
-        return ResponseEntity.status(201).body(Result.ok(auth.register(request)));
+    public Result<Views.User> register(@Valid @RequestBody Requests.Register request) {
+        return Result.ok(auth.register(request));
     }
 
     @PostMapping("/login")

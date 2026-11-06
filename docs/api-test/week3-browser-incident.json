@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-06T10:19:08.744Z",
+  "startedAt": "2026-11-06T14:30:31.952Z",
   "flow": "incident",
   "checks": [
     "管理员从页面维护场地与三个真实展位",
@@ -19,8 +19,8 @@
     "管理员可检索用户及权限状态",
     "视口无整页横向溢出 /workspace",
     "视口无整页横向溢出 /studio",
-    "视口无整页横向溢出 /loans/79",
-    "视口无整页横向溢出 /loans/79",
+    "视口无整页横向溢出 /loans/55",
+    "视口无整页横向溢出 /loans/55",
     "所有角色浏览器无未捕获脚本异常"
   ],
   "pageErrors": [],
@@ -33,19 +33,19 @@
     },
     {
       "method": "POST",
-      "path": "/venues/26/slots",
+      "path": "/venues/15/slots",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/venues/26/slots",
+      "path": "/venues/15/slots",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/venues/26/slots",
+      "path": "/venues/15/slots",
       "status": 200,
       "code": "OK"
     },
@@ -57,13 +57,13 @@
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/44/members",
+      "path": "/exhibitions/23/members",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/44/transitions",
+      "path": "/exhibitions/23/transitions",
       "status": 200,
       "code": "OK"
     },
@@ -87,115 +87,115 @@
     },
     {
       "method": "POST",
-      "path": "/loans/79/decisions",
+      "path": "/loans/55/decisions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/44/layout",
+      "path": "/exhibitions/23/layout",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/44/layout",
+      "path": "/exhibitions/23/layout",
       "status": 409,
       "code": "VERSION_CONFLICT"
     },
     {
       "method": "POST",
-      "path": "/loans/79/receipts",
+      "path": "/loans/55/receipts",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/79/installations",
+      "path": "/loans/55/installations",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/44/transitions",
+      "path": "/exhibitions/23/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/44/transitions",
+      "path": "/exhibitions/23/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/44/transitions",
+      "path": "/exhibitions/23/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/79/incidents",
+      "path": "/loans/55/incidents",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/30/records",
+      "path": "/incidents/20/records",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/30/records",
+      "path": "/incidents/20/records",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/30/reviews",
+      "path": "/incidents/20/reviews",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/30/records",
+      "path": "/incidents/20/records",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/30/reviews",
+      "path": "/incidents/20/reviews",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/79/removals",
+      "path": "/loans/55/removals",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/44/transitions",
+      "path": "/exhibitions/23/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/79/return-handovers",
+      "path": "/loans/55/return-handovers",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/79/return-confirmations",
+      "path": "/loans/55/return-confirmations",
       "status": 200,
       "code": "OK"
     }
   ],
-  "showId": "44",
-  "loanId": "79",
+  "showId": "23",
+  "loanId": "55",
   "passed": true,
-  "finishedAt": "2026-11-06T10:19:52.192Z"
+  "finishedAt": "2026-11-06T14:31:17.167Z"
 }

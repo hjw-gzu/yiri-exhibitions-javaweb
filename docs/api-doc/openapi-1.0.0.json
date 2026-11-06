@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:18090",
+      "url": "http://localhost:8080",
       "description": "Generated server url"
     }
   ],
@@ -1598,8 +1598,8 @@
           "required": true
         },
         "responses": {
-          "200": {
-            "description": "OK",
+          "201": {
+            "description": "Created",
             "content": {
               "*/*": {
                 "schema": {
@@ -2784,7 +2784,17 @@
         "operationId": "health",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "数据库可用，状态 UP",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultHealth"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "数据库不可用，状态 DOWN",
             "content": {
               "*/*": {
                 "schema": {

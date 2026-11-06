@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-06T10:24:00.748Z",
+  "at": "2026-11-06T14:29:56.889Z",
   "profile": "prod",
   "server": "Nginx serving frontend/dist and proxying to the release JAR",
   "health": {

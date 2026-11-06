@@ -45,8 +45,9 @@ public class LoanService {
         db.submit(
                 code("LN"), show.id(), piece.id(), user(), d.entryDate(), d.returnDueDate(), note);
         long id = db.lastId();
-        rules.process(key, id, "SUBMIT", null, null, null, note);
-        rules.audit("LOAN", id, null, "SUBMITTED", note);
+        String logNote = note.isBlank() ? "作品提供者提交借展申请" : note;
+        rules.process(key, id, "SUBMIT", null, null, null, logNote);
+        rules.audit("LOAN", id, null, "SUBMITTED", logNote);
         return db.getLoan(id);
     }
 

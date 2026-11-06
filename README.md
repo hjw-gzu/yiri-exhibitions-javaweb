@@ -2,13 +2,13 @@
 
 软工2401班 · 黄静雯 · Java Web 后端开发技术个人课程设计。一个面向书店、画廊和社区文化空间的城市微展览平台。
 
-**先打开[最终验收指南](最终验收指南.md)。** 页面提供公开展览、二维布展图、四角色工作台和实物交接档案。后端提供 58 个 REST 操作，正常借展有七个状态，支持损伤复核、档期冲突与事务回滚。
+**先看[个人作业 32 条逐项验收](docs/逐条验收.md)或[老师验收指南](最终验收指南.md)。** 页面提供公开展览、二维布展图、四角色工作台和实物交接档案。后端提供 58 个 REST 操作，正常借展有七个状态，支持损伤复核、档期冲突与事务回滚。
 
 ## 本机和换电脑运行
 
 本机成品入口为 [正式页面](http://127.0.0.1:18086/)，开发环境可以查看 [Knife4j](http://127.0.0.1:18088/doc.html)。这两个地址只指向正在使用的这台电脑。
 
-换电脑时先解压完整发布包，并在新的 MySQL 8 空库中依次执行 `database/schema.sql`、`database/seed.sql`。仓库使用 MySQL 8.0.16+ 的 CHECK 约束。准备 Java 21 与 Node.js 后，按[本地启动文档](docs/local-startup.md)注入 DB_URL、DB_USERNAME、DB_PASSWORD、JWT_SECRET；密钥应为独立生成的随机值。保留 backend/storage 下的演示图片。以下命令从项目根目录运行。
+换电脑时先解压完整发布包，并在新的 MySQL 8 空库中依次执行 `database/schema.sql`、`database/seed.sql`。评分截图中的 `data.sql` 与 `seed.sql` 是同一份初始数据，二选一执行。仓库使用 MySQL 8.0.16+ 的 CHECK 约束。准备 Java 21 与 Node.js 后，按[本地启动文档](docs/local-startup.md)注入 DB_URL、DB_USERNAME、DB_PASSWORD、JWT_SECRET；密钥应为独立生成的随机值。保留 backend/storage 下的演示图片。以下命令从项目根目录运行。
 
 ```powershell
 $env:FILE_STORAGE_ROOT=(Resolve-Path backend/storage).Path
@@ -32,4 +32,4 @@ java -jar backend/target/exhibition-backend-1.0.0.jar
 
 登录演示账号为 `demo_provider`（提供者）、`demo_curator`（策展人）、`demo_staff`（现场）、`demo_admin`（管理）。本地演示口令均为 `Cezhan2026!`。只在演示数据环境中使用这些账号。
 
-最终源码与报告、PPT、视频随 Git 标签 `v1.0.1` 保存，构建产物与版本校验文件随 ZIP 交付。生产模式已在本机用 Nginx、JAR、MySQL 联调。国内公网与容器实机验证的条件见部署说明。
+最终源码与报告、PPT、视频随 Git 标签 `v1.0.2` 保存，构建产物与版本校验文件随 ZIP 交付。生产模式已在本机用 Nginx、JAR、MySQL 联调。国内公网与容器实机验证的条件见部署说明。

@@ -1,0 +1,69 @@
+{
+  "verifiedAt": "2026-11-06T22:21:30.723160+08:00",
+  "scope": "独立源码编译、空库初始化、四角色 API 与故障注入；正式构建和解压验收另见 release.json 及交付说明。",
+  "database": {
+    "mysql": "8.0.45",
+    "freshDatabase": "yiri_w3_20261106_222130_786019",
+    "counts": {
+      "artwork": 20,
+      "attachment": 81,
+      "display_slot": 100,
+      "exhibit": 40,
+      "exhibition": 10,
+      "exhibition_member": 10,
+      "handover_record": 38,
+      "incident": 13,
+      "incident_record": 49,
+      "layout_assignment": 33,
+      "loan_order": 40,
+      "processing_record": 163,
+      "resource_reservation": 748,
+      "state_change_log": 320,
+      "sys_user": 12,
+      "venue": 10
+    },
+    "rowsTotal": 1687,
+    "constraintChecks": 32,
+    "failedChecks": 0,
+    "foreignKeys": 52,
+    "secondaryIndexes": 81,
+    "seedAndDataSHA256": "c15b4d60777a1926d81eee40387fd8cc9f1f3217a4fa1041af3db4824a6581e9"
+  },
+  "api": {
+    "operations": 58,
+    "knife4j": 200,
+    "healthHTTP": 200,
+    "validRegistrationHTTP": 201,
+    "invalidRegistrationHTTP": 400,
+    "documentedSuccessAndProbeStatuses": {
+      "/api/auth/register": [
+        "201"
+      ],
+      "/api/health": [
+        "200",
+        "503"
+      ]
+    },
+    "unavailableDatabaseHTTP": 503,
+    "productionDocsHTTP": 404
+  },
+  "regression": {
+    "authRequests": 60,
+    "authAssertions": 196,
+    "authFailed": 0,
+    "HTTPChecks": 151,
+    "transactionChecks": 15,
+    "failed": 0
+  },
+  "logReview": "本次测试日志不含数据库口令、JWT 密钥、演示密码或 JWT 字符串",
+  "unit": {
+    "tests": 28,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "stateLog": {
+    "recordsChecked": 418,
+    "missingActorTimeOrRemark": 0
+  }
+}

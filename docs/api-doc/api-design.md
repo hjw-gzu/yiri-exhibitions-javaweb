@@ -1,6 +1,6 @@
 # 一日策展接口设计
 
-版本 v0.2。2026-11-06，A01—A58 已与运行 JAR 逐项核对。当前字段、返回形状及认证声明以 [实际 OpenAPI](openapi-week2.json) 为准。
+对照接口版本 1.0.0。A01—A58 的路径与数据模型见[冻结版本 OpenAPI](openapi-1.0.0.json)。本次运行导出及[实测记录](../api-test/final/submission-audit.json)均将注册成功标为 201，探针标出 200 与数据库不可用时的 503。
 
 依据：`../requirements.md`、`../database-design.md`、`../course-requirements-checklist.md`。表名与约束以数据库设计和 `database/schema.sql` 为准；接口使用驼峰 DTO/VO，不直接返回 Entity。
 
@@ -13,7 +13,7 @@
 - 基路径 `/api`；JSON 使用 UTF-8，文件上传使用 multipart/form-data。
 - 数据库 BIGINT 标识在 JSON 中统一作为十进制字符串，避免浏览器大整数精度丢失；示例 `"42"`。尺寸为毫米整数，宽高必须大于 0；布展不旋转。
 - 日期为 `YYYY-MM-DD`，按北京时间自然日、首尾日均占用；时间戳为带时区 ISO 8601，例如 `2026-11-05T14:00:00+08:00`。
-- 成功读写 HTTP 200，新建资源 HTTP 201；返回 `Result<T>`，健康接口也使用 `Result<HealthVO>`。文件内容接口成功时返回二进制及正确 Content-Type，失败仍返回 JSON Result。
+- 公开注册成功返回 HTTP 201，其他业务创建与读写成功返回 HTTP 200；返回 `Result<T>`，健康接口也使用 `Result<HealthVO>`。文件内容接口成功时返回二进制及正确 Content-Type，失败仍返回 JSON Result。
 - 分页参数：`page=1`、`pageSize=10`；page≥1，pageSize∈[1,100]。超范围返回 400，超出最后一页返回空 records 和真实 total。排序仅允许明确字段，默认 `createdAt DESC,id DESC`。
 - 所有 DTO 使用 `@Valid`；状态枚举、尺寸、日期顺序、备注长度和附件数量均校验。未知敏感字段如 role、ownerId、actorId 不接受为业务输入；注册出现 role 字段返回 400。
 - 普通创建/修改 DTO 的字符串长度上限与数据库字段保持一致；错误 details 可返回字段名及说明，不回显密码、Token 或内部 SQL。

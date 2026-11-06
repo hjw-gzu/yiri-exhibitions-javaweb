@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-06T10:19:08.728Z",
+  "startedAt": "2026-11-06T14:30:31.952Z",
   "flow": "normal",
   "checks": [
     "管理员从页面维护场地与三个真实展位",
@@ -18,8 +18,8 @@
     "管理员可检索用户及权限状态",
     "视口无整页横向溢出 /workspace",
     "视口无整页横向溢出 /studio",
-    "视口无整页横向溢出 /loans/78",
-    "视口无整页横向溢出 /loans/78",
+    "视口无整页横向溢出 /loans/56",
+    "视口无整页横向溢出 /loans/56",
     "所有角色浏览器无未捕获脚本异常"
   ],
   "pageErrors": [],
@@ -32,19 +32,19 @@
     },
     {
       "method": "POST",
-      "path": "/venues/25/slots",
+      "path": "/venues/14/slots",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/venues/25/slots",
+      "path": "/venues/14/slots",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/venues/25/slots",
+      "path": "/venues/14/slots",
       "status": 200,
       "code": "OK"
     },
@@ -56,13 +56,13 @@
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/43/members",
+      "path": "/exhibitions/22/members",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/43/transitions",
+      "path": "/exhibitions/22/transitions",
       "status": 200,
       "code": "OK"
     },
@@ -86,79 +86,79 @@
     },
     {
       "method": "POST",
-      "path": "/loans/78/decisions",
+      "path": "/loans/56/decisions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/43/layout",
+      "path": "/exhibitions/22/layout",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/43/layout",
+      "path": "/exhibitions/22/layout",
       "status": 409,
       "code": "VERSION_CONFLICT"
     },
     {
       "method": "POST",
-      "path": "/loans/78/receipts",
+      "path": "/loans/56/receipts",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/78/installations",
+      "path": "/loans/56/installations",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/43/transitions",
+      "path": "/exhibitions/22/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/43/transitions",
+      "path": "/exhibitions/22/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/43/transitions",
+      "path": "/exhibitions/22/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/78/removals",
+      "path": "/loans/56/removals",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/43/transitions",
+      "path": "/exhibitions/22/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/78/return-handovers",
+      "path": "/loans/56/return-handovers",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/78/return-confirmations",
+      "path": "/loans/56/return-confirmations",
       "status": 200,
       "code": "OK"
     }
   ],
-  "showId": "43",
-  "loanId": "78",
+  "showId": "22",
+  "loanId": "56",
   "passed": true,
-  "finishedAt": "2026-11-06T10:19:47.288Z"
+  "finishedAt": "2026-11-06T14:31:16.032Z"
 }

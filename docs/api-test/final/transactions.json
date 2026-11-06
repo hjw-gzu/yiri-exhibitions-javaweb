@@ -1,6 +1,12 @@
 {
-  "at": "2026-11-06T18:18:36.028968+08:00",
+  "at": "2026-11-06T22:21:54.386820+08:00",
   "checks": [
+    {
+      "name": "未填申请备注时仍有提交人、操作时间与业务说明",
+      "actual": 3,
+      "expected": 3,
+      "passed": true
+    },
     {
       "name": "不同展览同时占同一展位",
       "actual": [
@@ -28,23 +34,23 @@
     {
       "name": "布局第二项冲突，旧分配、展签与版本全部恢复",
       "actual": {
-        "layoutVersion": 2,
+        "layoutVersion": 1,
         "items": [
           {
-            "id": "61",
-            "loanId": "74",
-            "slotId": "141",
+            "id": "39",
+            "loanId": "47",
+            "slotId": "105",
             "labelText": "折页练习 / 铅笔与纸"
           },
           {
-            "id": "62",
-            "loanId": "75",
-            "slotId": "142",
+            "id": "40",
+            "loanId": "48",
+            "slotId": "106",
             "labelText": "折页练习 / 铅笔与纸"
           }
         ],
         "venue": {
-          "id": "24",
+          "id": "12",
           "name": "折页展厅",
           "city": "杭州",
           "address": "季风巷",
@@ -56,10 +62,10 @@
         },
         "objects": [
           {
-            "loanId": "74",
-            "orderNo": "LN-5d9f8271f6bf4b91830622166fc7c36d",
+            "loanId": "47",
+            "orderNo": "LN-c336c578fdc143a89aa713a46ab95907",
             "title": "折页练习",
-            "code": "TX7b761aa72d0",
+            "code": "TXfbe50598590",
             "status": "APPROVED",
             "conditionStatus": "NORMAL",
             "widthMm": 250,
@@ -75,10 +81,10 @@
             "incidentOpen": false
           },
           {
-            "loanId": "75",
-            "orderNo": "LN-16a3e1e4f72e4c4d9eed25500b0e1006",
+            "loanId": "48",
+            "orderNo": "LN-f8fba672c5584f79b13a0c73e871263b",
             "title": "折页练习",
-            "code": "TX7b761aa72d1",
+            "code": "TXfbe50598591",
             "status": "APPROVED",
             "conditionStatus": "NORMAL",
             "widthMm": 250,
@@ -94,37 +100,26 @@
             "incidentOpen": false
           }
         ],
-        "history": [
-          {
-            "id": "60",
-            "title": "折页练习",
-            "slotCode": "S0",
-            "labelText": "折页练习 / 铅笔与纸",
-            "planVersion": 1,
-            "assignedAt": "2026-11-06T18:18:33.195",
-            "releasedAt": "2026-11-06T18:18:33.301",
-            "releaseReason": "策展方案调整"
-          }
-        ]
+        "history": []
       },
       "expected": {
-        "layoutVersion": 2,
+        "layoutVersion": 1,
         "items": [
           {
-            "id": "61",
-            "loanId": "74",
-            "slotId": "141",
+            "id": "39",
+            "loanId": "47",
+            "slotId": "105",
             "labelText": "折页练习 / 铅笔与纸"
           },
           {
-            "id": "62",
-            "loanId": "75",
-            "slotId": "142",
+            "id": "40",
+            "loanId": "48",
+            "slotId": "106",
             "labelText": "折页练习 / 铅笔与纸"
           }
         ],
         "venue": {
-          "id": "24",
+          "id": "12",
           "name": "折页展厅",
           "city": "杭州",
           "address": "季风巷",
@@ -136,10 +131,10 @@
         },
         "objects": [
           {
-            "loanId": "74",
-            "orderNo": "LN-5d9f8271f6bf4b91830622166fc7c36d",
+            "loanId": "47",
+            "orderNo": "LN-c336c578fdc143a89aa713a46ab95907",
             "title": "折页练习",
-            "code": "TX7b761aa72d0",
+            "code": "TXfbe50598590",
             "status": "APPROVED",
             "conditionStatus": "NORMAL",
             "widthMm": 250,
@@ -155,10 +150,10 @@
             "incidentOpen": false
           },
           {
-            "loanId": "75",
-            "orderNo": "LN-16a3e1e4f72e4c4d9eed25500b0e1006",
+            "loanId": "48",
+            "orderNo": "LN-f8fba672c5584f79b13a0c73e871263b",
             "title": "折页练习",
-            "code": "TX7b761aa72d1",
+            "code": "TXfbe50598591",
             "status": "APPROVED",
             "conditionStatus": "NORMAL",
             "widthMm": 250,
@@ -174,18 +169,7 @@
             "incidentOpen": false
           }
         ],
-        "history": [
-          {
-            "id": "60",
-            "title": "折页练习",
-            "slotCode": "S0",
-            "labelText": "折页练习 / 铅笔与纸",
-            "planVersion": 1,
-            "assignedAt": "2026-11-06T18:18:33.195",
-            "releasedAt": "2026-11-06T18:18:33.301",
-            "releaseReason": "策展方案调整"
-          }
-        ]
+        "history": []
       },
       "passed": true
     },
@@ -223,8 +207,8 @@
     },
     {
       "name": "物主确认失败后交接、版本、保管关系整体回滚",
-      "actual": "RETURN_PENDING/7/0/74/3",
-      "expected": "RETURN_PENDING/7/0/74/3",
+      "actual": "RETURN_PENDING/7/0/47/3",
+      "expected": "RETURN_PENDING/7/0/47/3",
       "passed": true
     },
     {
@@ -241,14 +225,14 @@
     },
     {
       "name": "竞争后只有一种终态",
-      "actual": "EXCEPTION/1",
-      "expected": "EXCEPTION/1",
+      "actual": "RETURNED/0",
+      "expected": "RETURNED/0",
       "passed": true
     },
     {
       "name": "展览结束仍持有实物，下一场不能接收",
-      "actual": "76",
-      "expected": "76",
+      "actual": "49",
+      "expected": "49",
       "passed": true
     },
     {
@@ -320,7 +304,7 @@
     {
       "name": "专项展位",
       "method": "POST",
-      "path": "/venues/24/slots",
+      "path": "/venues/12/slots",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -328,7 +312,7 @@
     {
       "name": "专项展位",
       "method": "POST",
-      "path": "/venues/24/slots",
+      "path": "/venues/12/slots",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -336,7 +320,7 @@
     {
       "name": "专项展位",
       "method": "POST",
-      "path": "/venues/24/slots",
+      "path": "/venues/12/slots",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -392,23 +376,23 @@
     {
       "name": "配置成员",
       "method": "PUT",
-      "path": "/exhibitions/40/members",
+      "path": "/exhibitions/16/members",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/40/transitions",
+      "name": "专项 /exhibitions/16/transitions",
       "method": "POST",
-      "path": "/exhibitions/40/transitions",
+      "path": "/exhibitions/16/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -432,31 +416,31 @@
     {
       "name": "配置成员",
       "method": "PUT",
-      "path": "/exhibitions/41/members",
+      "path": "/exhibitions/17/members",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/41",
+      "name": "读取 /exhibitions/17",
       "method": "GET",
-      "path": "/exhibitions/41",
+      "path": "/exhibitions/17",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/41/transitions",
+      "name": "专项 /exhibitions/17/transitions",
       "method": "POST",
-      "path": "/exhibitions/41/transitions",
+      "path": "/exhibitions/17/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -470,25 +454,25 @@
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/74/decisions",
+      "name": "专项 /loans/47/decisions",
       "method": "POST",
-      "path": "/loans/74/decisions",
+      "path": "/loans/47/decisions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -502,25 +486,25 @@
       "passed": true
     },
     {
-      "name": "读取 /loans/75",
+      "name": "读取 /loans/48",
       "method": "GET",
-      "path": "/loans/75",
+      "path": "/loans/48",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/75/decisions",
+      "name": "专项 /loans/48/decisions",
       "method": "POST",
-      "path": "/loans/75/decisions",
+      "path": "/loans/48/decisions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/41",
+      "name": "读取 /exhibitions/17",
       "method": "GET",
-      "path": "/exhibitions/41",
+      "path": "/exhibitions/17",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -534,41 +518,41 @@
       "passed": true
     },
     {
-      "name": "读取 /loans/76",
+      "name": "读取 /loans/49",
       "method": "GET",
-      "path": "/loans/76",
+      "path": "/loans/49",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/76/decisions",
+      "name": "专项 /loans/49/decisions",
       "method": "POST",
-      "path": "/loans/76/decisions",
+      "path": "/loans/49/decisions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40/layout",
+      "name": "读取 /exhibitions/16/layout",
       "method": "GET",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/41/layout",
+      "name": "读取 /exhibitions/17/layout",
       "method": "GET",
-      "path": "/exhibitions/41/layout",
+      "path": "/exhibitions/17/layout",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40/layout",
+      "name": "读取 /exhibitions/16/layout",
       "method": "GET",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -576,15 +560,15 @@
     {
       "name": "布局替换",
       "method": "PUT",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/41/layout",
+      "name": "读取 /exhibitions/17/layout",
       "method": "GET",
-      "path": "/exhibitions/41/layout",
+      "path": "/exhibitions/17/layout",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -592,23 +576,23 @@
     {
       "name": "布局替换",
       "method": "PUT",
-      "path": "/exhibitions/41/layout",
+      "path": "/exhibitions/17/layout",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40/layout",
+      "name": "读取 /exhibitions/16/layout",
       "method": "GET",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40/layout",
+      "name": "读取 /exhibitions/16/layout",
       "method": "GET",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -616,255 +600,255 @@
     {
       "name": "布局替换",
       "method": "PUT",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 409,
       "code": "RESOURCE_CONFLICT",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40/layout",
+      "name": "读取 /exhibitions/16/layout",
       "method": "GET",
-      "path": "/exhibitions/40/layout",
+      "path": "/exhibitions/16/layout",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/74/receipts",
+      "name": "专项 /loans/47/receipts",
       "method": "POST",
-      "path": "/loans/74/receipts",
+      "path": "/loans/47/receipts",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/74/installations",
+      "name": "专项 /loans/47/installations",
       "method": "POST",
-      "path": "/loans/74/installations",
+      "path": "/loans/47/installations",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/75",
+      "name": "读取 /loans/48",
       "method": "GET",
-      "path": "/loans/75",
+      "path": "/loans/48",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/75/receipts",
+      "name": "专项 /loans/48/receipts",
       "method": "POST",
-      "path": "/loans/75/receipts",
+      "path": "/loans/48/receipts",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/75",
+      "name": "读取 /loans/48",
       "method": "GET",
-      "path": "/loans/75",
+      "path": "/loans/48",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/75/installations",
+      "name": "专项 /loans/48/installations",
       "method": "POST",
-      "path": "/loans/75/installations",
+      "path": "/loans/48/installations",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/40/transitions",
+      "name": "专项 /exhibitions/16/transitions",
       "method": "POST",
-      "path": "/exhibitions/40/transitions",
+      "path": "/exhibitions/16/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/75",
+      "name": "读取 /loans/48",
       "method": "GET",
-      "path": "/loans/75",
+      "path": "/loans/48",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/40/transitions",
+      "name": "专项 /exhibitions/16/transitions",
       "method": "POST",
-      "path": "/exhibitions/40/transitions",
+      "path": "/exhibitions/16/transitions",
       "http": 500,
       "code": "SYSTEM_ERROR",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/75",
+      "name": "读取 /loans/48",
       "method": "GET",
-      "path": "/loans/75",
+      "path": "/loans/48",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/75",
+      "name": "读取 /loans/48",
       "method": "GET",
-      "path": "/loans/75",
+      "path": "/loans/48",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/40/transitions",
+      "name": "专项 /exhibitions/16/transitions",
       "method": "POST",
-      "path": "/exhibitions/40/transitions",
+      "path": "/exhibitions/16/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/40",
+      "name": "读取 /exhibitions/16",
       "method": "GET",
-      "path": "/exhibitions/40",
+      "path": "/exhibitions/16",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/40/transitions",
+      "name": "专项 /exhibitions/16/transitions",
       "method": "POST",
-      "path": "/exhibitions/40/transitions",
+      "path": "/exhibitions/16/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/74/removals",
+      "name": "专项 /loans/47/removals",
       "method": "POST",
-      "path": "/loans/74/removals",
+      "path": "/loans/47/removals",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/74/return-handovers",
+      "name": "专项 /loans/47/return-handovers",
       "method": "POST",
-      "path": "/loans/74/return-handovers",
+      "path": "/loans/47/return-handovers",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/74/return-confirmations",
+      "name": "专项 /loans/47/return-confirmations",
       "method": "POST",
-      "path": "/loans/74/return-confirmations",
+      "path": "/loans/47/return-confirmations",
       "http": 500,
       "code": "SYSTEM_ERROR",
       "passed": true
     },
     {
-      "name": "读取 /loans/74",
+      "name": "读取 /loans/47",
       "method": "GET",
-      "path": "/loans/74",
+      "path": "/loans/47",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -888,31 +872,31 @@
     {
       "name": "配置成员",
       "method": "PUT",
-      "path": "/exhibitions/42/members",
+      "path": "/exhibitions/18/members",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/42",
+      "name": "读取 /exhibitions/18",
       "method": "GET",
-      "path": "/exhibitions/42",
+      "path": "/exhibitions/18",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/42/transitions",
+      "name": "专项 /exhibitions/18/transitions",
       "method": "POST",
-      "path": "/exhibitions/42/transitions",
+      "path": "/exhibitions/18/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/42",
+      "name": "读取 /exhibitions/18",
       "method": "GET",
-      "path": "/exhibitions/42",
+      "path": "/exhibitions/18",
       "http": 200,
       "code": "OK",
       "passed": true
@@ -926,81 +910,81 @@
       "passed": true
     },
     {
-      "name": "读取 /loans/77",
+      "name": "读取 /loans/50",
       "method": "GET",
-      "path": "/loans/77",
+      "path": "/loans/50",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/77/decisions",
+      "name": "专项 /loans/50/decisions",
       "method": "POST",
-      "path": "/loans/77/decisions",
+      "path": "/loans/50/decisions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/76",
+      "name": "读取 /loans/49",
       "method": "GET",
-      "path": "/loans/76",
+      "path": "/loans/49",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/76/receipts",
+      "name": "专项 /loans/49/receipts",
       "method": "POST",
-      "path": "/loans/76/receipts",
+      "path": "/loans/49/receipts",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/41",
+      "name": "读取 /exhibitions/17",
       "method": "GET",
-      "path": "/exhibitions/41",
+      "path": "/exhibitions/17",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/41/transitions",
+      "name": "专项 /exhibitions/17/transitions",
       "method": "POST",
-      "path": "/exhibitions/41/transitions",
+      "path": "/exhibitions/17/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /exhibitions/41",
+      "name": "读取 /exhibitions/17",
       "method": "GET",
-      "path": "/exhibitions/41",
+      "path": "/exhibitions/17",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /exhibitions/41/transitions",
+      "name": "专项 /exhibitions/17/transitions",
       "method": "POST",
-      "path": "/exhibitions/41/transitions",
+      "path": "/exhibitions/17/transitions",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "读取 /loans/77",
+      "name": "读取 /loans/50",
       "method": "GET",
-      "path": "/loans/77",
+      "path": "/loans/50",
       "http": 200,
       "code": "OK",
       "passed": true
     },
     {
-      "name": "专项 /loans/77/receipts",
+      "name": "专项 /loans/50/receipts",
       "method": "POST",
-      "path": "/loans/77/receipts",
+      "path": "/loans/50/receipts",
       "http": 409,
       "code": "RESOURCE_CONFLICT",
       "passed": true
