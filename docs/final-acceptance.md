@@ -25,3 +25,9 @@
 - HTTP 集成脚本为 scripts/check-week2.py，事务核对为 scripts/check-week2-transactions.py，附件校验为 scripts/check-final-files.py（Python、requests、Pillow）。
 - 浏览器验收脚本为 scripts/check-week3-browser.cjs。另备 playwright-core 和可用 Chromium 浏览器，设置 BROWSER_TEST_TOOLS、EDGE_PATH、W3_UI_BASE、DEMO_PASSWORD；W3_FLOW=incident 验异常流，normal 验手机正常流。每次新建独立业务数据。复跑会刷新相应结果文件，请在工作副本操作。
 - 完整课程路径和逐项指标见[课程学习映射](course-learning-map.md)、[评分清单](course-requirements-checklist.md)与[数据库设计](database-design.md)。
+
+## 冻结与解压复验
+
+后端接口版本 1.0.0，提交标签 v1.0.1。本次交付检查发现快速切换页面时本地预览可能向已断开的连接发送图片。修复后专门验证了请求取消后的下一次健康请求，并从解压目录运行 JAR 和前端成品，在全新种子数据库登录、打开布展图、刷新深链接。两次统计回归应在其他测试停止写入同一隔离库后运行，避免其他用例改变分页与聚合的对照样本。
+
+复跑预览中断专项：在完整发布包根目录执行 `node --test scripts/preview-local.test.cjs`；生产模板保留原请求 Host 与端口，登录与读取私有记录使用同源接口。

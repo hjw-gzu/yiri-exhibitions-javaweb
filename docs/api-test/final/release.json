@@ -1,5 +1,5 @@
 {
-  "tag": "v1.0.0",
+  "tag": "v1.0.1",
   "applicationVersion": "1.0.0",
   "java": 21,
   "build": "Maven package / Vue production",
@@ -18,8 +18,8 @@
     "frontend/dist/prototype/prototype.js": "0cbf3c36d1e449ea23d58d46028261af7a291b677a9ad5533505a1cf3cfac090"
   },
   "materialSha256": {
-    "课程设计报告.docx": "6522163f2270046a40e47dbe4790b045137e9909859b678430bf86e1bb89fd0a",
-    "项目演示.pptx": "e8c35ff5f632f9cde43d24cb9baf4c35fdc8c5711f25af2d70df75dd11eb7c3c",
+    "课程设计报告.docx": "12b7f5378294c362d61c438e5067ffd999c0a2e50d432b0ad070122c2211a5b9",
+    "项目演示.pptx": "417da6802b6daae020e34e383af2c7e99499ec37009df2152eef2fe78774c5f6",
     "运行演示.mp4": "709e97ff98253eeabe040861433e62e86486a24ebda85b650101c6efa04b3f76"
   },
   "wordPages": 13,

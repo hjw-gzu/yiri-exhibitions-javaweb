@@ -32,4 +32,4 @@ java -jar backend/target/exhibition-backend-1.0.0.jar
 
 登录演示账号为 `demo_provider`（提供者）、`demo_curator`（策展人）、`demo_staff`（现场）、`demo_admin`（管理）。本地演示口令均为 `Cezhan2026!`。只在演示数据环境中使用这些账号。
 
-最终源码与报告、PPT、视频随 Git 标签 `v1.0.0` 保存，构建产物与版本校验文件随 ZIP 交付。生产模式已在本机用 Nginx、JAR、MySQL 联调。国内公网与容器实机验证的条件见部署说明。
+最终源码与报告、PPT、视频随 Git 标签 `v1.0.1` 保存，构建产物与版本校验文件随 ZIP 交付。生产模式已在本机用 Nginx、JAR、MySQL 联调。国内公网与容器实机验证的条件见部署说明。
