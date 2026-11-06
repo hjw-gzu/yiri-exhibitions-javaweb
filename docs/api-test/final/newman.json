@@ -1,0 +1,1916 @@
+{
+  "at": "2026-11-06T10:22:57.117Z",
+  "runner": "Newman 6.2.3",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 133,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 134,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 133,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 133,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 133,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 266,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 133,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "requests": [
+    {
+      "name": "健康",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登录 demo_admin",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登录 demo_provider",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登录 demo_curator",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登录 demo_staff",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登录 other_provider",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "普通账号不能新建场地",
+      "http": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "新建场地",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "更改场地名称",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "场地列表",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "场地详情",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "新增展位",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "更改展位",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "查询档期",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "上传宣传图",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登记作品",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "编辑自己的作品",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "作品列表",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "作品详情",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "不可读取其他物主的新作",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登记实物",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "更新实物",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "实物可用性清单",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "实物详情",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主记录物况 MAINTENANCE",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主记录物况 NORMAL",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "上传展览封面",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "创建展览",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "编辑草稿",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "指派工作人员",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "公开征集",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "公开与业务展览详情",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提交本人借展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "重复提交",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "越权审批",
+      "http": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "禁止跳过审批接收",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "批准借展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "旧版本审批",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "读取展位方案",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "保存展位与展签",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "失效的方案版本",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "上传入场照片",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "实际入场",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "受控交接照片不可公开",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "移交策展人保管",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "未安装不能就绪",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "实际安装",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "检查开展条件",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "确认就绪",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "开展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "获取开展后的单据版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "开始撤展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "获取撤展后的单据版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "实物未撤下不能结束",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "现场报告损伤",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "异常详情",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "越权读取异常",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "异常清单",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "获取挂起版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "挂起期间实际撤下",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "展览结束实物仍待归还",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "工作人员认领",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主补充情况",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提交维护方案",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主退回复核",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "修订方案",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主认可",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "确认处置后的物况和单据版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登记归还交接",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "读取待归还版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "工作人员不能代替物主确认",
+      "http": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主确认归还",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "借展档案时间线",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "统计与流程对照",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "新开正常流程实物",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "另增可用展位",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "上传展览封面",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "创建展览",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "编辑草稿",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "指派工作人员",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "公开征集",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提交本人借展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常流程批准",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "实用后的同日展位仍保留",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "重新选择可用展位",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "其他物主上传临时文件",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "他人附件触发交接写入回滚",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "失败后无交接、版本未变",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "重新接收成功",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "不得移除保管人",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常流程安装",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "已安装不能从布局中移除",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常就绪",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常开幕",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常撤展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "撤展单据最新版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常流程实际撤下",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常流程归还交接",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "归还交接后版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常流程归还结单",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常结束",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "正常七态时间线",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登记恢复流程实物",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "登记恢复流程展位",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "上传展览封面",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "创建展览",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "编辑草稿",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "指派工作人员",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "公开征集",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提交本人借展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "批准恢复流程借展",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "恢复流程入场",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "保存恢复流程方案",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "为调位安装",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "调位撤下",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "挂起 RECEIVED",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "读取挂起版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "认领核对",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提出按正常物况恢复",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主认可",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "恢复 RECEIVED",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "同一实物重新占用自己的当日原位",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "确认重新安装",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "挂起 INSTALLED",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "读取挂起版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "认领核对",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提出按正常物况恢复",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "物主认可",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "恢复 INSTALLED",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提前退展、确认撤下",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提前退展交接",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提前退展归还版本",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "提前退展物主收件",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

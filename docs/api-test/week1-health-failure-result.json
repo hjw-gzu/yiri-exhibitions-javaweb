@@ -1,0 +1,14 @@
+{
+  "executedAt": "2026-11-05T23:58:37.4976981+08:00",
+  "before": {
+    "status": "UP",
+    "http": 200
+  },
+  "after": {
+    "status": "DOWN",
+    "http": 503,
+    "code": "SERVICE_UNAVAILABLE"
+  },
+  "passed": true,
+  "scope": "Only the dedicated local test MySQL on port 33307 was shut down."
+}

@@ -1,0 +1,1327 @@
+{
+  "executedAt": "2026-11-06T10:22:41.535Z",
+  "runner": "Newman 6.2.3 / Postman Collection v2.1",
+  "baseUrl": "http://127.0.0.1:18090",
+  "fixtureIds": {
+    "public_media_id": "1001",
+    "private_media_id": "2001",
+    "draft_exhibition_id": "8",
+    "own_loan_id": "1",
+    "other_loan_id": "2",
+    "staff_unrelated_loan_id": "36"
+  },
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 60,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 60,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 60,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 60,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 60,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 196,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 60,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "requests": [
+    {
+      "name": "01 健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "数据库可用",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 公开展览列表",
+      "method": "GET",
+      "path": "/api/public/exhibitions?page=1&pageSize=6",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "真实分页结果",
+          "passed": true
+        },
+        {
+          "name": "不返回私人单据",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 公开展览详情",
+      "method": "GET",
+      "path": "/api/public/exhibitions/10",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "返回相同展览",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 公开图片",
+      "method": "GET",
+      "path": "/api/public/media/1001",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "PNG内容类型",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 草稿展览不可公开",
+      "method": "GET",
+      "path": "/api/public/exhibitions/8",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 NOT_FOUND",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 私有附件不可走公开图片入口",
+      "method": "GET",
+      "path": "/api/public/media/2001",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 NOT_FOUND",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 无Token个人信息",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 AUTH_REQUIRED",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 无Token管理接口",
+      "method": "GET",
+      "path": "/api/users",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 AUTH_REQUIRED",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 错误密码",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 INVALID_CREDENTIALS",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 注册不能指定管理员",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 空白昵称",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 BCrypt字节长度限制",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 非法JSON",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "14 注册正常主流程",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "注册固定PROVIDER",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15 重复用户名",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 DUPLICATE_SUBMISSION",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "16 用户名大小写唯一",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 DUPLICATE_SUBMISSION",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "17 新账号登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "18 Token访问本人信息",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "身份正确",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "19 普通账号不能访问用户管理",
+      "method": "GET",
+      "path": "/api/users",
+      "http": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 FORBIDDEN",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "20 注册不能伪造物主",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "21 PROVIDER登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "返回JWT及角色",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "22 CURATOR登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "返回JWT及角色",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "23 STAFF登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "返回JWT及角色",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "24 ADMIN登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "返回JWT及角色",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "25 新账号没有他人借展",
+      "method": "GET",
+      "path": "/api/loans",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "归属过滤",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "26 提供者借展列表",
+      "method": "GET",
+      "path": "/api/loans?page=1&pageSize=100",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "有本人单据",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "27 提供者读取本人借展",
+      "method": "GET",
+      "path": "/api/loans/1",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "正确单据",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "28 修改ID不能读取他人借展",
+      "method": "GET",
+      "path": "/api/loans/2",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 NOT_FOUND",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "29 工作人员不能访问未分配借展",
+      "method": "GET",
+      "path": "/api/loans/36",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 NOT_FOUND",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "30 管理员用户分页",
+      "method": "GET",
+      "path": "/api/users?page=1&pageSize=5",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "分页及安全字段",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "31 分页参数拒绝负数",
+      "method": "GET",
+      "path": "/api/users?page=0",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "32 读取管理员版本",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "33 不能停用最后管理员",
+      "method": "PATCH",
+      "path": "/api/users/4",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 BUSINESS_GUARD_FAILED",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "34 有未结借展的物主不能改角色",
+      "method": "PATCH",
+      "path": "/api/users/1",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 BUSINESS_GUARD_FAILED",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "35 新账号授权策展人",
+      "method": "PATCH",
+      "path": "/api/users/19",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "角色和版本更新",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "36 旧Token按数据库新角色授权",
+      "method": "GET",
+      "path": "/api/staff-candidates",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "允许策展人读候选",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "37 停用测试账号",
+      "method": "PATCH",
+      "path": "/api/users/19",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "38 停用后旧Token失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "39 停用账号不能登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 INVALID_CREDENTIALS",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "40 过期版本不能覆盖用户配置",
+      "method": "PATCH",
+      "path": "/api/users/19",
+      "http": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "业务码 VERSION_CONFLICT",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "41 重新启用测试账号",
+      "method": "PATCH",
+      "path": "/api/users/19",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "42 恢复PROVIDER角色",
+      "method": "PATCH",
+      "path": "/api/users/19",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "43 旧Token不能保留策展权限",
+      "method": "GET",
+      "path": "/api/staff-candidates",
+      "http": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 FORBIDDEN",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "44 本人状态统计与列表一致",
+      "method": "GET",
+      "path": "/api/statistics/loan-states",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "汇总等于明细",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "45 本人操作统计不重复计数",
+      "method": "GET",
+      "path": "/api/statistics/operations",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "总量与归属范围一致",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "46 倒置日期范围",
+      "method": "GET",
+      "path": "/api/loans?entryFrom=2030-12-31&entryTo=2020-01-01",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "47 超出最后一页",
+      "method": "GET",
+      "path": "/api/loans?page=999&pageSize=10",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "空页保留total",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "48 获授权私有附件元数据",
+      "method": "GET",
+      "path": "/api/files/2001",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一成功响应",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        },
+        {
+          "name": "不返回磁盘路径",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "49 获授权私有附件内容",
+      "method": "GET",
+      "path": "/api/files/2001/content",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "正确PNG",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "50 新账号不能下载他人私有图",
+      "method": "GET",
+      "path": "/api/files/2001/content",
+      "http": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 NOT_FOUND",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "51 超出分页上限",
+      "method": "GET",
+      "path": "/api/public/exhibitions?pageSize=101",
+      "http": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "业务码 VALIDATION_ERROR",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "52 GET入口不接受未实现的POST",
+      "method": "POST",
+      "path": "/api/public/exhibitions",
+      "http": 405,
+      "assertions": [
+        {
+          "name": "HTTP 405",
+          "passed": true
+        },
+        {
+          "name": "业务码 METHOD_NOT_ALLOWED",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "53 畸形JWT",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "54 签名被篡改",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "55 过期JWT",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_EXPIRED",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "56 缺少过期时间JWT",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "57 错误签发者JWT",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "http": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "58 JWT历史角色不能冒充管理员",
+      "method": "GET",
+      "path": "/api/users",
+      "http": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "业务码 FORBIDDEN",
+          "passed": true
+        },
+        {
+          "name": "响应不泄露密码哈希",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "59 Knife4j页面",
+      "method": "GET",
+      "path": "/doc.html",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "HTML文档入口",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "60 OpenAPI文档",
+      "method": "GET",
+      "path": "/v3/api-docs",
+      "http": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "有真实认证接口",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

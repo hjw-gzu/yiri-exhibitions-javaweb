@@ -1,0 +1,40 @@
+{
+  "tag": "v1.0.0",
+  "applicationVersion": "1.0.0",
+  "java": 21,
+  "build": "Maven package / Vue production",
+  "unitTests": 28,
+  "openapiOperations": 58,
+  "jarSha256": "0aad19332bb0281ff88aab493b960d969fc5c10c61fd5c529d5793185d847748",
+  "frontEndDistSha256": {
+    "frontend/dist/index.html": "1fbe80ac6819c9cf6eba75310eb9d9795641fcc39cb997405ef655633c78fe09",
+    "frontend/dist/art/city.svg": "79e83bfea95f239648022b16eab3e360c8bf7d8a2e25820a1e00aad758b71443",
+    "frontend/dist/art/stairs.svg": "bd92e20af88bea34e2d9d91db15cb272d7c622b99fd0b112e534d6b28ef27d59",
+    "frontend/dist/art/window.svg": "0c1c5d150dc9401c364cd87d115a52b279bb4f639a8751d6762b777d878b1123",
+    "frontend/dist/assets/index-BGdG72Ot.js": "ec0054f411c0c15b4032eeed4b246b2098eac38a5449bf283129856482961bb5",
+    "frontend/dist/assets/index-DYSfq7Wr.css": "1fe7e061e2e8c92186ae662cc0ac307d475706eb64d225559485c100caac4029",
+    "frontend/dist/prototype/index.html": "991a427a4f5dc157170c12bfa6d74a18893f2e2a78bc41ce0890be0947f669b6",
+    "frontend/dist/prototype/prototype.css": "88ebcb00c9e2bd4a24ec6990863133495ec8e4119043da088911608280399cb5",
+    "frontend/dist/prototype/prototype.js": "0cbf3c36d1e449ea23d58d46028261af7a291b677a9ad5533505a1cf3cfac090"
+  },
+  "materialSha256": {
+    "课程设计报告.docx": "6522163f2270046a40e47dbe4790b045137e9909859b678430bf86e1bb89fd0a",
+    "项目演示.pptx": "e8c35ff5f632f9cde43d24cb9baf4c35fdc8c5711f25af2d70df75dd11eb7c3c",
+    "运行演示.mp4": "709e97ff98253eeabe040861433e62e86486a24ebda85b650101c6efa04b3f76"
+  },
+  "wordPages": 13,
+  "pptSlides": 9,
+  "videoDuration": "00:03:18.02",
+  "videoSize": "1280×900",
+  "audio": "AAC / 中文合成讲解",
+  "verifiedRoutes": [
+    "localhost production nginx",
+    "dev Knife4j",
+    "offline built frontend preview"
+  ],
+  "pending": [
+    "Docker Engine build and restart checks",
+    "domestic public URL verification",
+    "student personal validation"
+  ]
+}

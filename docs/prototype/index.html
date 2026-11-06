@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一日策展 · 交互草图</title>
+  <meta name="description" content="一日策展城市微展览平台的本地交互草图。使用演示数据，未连接后端。">
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <div class="prototype-note"><span class="note-dot"></span>交互草图 · 演示数据，未连接后端<span class="note-tail">所有图像为原创 SVG 示意素材</span></div>
+  <header class="site-header">
+    <button class="brand" data-view="public" aria-label="一日策展，返回展览首页"><span class="brand-mark" aria-hidden="true">一<br>日</span><span>一日策展<small>EVERYDAY EXHIBITION</small></span></button>
+    <nav aria-label="主要页面">
+      <button data-view="public" aria-current="page">发现展览</button>
+      <button data-view="workbench">策展工作台</button>
+      <button data-view="planner">二维策展台</button>
+      <button data-view="loan">展品流转</button>
+      <button data-view="readiness">准备检查</button>
+    </nav>
+    <span class="profile"><span class="avatar">林</span><span>林川<small>策展人 · 演示身份</small></span></span>
+  </header>
+  <main id="main-content">
+    <section class="page active" id="view-public" aria-labelledby="public-title">
+      <div class="public-topline"><span>城市里的小型展览，与日常相遇。</span><span>VOL. 01 / 城市观察</span></div>
+      <div class="hero">
+        <div class="hero-copy"><p class="eyebrow">A LITTLE SPACE. A NEW PERSPECTIVE.</p><h1 id="public-title">让作品，<br>走进<span>生活。</span></h1><p class="hero-description">一面墙，一间书店，一次新的相遇。<br>把值得被看见的作品，带到城市的日常里。</p><button class="button dark" id="explore-featured">看看这场展览 <span aria-hidden="true">↗</span></button><div class="hero-foot"><span class="mini-rule"></span><span>从一个想法，到一次完整的展出。</span></div></div>
+        <div class="hero-art"><div class="poster" id="hero-poster"><div class="poster-head"><span>城市观察计划</span><span>2026 / 11</span></div><div class="city-art" data-art="hero"></div><div class="poster-title">城市<br><span>夜归人</span></div><div class="poster-bottom"><span>AFTER THE LAST BUS</span><span>一日策展 × 转角书店<br>主题展览概念示意</span></div></div><span class="art-caption">封面为 SVG 城市插画示意，非摄影作品</span></div>
+      </div>
+      <div class="section-line" id="featured-exhibition"><h2>这一站，转角书店。</h2><span>FEATURED EXHIBITION / 01</span></div>
+      <div class="exhibition-story"><div><span class="pill orange">即将开展 · 示例</span><h3>城市夜归人</h3><p>当街道慢下来，有些故事才刚刚开始。沿着末班车、楼梯和仍然亮着的窗，重新看见一座熟悉的城市。</p><p class="caption">本地原型展示 4 件示例实物；最终演示数据以数据库为准。</p></div><dl class="event-facts"><div><dt>展览日期</dt><dd>11.12 — 11.18 / 2026</dd></div><div><dt>展览空间</dt><dd>转角书店 · 一层阅读区 <small>虚构演示场地</small></dd></div><div><dt>主题方向</dt><dd>城市观察 / 摄影与平面作品</dd></div><div><dt>策展说明</dt><dd>小空间里的日常叙事</dd></div></dl></div>
+      <div class="section-line works-title"><h2>沿着光，慢慢看。</h2><span>SELECTED WORKS</span></div>
+      <div class="artwork-gallery" id="public-gallery"></div>
+      <div class="public-outro"><span>每件实物，都值得被妥善对待。</span><button class="text-link" data-view="workbench">看看一场展览如何准备 <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <section class="page" id="view-workbench" hidden aria-labelledby="workbench-title">
+      <div class="page-heading"><div><p class="eyebrow">CURATOR WORKSPACE</p><h1 id="workbench-title">今天，把展览再向前推进一点。</h1><p>城市夜归人 · 转角书店 <span class="inline-dot">·</span> 筹备中</p></div><button class="button dark" data-view="planner">继续布展 <span aria-hidden="true">↗</span></button></div>
+      <div class="workspace-grid"><div class="workspace-main"><div class="dashboard-banner"><div><span class="eyebrow">本次展览</span><h2>城市夜归人</h2><p>11 月 12 日开展，4 件示例实物已接收。</p><button class="text-link light" data-view="readiness">查看开幕准备 <span aria-hidden="true">→</span></button></div><div class="banner-art" data-art="hero"></div><span class="banner-number" aria-hidden="true">01</span></div><div class="stat-row"><div><span>参展实物</span><strong>04</strong><small>4 件均已批准借展</small></div><div><span>已接收</span><strong>04<em>/04</em></strong><small>入场交接已记录</small></div><div><span>已安排展位</span><strong id="stat-layout">01<em>/04</em></strong><small>来自当前草图状态</small></div><div><span>已完成安装</span><strong>01<em>/04</em></strong><small>安装需工作人员确认</small></div></div>
+      <div class="section-line"><h2>实物与借展</h2><button class="text-link" data-view="planner">安排展位 →</button></div><div class="table-scroll"><table class="loan-table"><thead><tr><th>作品 / 实体编号</th><th>提供者</th><th>流转状态</th><th>展位</th><th>操作</th></tr></thead><tbody id="loan-rows"></tbody></table></div></div>
+      <aside class="workspace-aside"><div class="aside-title"><h2>下一步</h2><span class="pill neutral">待办</span></div><button class="todo" data-view="planner"><span class="todo-index">01</span><span><strong>为剩余实物安排展位</strong><small>尺寸、展示方式和档期都要合适。</small></span><span aria-hidden="true">↗</span></button><button class="todo" data-view="readiness"><span class="todo-index">02</span><span><strong>检查开幕准备</strong><small>确认借展、交接、安装与展签。</small></span><span aria-hidden="true">↗</span></button><button class="todo" data-view="loan"><span class="todo-index">03</span><span><strong>查看交接档案</strong><small>每次交接都有对应的责任人。</small></span><span aria-hidden="true">↗</span></button><div class="team"><p class="eyebrow">本展览协作人员 · 示例</p><div><span class="avatar">林</span><span>林川<small>负责策展人</small></span></div><div><span class="avatar pale">陈</span><span>陈雨<small>现场工作人员</small></span></div><p class="caption">操作范围依据展览成员与实物归属判断。</p></div></aside></div>
+    </section>
+
+    <section class="page planner-page" id="view-planner" hidden aria-labelledby="planner-title">
+      <div class="page-heading"><div><p class="eyebrow">CURATION STUDIO</p><h1 id="planner-title">让每件作品，找到自己的位置。</h1><p>城市夜归人 / 转角书店 <span class="inline-dot">·</span> 固定展位排布</p></div><div class="button-group"><button class="button subtle" id="reset-layout">重置草图</button><button class="button dark" id="save-layout">暂存当前草图 <span aria-hidden="true">✓</span></button></div></div>
+      <div class="planner-toolbar"><span><span class="status-dot"></span>筹备中 · 可安排已批准或已接收实物</span><span id="layout-version">草图版本 1 · 未修改</span></div>
+      <div class="planner-grid"><aside class="artwork-library"><div class="library-head"><h2>待布展实物</h2><span>4 件示例</span></div><p class="caption">先选择实物，再点击展位。已安装实物保持原位。</p><div id="artwork-list"></div></aside>
+        <div class="canvas-panel"><div class="canvas-top"><span>一层阅读区</span><span>平面示意 · 不按建筑比例绘制</span></div><div class="floor-plan"><span class="wall-label north">A 区 / 临街墙面</span><span class="wall-label south">B 区 / 阅读墙面</span><div class="slots-top"><button class="slot" data-slot="A01"></button><button class="slot" data-slot="A02"></button></div><div class="reading-area"><span class="book-stack" aria-hidden="true"></span><span>共享阅读桌</span><small>请保留观展动线</small></div><div class="slots-bottom"><button class="slot" data-slot="B01"></button><button class="slot" data-slot="B02"></button></div><span class="entry">入口 ↑</span><span class="north-arrow" aria-label="上方为北">N ↑</span></div><div class="canvas-legend"><span><i></i>可分配</span><span><i class="legend-selected"></i>已分配</span><span><i class="legend-locked"></i>已安装 / 锁定</span></div></div>
+        <aside class="selection-panel"><p class="eyebrow">当前选择</p><div id="selection-preview"></div><div id="layout-feedback" class="feedback" role="status" aria-live="polite">选择一件实物，然后点击想放置的展位。</div><button class="button outlined full" id="remove-assignment">移出当前展位</button><div class="rule-note"><h3>排布规则</h3><p>尺寸以装裱后的实物为准，单位为 mm。展位不能重复占用；已安装作品需先记录撤下。</p><p>本页仅演示交互规则，正式保存还需服务端检查权限、档期和版本。</p></div></aside></div>
+    </section>
+
+    <section class="page" id="view-loan" hidden aria-labelledby="loan-title">
+      <div class="page-heading"><div><p class="eyebrow">EXHIBIT JOURNEY</p><h1 id="loan-title">一件作品，一条清晰的来路。</h1><p>借展档案 / <span id="loan-record-number">LN-202611-002</span></p></div><button class="text-link" data-view="workbench">← 返回工作台</button></div>
+      <div class="loan-detail-grid"><aside class="loan-art-panel"><div id="loan-art"></div><span class="caption">原创 SVG 示意图，非真实交接照片</span><h2 id="loan-art-title"></h2><p id="loan-art-code" class="mono"></p><dl id="loan-art-facts" class="vertical-facts"></dl><span class="pill green" id="loan-state"></span></aside><div class="loan-detail-main"><div class="section-line"><h2>流转时间线</h2><span>记录不可任意覆盖</span></div><ol class="timeline" id="loan-timeline"></ol><div class="section-line"><h2>交接状况</h2><span>仅相关人员可查看</span></div><div class="handover-pair"><div><div class="handover-illustration" id="intake-art"></div><div class="photo-label"><strong>入场时</strong><span>示意画面 · 已记录状况</span></div></div><div><div class="empty-photo"><span aria-hidden="true">＋</span><strong>归还交接尚未发生</strong><small>发生交接后才记录照片和结论。</small></div><div class="photo-label"><strong>归还时</strong><span>等待实际交接</span></div></div></div><details class="incident-example"><summary><span>查看损伤异常的处理设计</span><span class="pill orange">独立流程示例</span></summary><div class="incident-content"><p>假设撤展时发现相框右下角磕损：借展进入异常状态，保留原来的流转阶段；登记人提交问题与照片，处理后由实物提供者复核。</p><div class="incident-steps"><span>登记损伤</span><b>→</b><span>处置记录</span><b>→</b><span>物主复核</span><b>→</b><span>归还确认</span></div><p class="caption">未解决的异常不能直接结单。展览已结束时不能恢复展出；实物已归还也不等于物况自动正常。本草图未执行以上业务写入。</p></div></details></div></div>
+    </section>
+
+    <section class="page" id="view-readiness" hidden aria-labelledby="readiness-title">
+      <div class="page-heading"><div><p class="eyebrow">BEFORE THE OPENING</p><h1 id="readiness-title">开展之前，把每个细节安顿好。</h1><p>城市夜归人 <span class="inline-dot">·</span> 当前展览阶段：筹备中</p></div><button class="button dark" id="check-readiness">检查开展条件 <span aria-hidden="true">↻</span></button></div>
+      <div class="readiness-grid"><div><div class="check-summary"><span class="check-number" id="checks-count">4<span>/6</span></span><div><h2>准备进度</h2><p id="checks-description">还有缺项，先完成准备再开展。</p></div><div class="progress-track"><span id="checks-progress"></span></div></div><div id="checklist" class="checklist"></div></div><aside class="opening-panel"><p class="eyebrow">OPENING DAY</p><div class="opening-date">11<span>月</span>12<span>日</span></div><h2>城市夜归人</h2><p>转角书店 · 一层阅读区</p><div class="opening-rule"></div><p>开展前会重新核对所有参展单据。已经通过的检查，也可能因为后续修改而失效。</p><button class="button full" disabled>开展展览 · 尚有准备缺项</button><p class="caption">未连接后端，原型不执行开展操作。</p><div class="feedback" id="readiness-feedback" role="status" aria-live="polite">点击“检查开展条件”可查看当前草图的缺项。</div></aside></div>
+    </section>
+  </main>
+  <footer><span>一日策展 <span class="footer-separator">/</span> 让作品与城市相遇</span><span>本地交互草图 v0.1 · 2026.11.05</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="no-script">请启用浏览器 JavaScript 以切换草图页面和尝试排布。此页面无需联网。</div></noscript>
+  <script src="prototype.js"></script>
+</body>
+</html>

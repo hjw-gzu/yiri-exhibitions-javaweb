@@ -1,0 +1,44 @@
+[
+  {
+    "name": "sample.png",
+    "bytes": 91,
+    "expected": 200,
+    "http": 200,
+    "code": "OK"
+  },
+  {
+    "name": "sample.jpeg",
+    "bytes": 643,
+    "expected": 200,
+    "http": 200,
+    "code": "OK"
+  },
+  {
+    "name": "sample.webp",
+    "bytes": 66,
+    "expected": 200,
+    "http": 200,
+    "code": "OK"
+  },
+  {
+    "name": "pretend.png",
+    "bytes": 30,
+    "expected": 400,
+    "http": 400,
+    "code": "VALIDATION_ERROR"
+  },
+  {
+    "name": "empty.png",
+    "bytes": 0,
+    "expected": 400,
+    "http": 400,
+    "code": "VALIDATION_ERROR"
+  },
+  {
+    "name": "oversized.png",
+    "bytes": 10485761,
+    "expected": 400,
+    "http": 400,
+    "code": "VALIDATION_ERROR"
+  }
+]

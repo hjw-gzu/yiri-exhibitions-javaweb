@@ -1,0 +1,23 @@
+# Local secrets and machine configuration
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+!*.example.*
+
+# Generated files
+**/target/
+**/node_modules/
+**/dist/
+**/coverage/
+**/*.log
+**/*.pid
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Uploaded runtime files; tracked demo illustrations remain in storage/demo.
+backend/storage/uploads/
+backend/storage/tmp/

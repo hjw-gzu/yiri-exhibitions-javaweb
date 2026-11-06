@@ -1,0 +1,2017 @@
+{
+  "info": {
+    "name": "一日策展 · 第一周基础链路与权限测试",
+    "description": "真实基础接口测试。覆盖注册登录、参数异常、Token、角色刷新、水平越权、公开/私有媒体、分页统计和文档。借展写主流程尚属第二周，本集合不冒称覆盖其验收。按顺序运行；每次使用新测试用户名。Token仅在运行环境内保存，不导出。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/health",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('数据库可用', function () { pm.expect(b.data.status).to.eql('UP'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 公开展览列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/public/exhibitions?page=1&pageSize=6",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('真实分页结果', function () { pm.expect(b.data.records.length).to.be.above(0); pm.expect(b.data.total).to.be.at.least(b.data.records.length); });",
+              "pm.environment.set('public_exhibition_id',b.data.records[0].id);",
+              "pm.test('不返回私人单据', function () { pm.expect(pm.response.text()).not.to.include('password'); pm.expect(pm.response.text()).not.to.include('applicationNote'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 公开展览详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/public/exhibitions/{{public_exhibition_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('返回相同展览', function () { pm.expect(b.data.id).to.eql(pm.environment.get('public_exhibition_id')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 公开图片",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/public/media/{{public_media_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('PNG内容类型', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 草稿展览不可公开",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/public/exhibitions/{{draft_exhibition_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 NOT_FOUND', function () { pm.expect(b.code).to.eql('NOT_FOUND'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 私有附件不可走公开图片入口",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/public/media/{{private_media_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 NOT_FOUND', function () { pm.expect(b.code).to.eql('NOT_FOUND'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 无Token个人信息",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 AUTH_REQUIRED', function () { pm.expect(b.code).to.eql('AUTH_REQUIRED'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 无Token管理接口",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/users",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 AUTH_REQUIRED', function () { pm.expect(b.code).to.eql('AUTH_REQUIRED'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 错误密码",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_provider\", \"password\": \"DefinitelyWrong2026!\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 INVALID_CREDENTIALS', function () { pm.expect(b.code).to.eql('INVALID_CREDENTIALS'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 注册不能指定管理员",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"displayName\": \"接口验证\", \"password\": \"{{demo_password}}\", \"role\": \"ADMIN\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 空白昵称",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"displayName\": \"  \", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 BCrypt字节长度限制",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"displayName\": \"接口验证\", \"password\": \"密密密密密密密密密密密密密密密密密密密密密密密密密Aa1!\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 非法JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 注册正常主流程",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"displayName\": \"第一周验证账号\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('注册固定PROVIDER', function () { pm.expect(b.data.role).to.eql('PROVIDER'); pm.expect(b.data.id).to.be.a('string'); });",
+              "pm.environment.set('new_user_id',b.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 重复用户名",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"displayName\": \"重复账号\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 DUPLICATE_SUBMISSION', function () { pm.expect(b.code).to.eql('DUPLICATE_SUBMISSION'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 用户名大小写唯一",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{upper_username}}\", \"displayName\": \"大小写重复\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 DUPLICATE_SUBMISSION', function () { pm.expect(b.code).to.eql('DUPLICATE_SUBMISSION'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 新账号登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.environment.set('new_token',b.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Token访问本人信息",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('身份正确', function () { pm.expect(b.data.id).to.eql(pm.environment.get('new_user_id')); pm.expect(b.data.role).to.eql('PROVIDER'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 普通账号不能访问用户管理",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/users",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 FORBIDDEN', function () { pm.expect(b.code).to.eql('FORBIDDEN'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 注册不能伪造物主",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/register",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"displayName\": \"验证\", \"password\": \"{{demo_password}}\", \"ownerId\": \"4\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 PROVIDER登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_provider\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('返回JWT及角色', function () { pm.expect(b.data.tokenType).to.eql('Bearer'); pm.expect(b.data.user.role).to.eql('PROVIDER'); pm.expect(b.data.accessToken.split('.')).to.have.length(3); });",
+              "pm.environment.set('provider_token',b.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 CURATOR登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_curator\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('返回JWT及角色', function () { pm.expect(b.data.tokenType).to.eql('Bearer'); pm.expect(b.data.user.role).to.eql('CURATOR'); pm.expect(b.data.accessToken.split('.')).to.have.length(3); });",
+              "pm.environment.set('curator_token',b.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 STAFF登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_staff\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('返回JWT及角色', function () { pm.expect(b.data.tokenType).to.eql('Bearer'); pm.expect(b.data.user.role).to.eql('STAFF'); pm.expect(b.data.accessToken.split('.')).to.have.length(3); });",
+              "pm.environment.set('staff_token',b.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 ADMIN登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_admin\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('返回JWT及角色', function () { pm.expect(b.data.tokenType).to.eql('Bearer'); pm.expect(b.data.user.role).to.eql('ADMIN'); pm.expect(b.data.accessToken.split('.')).to.have.length(3); });",
+              "pm.environment.set('admin_token',b.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 新账号没有他人借展",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('归属过滤', function () { pm.expect(b.data.total).to.eql(0); pm.expect(b.data.records).to.have.length(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 提供者借展列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans?page=1&pageSize=100",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('有本人单据', function () { pm.expect(b.data.total).to.be.above(0); });",
+              "pm.environment.set('provider_total',b.data.total);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 提供者读取本人借展",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans/{{own_loan_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('正确单据', function () { pm.expect(b.data.id).to.eql(pm.environment.get('own_loan_id')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 修改ID不能读取他人借展",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans/{{other_loan_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 NOT_FOUND', function () { pm.expect(b.code).to.eql('NOT_FOUND'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 工作人员不能访问未分配借展",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans/{{staff_unrelated_loan_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 NOT_FOUND', function () { pm.expect(b.code).to.eql('NOT_FOUND'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 管理员用户分页",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/users?page=1&pageSize=5",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('分页及安全字段', function () { pm.expect(b.data.records).to.have.length(5); pm.expect(b.data.total).to.be.at.least(12); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 分页参数拒绝负数",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/users?page=0",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 读取管理员版本",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.environment.set('admin_version',b.data.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 不能停用最后管理员",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/4",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": {{admin_version}}, \"enabled\": false, \"reason\": \"测试最后管理员守卫\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 BUSINESS_GUARD_FAILED', function () { pm.expect(b.code).to.eql('BUSINESS_GUARD_FAILED'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 有未结借展的物主不能改角色",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/1",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 0, \"role\": \"STAFF\", \"reason\": \"测试未结责任守卫\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 BUSINESS_GUARD_FAILED', function () { pm.expect(b.code).to.eql('BUSINESS_GUARD_FAILED'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35 新账号授权策展人",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/{{new_user_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 0, \"role\": \"CURATOR\", \"reason\": \"第一周角色刷新验证\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('角色和版本更新', function () { pm.expect(b.data.role).to.eql('CURATOR'); pm.expect(b.data.version).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36 旧Token按数据库新角色授权",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/staff-candidates",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('允许策展人读候选', function () { pm.expect(b.data.records).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "37 停用测试账号",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/{{new_user_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 1, \"enabled\": false, \"reason\": \"第一周停用凭据验证\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "38 停用后旧Token失效",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 TOKEN_INVALID', function () { pm.expect(b.code).to.eql('TOKEN_INVALID'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "39 停用账号不能登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{new_username}}\", \"password\": \"{{demo_password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 INVALID_CREDENTIALS', function () { pm.expect(b.code).to.eql('INVALID_CREDENTIALS'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "40 过期版本不能覆盖用户配置",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/{{new_user_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 0, \"enabled\": true, \"reason\": \"旧版本反例\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VERSION_CONFLICT', function () { pm.expect(b.code).to.eql('VERSION_CONFLICT'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "41 重新启用测试账号",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/{{new_user_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 2, \"enabled\": true, \"reason\": \"恢复测试账号\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42 恢复PROVIDER角色",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/users/{{new_user_id}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"expectedVersion\": 3, \"role\": \"PROVIDER\", \"reason\": \"恢复原角色\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "43 旧Token不能保留策展权限",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/staff-candidates",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 FORBIDDEN', function () { pm.expect(b.code).to.eql('FORBIDDEN'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "44 本人状态统计与列表一致",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/statistics/loan-states",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('汇总等于明细', function () { pm.expect(b.data.total).to.eql(Number(pm.environment.get('provider_total'))); pm.expect(b.data.states.reduce((a,x)=>a+x.count,0)).to.eql(b.data.total); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "45 本人操作统计不重复计数",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/statistics/operations",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('总量与归属范围一致', function () { pm.expect(b.data.total).to.eql(Number(pm.environment.get('provider_total'))); pm.expect(b.data.received).to.be.at.most(b.data.total); pm.expect(b.data.returned).to.be.at.most(b.data.total); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "46 倒置日期范围",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans?entryFrom=2030-12-31&entryTo=2020-01-01",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "47 超出最后一页",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/loans?page=999&pageSize=10",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('空页保留total', function () { pm.expect(b.data.records).to.have.length(0); pm.expect(b.data.total).to.eql(Number(pm.environment.get('provider_total'))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "48 获授权私有附件元数据",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/files/{{private_media_id}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const b = pm.response.json();",
+              "pm.test('统一成功响应', function () { pm.expect(b.code).to.eql('OK'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });",
+              "pm.test('不返回磁盘路径', function () { pm.expect(pm.response.text()).not.to.include('storageKey'); pm.expect(pm.response.text()).not.to.include('CodexData'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "49 获授权私有附件内容",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{provider_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/files/{{private_media_id}}/content",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('正确PNG', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "50 新账号不能下载他人私有图",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{new_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/files/{{private_media_id}}/content",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 NOT_FOUND', function () { pm.expect(b.code).to.eql('NOT_FOUND'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "51 超出分页上限",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/public/exhibitions?pageSize=101",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR', function () { pm.expect(b.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "52 GET入口不接受未实现的POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/public/exhibitions",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 405', function () { pm.response.to.have.status(405); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 METHOD_NOT_ALLOWED', function () { pm.expect(b.code).to.eql('METHOD_NOT_ALLOWED'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "53 畸形JWT",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{invalid_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 TOKEN_INVALID', function () { pm.expect(b.code).to.eql('TOKEN_INVALID'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "54 签名被篡改",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tampered_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 TOKEN_INVALID', function () { pm.expect(b.code).to.eql('TOKEN_INVALID'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "55 过期JWT",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{expired_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 TOKEN_EXPIRED', function () { pm.expect(b.code).to.eql('TOKEN_EXPIRED'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "56 缺少过期时间JWT",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{no_exp_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 TOKEN_INVALID', function () { pm.expect(b.code).to.eql('TOKEN_INVALID'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "57 错误签发者JWT",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{wrong_issuer_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 TOKEN_INVALID', function () { pm.expect(b.code).to.eql('TOKEN_INVALID'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58 JWT历史角色不能冒充管理员",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{forged_role_token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/users",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', function () { pm.response.to.have.status(403); });",
+              "const b = pm.response.json();",
+              "pm.test('业务码 FORBIDDEN', function () { pm.expect(b.code).to.eql('FORBIDDEN'); });",
+              "pm.test('响应不泄露密码哈希', function () { pm.expect(pm.response.text()).not.to.include('passwordHash'); pm.expect(pm.response.text()).not.to.include('password_hash'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "59 Knife4j页面",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/doc.html",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('HTML文档入口', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "60 OpenAPI文档",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/v3/api-docs",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('有真实认证接口', function () { const d=pm.response.json(); pm.expect(d.paths).to.have.property('/api/auth/register'); pm.expect(d.paths).to.have.property('/api/health'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8080",
+      "type": "string"
+    }
+  ]
+}

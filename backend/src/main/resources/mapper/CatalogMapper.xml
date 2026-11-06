@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.yiricezhan.mapper.CatalogMapper">
+    <sql id="publicVisible">
+        e.is_public=1
+        AND e.status NOT IN ('DRAFT','CANCELLED')
+        AND v.enabled=1
+    </sql>
+    <sql id="publicColumns">
+        e.id,e.code,e.title,e.introduction,v.name AS venueName,v.city,v.address,e.opening_date AS openingDate,e.closing_date AS closingDate,e.status, (SELECT MIN(f.id)
+        FROM attachment f
+        WHERE f.exhibition_id=e.id
+        AND f.purpose='EXHIBITION_COVER'
+        AND f.public_authorized=1
+        AND f.bound_at IS NOT NULL) AS coverId, (SELECT COUNT(*)
+        FROM loan_order l
+        JOIN exhibit x ON x.id=l.exhibit_id
+        JOIN artwork a ON a.id=x.artwork_id
+        WHERE l.exhibition_id=e.id
+        AND l.status NOT IN ('SUBMITTED','REJECTED','CANCELLED')
+        AND x.enabled=1
+        AND a.enabled=1
+        AND EXISTS(SELECT 1
+        FROM attachment f
+        WHERE f.artwork_id=a.id
+        AND f.purpose='ARTWORK_PROMO'
+        AND f.public_authorized=1
+        AND f.bound_at IS NOT NULL)) AS artworkCount
+    </sql>
+    <sql id="publicFilter">
+        <include refid="publicVisible"/>
+        <if test="keyword != null and keyword != ''">
+            AND e.title LIKE CONCAT('%',#{keyword},'%')
+        </if>
+        <if test="from != null">
+            AND e.opening_date &gt;= #{from}
+        </if>
+        <if test="to != null">
+            AND e.opening_date &lt;= #{to}
+        </if>
+    </sql>
+    <select id="publicExhibitions" resultType="map">
+        SELECT
+        <include refid="publicColumns"/>
+        FROM exhibition e
+        JOIN venue v ON v.id=e.venue_id
+        WHERE
+        <include refid="publicFilter"/>
+        ORDER BY e.opening_date DESC,e.id DESC
+        LIMIT #{size}
+        OFFSET #{offset}
+    </select>
+    <select id="countPublicExhibitions" resultType="long">
+        SELECT COUNT(*)
+        FROM exhibition e
+        JOIN venue v ON v.id=e.venue_id
+        WHERE
+        <include refid="publicFilter"/>
+    </select>
+    <select id="publicExhibition" resultType="map">
+        SELECT
+        <include refid="publicColumns"/>
+        FROM exhibition e
+        JOIN venue v ON v.id=e.venue_id
+        WHERE e.id=#{id}
+        AND
+        <include refid="publicVisible"/>
+    </select>
+    <select id="publicArtworks" resultType="map">
+        SELECT a.id,a.title,a.author_name AS authorName,a.category,x.width_mm AS widthMm,x.height_mm AS heightMm,(SELECT MIN(f.id)
+        FROM attachment f
+        WHERE f.artwork_id=a.id
+        AND f.purpose='ARTWORK_PROMO'
+        AND f.public_authorized=1
+        AND f.bound_at IS NOT NULL) AS imageId
+        FROM loan_order l
+        JOIN exhibit x ON x.id=l.exhibit_id
+        JOIN artwork a ON a.id=x.artwork_id
+        WHERE l.exhibition_id=#{id}
+        AND l.status NOT IN ('SUBMITTED','REJECTED','CANCELLED')
+        AND x.enabled=1
+        AND a.enabled=1
+        AND EXISTS(SELECT 1
+        FROM attachment f
+        WHERE f.artwork_id=a.id
+        AND f.purpose='ARTWORK_PROMO'
+        AND f.public_authorized=1
+        AND f.bound_at IS NOT NULL)
+        ORDER BY l.id
+    </select>
+    <sql id="publicFileAllowed">
+        f.public_authorized=1
+        AND f.bound_at IS NOT NULL
+        AND ((f.purpose='EXHIBITION_COVER'
+        AND EXISTS(SELECT 1
+        FROM exhibition e
+        JOIN venue v ON v.id=e.venue_id
+        WHERE e.id=f.exhibition_id
+        AND
+        <include refid="publicVisible"/>
+        ))
+        OR (f.purpose='ARTWORK_PROMO'
+        AND EXISTS(SELECT 1
+        FROM artwork a
+        JOIN exhibit x ON x.artwork_id=a.id
+        JOIN loan_order l ON l.exhibit_id=x.id
+        JOIN exhibition e ON e.id=l.exhibition_id
+        JOIN venue v ON v.id=e.venue_id
+        WHERE a.id=f.artwork_id
+        AND a.enabled=1
+        AND x.enabled=1
+        AND l.status NOT IN ('SUBMITTED','REJECTED','CANCELLED')
+        AND
+        <include refid="publicVisible"/>
+        )))
+    </sql>
+    <sql id="fileColumns">
+        f.id,f.original_name AS originalName,f.storage_key AS storageKey,f.content_type AS contentType,f.size_bytes AS sizeBytes,f.purpose
+    </sql>
+    <select id="publicFile" resultType="map">
+        SELECT
+        <include refid="fileColumns"/>
+        FROM attachment f
+        WHERE f.id=#{id}
+        AND
+        <include refid="publicFileAllowed"/>
+    </select>
+    <sql id="loanScope">
+        <choose>
+            <when test="role == 'ADMIN'">
+                1=1
+            </when>
+            <when test="role == 'CURATOR'">
+                e.curator_id=#{userId}
+            </when>
+            <when test="role == 'STAFF'">
+                EXISTS(SELECT 1
+                FROM exhibition_member m
+                WHERE m.exhibition_id=e.id
+                AND m.user_id=#{userId}
+                AND m.enabled=1)
+            </when>
+            <otherwise>
+                l.provider_id=#{userId}
+            </otherwise>
+        </choose>
+    </sql>
+    <select id="privateFile" resultType="map">
+        SELECT
+        <include refid="fileColumns"/>
+        FROM attachment f
+        WHERE f.id=#{id}
+        AND ((f.purpose='UNBOUND'
+        AND f.uploaded_by=#{userId})
+        OR (f.purpose&lt;&gt;'UNBOUND'
+        AND (#{role}='ADMIN'
+        OR (
+        <include refid="publicFileAllowed"/>
+        )
+        OR (f.loan_id IS NOT NULL
+        AND EXISTS(SELECT 1
+        FROM loan_order l
+        JOIN exhibition e ON e.id=l.exhibition_id
+        WHERE l.id=f.loan_id
+        AND
+        <include refid="loanScope"/>
+        ))
+        OR (f.artwork_id IS NOT NULL
+        AND EXISTS(SELECT 1
+        FROM artwork a
+        WHERE a.id=f.artwork_id
+        AND (a.owner_id=#{userId}
+        OR EXISTS(SELECT 1
+        FROM exhibit x
+        JOIN loan_order l ON l.exhibit_id=x.id
+        JOIN exhibition e ON e.id=l.exhibition_id
+        WHERE x.artwork_id=a.id
+        AND
+        <include refid="loanScope"/>
+        ))))
+        OR (f.exhibition_id IS NOT NULL
+        AND EXISTS(SELECT 1
+        FROM exhibition e
+        WHERE e.id=f.exhibition_id
+        AND ((#{role}='CURATOR' AND e.curator_id=#{userId})
+        OR (#{role}='STAFF' AND EXISTS(SELECT 1
+        FROM exhibition_member m
+        WHERE m.exhibition_id=e.id
+        AND m.user_id=#{userId}
+        AND m.enabled=1))))))))
+    </select>
+    <sql id="exhibitionScope">
+        <choose>
+            <when test="role == 'ADMIN'">
+                1=1
+            </when>
+            <when test="role == 'CURATOR'">
+                e.curator_id=#{userId}
+            </when>
+            <when test="role == 'STAFF'">
+                EXISTS(SELECT 1
+                FROM exhibition_member m
+                WHERE m.exhibition_id=e.id
+                AND m.user_id=#{userId}
+                AND m.enabled=1)
+            </when>
+            <otherwise>
+                ((e.status='COLLECTING'
+                AND e.is_public=1)
+                OR EXISTS(SELECT 1
+                FROM loan_order ownLoan
+                WHERE ownLoan.exhibition_id=e.id
+                AND ownLoan.provider_id=#{userId}))
+            </otherwise>
+        </choose>
+    </sql>
+    <sql id="exhibitionFilter">
+        <include refid="exhibitionScope"/>
+        <if test="keyword != null and keyword != ''">
+            AND e.title LIKE CONCAT('%',#{keyword},'%')
+        </if>
+        <if test="status != null">
+            AND e.status=#{status}
+        </if>
+        <if test="from != null">
+            AND e.opening_date &gt;= #{from}
+        </if>
+        <if test="to != null">
+            AND e.opening_date &lt;= #{to}
+        </if>
+    </sql>
+    <select id="exhibitions" resultType="map">
+        SELECT e.id,e.code,e.title,v.name AS venueName,e.entry_date AS entryDate,e.opening_date AS openingDate,e.closing_date AS closingDate,e.return_due_date AS returnDueDate,e.status,e.version,e.layout_version AS layoutVersion
+        FROM exhibition e
+        JOIN venue v ON v.id=e.venue_id
+        WHERE
+        <include refid="exhibitionFilter"/>
+        ORDER BY e.created_at DESC,e.id DESC
+        LIMIT #{size}
+        OFFSET #{offset}
+    </select>
+    <select id="countExhibitions" resultType="long">
+        SELECT COUNT(*)
+        FROM exhibition e
+        WHERE
+        <include refid="exhibitionFilter"/>
+    </select>
+    <sql id="loanJoins">
+        loan_order l
+        JOIN exhibition e ON e.id=l.exhibition_id
+        JOIN exhibit x ON x.id=l.exhibit_id
+        JOIN artwork a ON a.id=x.artwork_id
+        JOIN sys_user p ON p.id=l.provider_id
+        JOIN sys_user c ON c.id=x.custodian_user_id
+        LEFT JOIN display_slot slot ON slot.id=l.installed_slot_id
+    </sql>
+    <sql id="loanColumns">
+        l.id,l.order_no AS orderNo,e.id AS exhibitionId,e.title AS exhibitionTitle,x.id AS exhibitId,x.code AS exhibitCode,a.title AS artworkTitle,p.display_name AS providerName,l.status,x.condition_status AS conditionStatus,l.is_installed AS isInstalled,l.entry_date AS entryDate,l.return_due_date AS returnDueDate,l.version,l.application_note AS applicationNote,c.display_name AS custodianName,slot.name AS slotName
+    </sql>
+    <sql id="loanFilter">
+        <include refid="loanScope"/>
+        <if test="status != null">
+            AND l.status=#{status}
+        </if>
+        <if test="exhibitionId != null">
+            AND l.exhibition_id=#{exhibitionId}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (a.title LIKE CONCAT('%',#{keyword},'%')
+            OR x.code LIKE CONCAT('%',#{keyword},'%')
+            OR l.order_no LIKE CONCAT('%',#{keyword},'%'))
+        </if>
+        <if test="from != null">
+            AND l.entry_date &gt;= #{from}
+        </if>
+        <if test="to != null">
+            AND l.entry_date &lt;= #{to}
+        </if>
+        <if test="overdue != null">
+            <choose>
+                <when test="overdue">
+                    AND l.received_at IS NOT NULL
+                    AND l.returned_at IS NULL
+                    AND l.return_due_date &lt; #{today}
+                </when>
+                <otherwise>
+                    AND NOT(l.received_at IS NOT NULL
+                    AND l.returned_at IS NULL
+                    AND l.return_due_date &lt; #{today})
+                </otherwise>
+            </choose>
+        </if>
+    </sql>
+    <select id="loans" resultType="map">
+        SELECT
+        <include refid="loanColumns"/>
+        FROM
+        <include refid="loanJoins"/>
+        WHERE
+        <include refid="loanFilter"/>
+        ORDER BY l.created_at DESC,l.id DESC
+        LIMIT #{size}
+        OFFSET #{offset}
+    </select>
+    <select id="countLoans" resultType="long">
+        SELECT COUNT(*)
+        FROM
+        <include refid="loanJoins"/>
+        WHERE
+        <include refid="loanFilter"/>
+    </select>
+    <select id="loan" resultType="map">
+        SELECT
+        <include refid="loanColumns"/>
+        FROM
+        <include refid="loanJoins"/>
+        WHERE l.id=#{id}
+        AND
+        <include refid="loanScope"/>
+    </select>
+    <select id="loanStates" resultType="map">
+        SELECT l.status,COUNT(*) AS count
+        FROM
+        <include refid="loanJoins"/>
+        WHERE
+        <include refid="loanFilter"/>
+        GROUP BY l.status
+    </select>
+    <select id="operations" resultType="map">
+        SELECT COUNT(*) AS total,COALESCE(SUM(l.received_at IS NOT NULL),0) AS received,COALESCE(SUM(l.status='RETURNED'),0) AS returned,COALESCE(SUM(l.received_at IS NOT NULL
+        AND l.returned_at IS NULL
+        AND l.return_due_date &lt; #{today}),0) AS overdue,COALESCE(SUM((SELECT COUNT(*)
+        FROM incident i
+        WHERE i.loan_id=l.id
+        AND i.status&lt;&gt;'CLOSED')),0) AS openIncidents
+        FROM
+        <include refid="loanJoins"/>
+        WHERE
+        <include refid="loanFilter"/>
+    </select>
+</mapper>

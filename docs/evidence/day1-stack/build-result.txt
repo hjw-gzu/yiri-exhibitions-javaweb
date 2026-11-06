@@ -1,0 +1,18 @@
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ stack-smoke ---
+[INFO] Building jar: E:\CodexData\work\javaweb-day1-validation\stack-smoke\target\stack-smoke-0.0.1.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ stack-smoke ---
+[INFO] Replacing main artifact E:\CodexData\work\javaweb-day1-validation\stack-smoke\target\stack-smoke-0.0.1.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to E:\CodexData\work\javaweb-day1-validation\stack-smoke\target\stack-smoke-0.0.1.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.139 s
+[INFO] Finished at: 2026-11-05T11:42:44+08:00
+[INFO] ------------------------------------------------------------------------

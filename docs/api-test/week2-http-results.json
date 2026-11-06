@@ -1,0 +1,1226 @@
+{
+  "at": "2026-11-06T15:41:32.944519+08:00",
+  "cases": [
+    {
+      "name": "健康",
+      "method": "GET",
+      "path": "/health",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登录 demo_admin",
+      "method": "POST",
+      "path": "/auth/login",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登录 demo_provider",
+      "method": "POST",
+      "path": "/auth/login",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登录 demo_curator",
+      "method": "POST",
+      "path": "/auth/login",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登录 demo_staff",
+      "method": "POST",
+      "path": "/auth/login",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登录 other_provider",
+      "method": "POST",
+      "path": "/auth/login",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "普通账号不能新建场地",
+      "method": "POST",
+      "path": "/venues",
+      "http": 403,
+      "code": "FORBIDDEN",
+      "passed": true
+    },
+    {
+      "name": "新建场地",
+      "method": "POST",
+      "path": "/venues",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "更改场地名称",
+      "method": "PATCH",
+      "path": "/venues/17",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "场地列表",
+      "method": "GET",
+      "path": "/venues?keyword=90ba09753b",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "场地详情",
+      "method": "GET",
+      "path": "/venues/17",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "新增展位",
+      "method": "POST",
+      "path": "/venues/17/slots",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "更改展位",
+      "method": "PATCH",
+      "path": "/slots/115",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "查询档期",
+      "method": "GET",
+      "path": "/venues/17/slots?fromDate=2026-11-06&toDate=2026-11-07",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "上传宣传图",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登记作品",
+      "method": "POST",
+      "path": "/artworks",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "编辑自己的作品",
+      "method": "PATCH",
+      "path": "/artworks/27",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "作品列表",
+      "method": "GET",
+      "path": "/artworks",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "作品详情",
+      "method": "GET",
+      "path": "/artworks/27",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "不可读取其他物主的新作",
+      "method": "GET",
+      "path": "/artworks/27",
+      "http": 404,
+      "code": "NOT_FOUND",
+      "passed": true
+    },
+    {
+      "name": "登记实物",
+      "method": "POST",
+      "path": "/exhibits",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "更新实物",
+      "method": "PATCH",
+      "path": "/exhibits/57",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "实物可用性清单",
+      "method": "GET",
+      "path": "/exhibits?freeFrom=2026-11-06&freeTo=2026-11-07",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "实物详情",
+      "method": "GET",
+      "path": "/exhibits/57",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主记录物况 MAINTENANCE",
+      "method": "POST",
+      "path": "/exhibits/57/condition-records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主记录物况 NORMAL",
+      "method": "POST",
+      "path": "/exhibits/57/condition-records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "上传展览封面",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "创建展览",
+      "method": "POST",
+      "path": "/exhibitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "编辑草稿",
+      "method": "PATCH",
+      "path": "/exhibitions/29",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "指派工作人员",
+      "method": "PUT",
+      "path": "/exhibitions/29/members",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "公开征集",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "公开与业务展览详情",
+      "method": "GET",
+      "path": "/exhibitions/29",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提交本人借展",
+      "method": "POST",
+      "path": "/loans",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "重复提交",
+      "method": "POST",
+      "path": "/loans",
+      "http": 409,
+      "code": "DUPLICATE_SUBMISSION",
+      "passed": true
+    },
+    {
+      "name": "越权审批",
+      "method": "POST",
+      "path": "/loans/64/decisions",
+      "http": 403,
+      "code": "FORBIDDEN",
+      "passed": true
+    },
+    {
+      "name": "禁止跳过审批接收",
+      "method": "POST",
+      "path": "/loans/64/receipts",
+      "http": 409,
+      "code": "STATE_CONFLICT",
+      "passed": true
+    },
+    {
+      "name": "批准借展",
+      "method": "POST",
+      "path": "/loans/64/decisions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "旧版本审批",
+      "method": "POST",
+      "path": "/loans/64/decisions",
+      "http": 409,
+      "code": "VERSION_CONFLICT",
+      "passed": true
+    },
+    {
+      "name": "读取展位方案",
+      "method": "GET",
+      "path": "/exhibitions/29/layout",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "保存展位与展签",
+      "method": "PUT",
+      "path": "/exhibitions/29/layout",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "失效的方案版本",
+      "method": "PUT",
+      "path": "/exhibitions/29/layout",
+      "http": 409,
+      "code": "VERSION_CONFLICT",
+      "passed": true
+    },
+    {
+      "name": "上传入场照片",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "实际入场",
+      "method": "POST",
+      "path": "/loans/64/receipts",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "受控交接照片不可公开",
+      "method": "GET",
+      "path": "/public/media/2081",
+      "http": 404,
+      "code": "NOT_FOUND",
+      "passed": true
+    },
+    {
+      "name": "移交策展人保管",
+      "method": "POST",
+      "path": "/loans/64/custody-transfers",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "未安装不能就绪",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 409,
+      "code": "BUSINESS_GUARD_FAILED",
+      "passed": true
+    },
+    {
+      "name": "实际安装",
+      "method": "POST",
+      "path": "/loans/64/installations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "检查开展条件",
+      "method": "GET",
+      "path": "/exhibitions/29/readiness",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "确认就绪",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "开展",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "获取开展后的单据版本",
+      "method": "GET",
+      "path": "/loans/64",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "开始撤展",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "获取撤展后的单据版本",
+      "method": "GET",
+      "path": "/loans/64",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "实物未撤下不能结束",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 409,
+      "code": "BUSINESS_GUARD_FAILED",
+      "passed": true
+    },
+    {
+      "name": "现场报告损伤",
+      "method": "POST",
+      "path": "/loans/64/incidents",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "异常详情",
+      "method": "GET",
+      "path": "/incidents/21",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "越权读取异常",
+      "method": "GET",
+      "path": "/incidents/21",
+      "http": 404,
+      "code": "NOT_FOUND",
+      "passed": true
+    },
+    {
+      "name": "异常清单",
+      "method": "GET",
+      "path": "/incidents?exhibitionId=29",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "获取挂起版本",
+      "method": "GET",
+      "path": "/loans/64",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "挂起期间实际撤下",
+      "method": "POST",
+      "path": "/loans/64/removals",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "展览结束实物仍待归还",
+      "method": "POST",
+      "path": "/exhibitions/29/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "工作人员认领",
+      "method": "POST",
+      "path": "/incidents/21/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主补充情况",
+      "method": "POST",
+      "path": "/incidents/21/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提交维护方案",
+      "method": "POST",
+      "path": "/incidents/21/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主退回复核",
+      "method": "POST",
+      "path": "/incidents/21/reviews",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "修订方案",
+      "method": "POST",
+      "path": "/incidents/21/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主认可",
+      "method": "POST",
+      "path": "/incidents/21/reviews",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "确认处置后的物况和单据版本",
+      "method": "GET",
+      "path": "/loans/64",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登记归还交接",
+      "method": "POST",
+      "path": "/loans/64/return-handovers",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "读取待归还版本",
+      "method": "GET",
+      "path": "/loans/64",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "工作人员不能代替物主确认",
+      "method": "POST",
+      "path": "/loans/64/return-confirmations",
+      "http": 403,
+      "code": "FORBIDDEN",
+      "passed": true
+    },
+    {
+      "name": "物主确认归还",
+      "method": "POST",
+      "path": "/loans/64/return-confirmations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "借展档案时间线",
+      "method": "GET",
+      "path": "/loans/64/timeline?pageSize=100",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "统计与流程对照",
+      "method": "GET",
+      "path": "/statistics/operations?exhibitionId=29",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "新开正常流程实物",
+      "method": "POST",
+      "path": "/exhibits",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "另增可用展位",
+      "method": "POST",
+      "path": "/venues/17/slots",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "上传展览封面",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "创建展览",
+      "method": "POST",
+      "path": "/exhibitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "编辑草稿",
+      "method": "PATCH",
+      "path": "/exhibitions/30",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "指派工作人员",
+      "method": "PUT",
+      "path": "/exhibitions/30/members",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "公开征集",
+      "method": "POST",
+      "path": "/exhibitions/30/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提交本人借展",
+      "method": "POST",
+      "path": "/loans",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常流程批准",
+      "method": "POST",
+      "path": "/loans/66/decisions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "实用后的同日展位仍保留",
+      "method": "PUT",
+      "path": "/exhibitions/30/layout",
+      "http": 409,
+      "code": "RESOURCE_CONFLICT",
+      "passed": true
+    },
+    {
+      "name": "重新选择可用展位",
+      "method": "PUT",
+      "path": "/exhibitions/30/layout",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "其他物主上传临时文件",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "他人附件触发交接写入回滚",
+      "method": "POST",
+      "path": "/loans/66/receipts",
+      "http": 409,
+      "code": "FILE_BINDING_CONFLICT",
+      "passed": true
+    },
+    {
+      "name": "失败后无交接、版本未变",
+      "method": "GET",
+      "path": "/loans/66",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "重新接收成功",
+      "method": "POST",
+      "path": "/loans/66/receipts",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "不得移除保管人",
+      "method": "PUT",
+      "path": "/exhibitions/30/members",
+      "http": 409,
+      "code": "BUSINESS_GUARD_FAILED",
+      "passed": true
+    },
+    {
+      "name": "正常流程安装",
+      "method": "POST",
+      "path": "/loans/66/installations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "已安装不能从布局中移除",
+      "method": "PUT",
+      "path": "/exhibitions/30/layout",
+      "http": 409,
+      "code": "BUSINESS_GUARD_FAILED",
+      "passed": true
+    },
+    {
+      "name": "正常就绪",
+      "method": "POST",
+      "path": "/exhibitions/30/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常开幕",
+      "method": "POST",
+      "path": "/exhibitions/30/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常撤展",
+      "method": "POST",
+      "path": "/exhibitions/30/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "撤展单据最新版本",
+      "method": "GET",
+      "path": "/loans/66",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常流程实际撤下",
+      "method": "POST",
+      "path": "/loans/66/removals",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常流程归还交接",
+      "method": "POST",
+      "path": "/loans/66/return-handovers",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "归还交接后版本",
+      "method": "GET",
+      "path": "/loans/66",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常流程归还结单",
+      "method": "POST",
+      "path": "/loans/66/return-confirmations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常结束",
+      "method": "POST",
+      "path": "/exhibitions/30/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "正常七态时间线",
+      "method": "GET",
+      "path": "/loans/66/timeline?pageSize=100",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登记恢复流程实物",
+      "method": "POST",
+      "path": "/exhibits",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登记恢复流程展位",
+      "method": "POST",
+      "path": "/venues/17/slots",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "上传展览封面",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "创建展览",
+      "method": "POST",
+      "path": "/exhibitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "编辑草稿",
+      "method": "PATCH",
+      "path": "/exhibitions/31",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "指派工作人员",
+      "method": "PUT",
+      "path": "/exhibitions/31/members",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "公开征集",
+      "method": "POST",
+      "path": "/exhibitions/31/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提交本人借展",
+      "method": "POST",
+      "path": "/loans",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "批准恢复流程借展",
+      "method": "POST",
+      "path": "/loans/67/decisions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "恢复流程入场",
+      "method": "POST",
+      "path": "/loans/67/receipts",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "保存恢复流程方案",
+      "method": "PUT",
+      "path": "/exhibitions/31/layout",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "为调位安装",
+      "method": "POST",
+      "path": "/loans/67/installations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "调位撤下",
+      "method": "POST",
+      "path": "/loans/67/removals",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "挂起 RECEIVED",
+      "method": "POST",
+      "path": "/loans/67/incidents",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "读取挂起版本",
+      "method": "GET",
+      "path": "/loans/67",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "认领核对",
+      "method": "POST",
+      "path": "/incidents/22/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提出按正常物况恢复",
+      "method": "POST",
+      "path": "/incidents/22/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主认可",
+      "method": "POST",
+      "path": "/incidents/22/reviews",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "恢复 RECEIVED",
+      "method": "GET",
+      "path": "/loans/67",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "同一实物重新占用自己的当日原位",
+      "method": "PUT",
+      "path": "/exhibitions/31/layout",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "确认重新安装",
+      "method": "POST",
+      "path": "/loans/67/installations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "挂起 INSTALLED",
+      "method": "POST",
+      "path": "/loans/67/incidents",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "读取挂起版本",
+      "method": "GET",
+      "path": "/loans/67",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "认领核对",
+      "method": "POST",
+      "path": "/incidents/23/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提出按正常物况恢复",
+      "method": "POST",
+      "path": "/incidents/23/records",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "物主认可",
+      "method": "POST",
+      "path": "/incidents/23/reviews",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "恢复 INSTALLED",
+      "method": "GET",
+      "path": "/loans/67",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提前退展、确认撤下",
+      "method": "POST",
+      "path": "/loans/67/withdrawals",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提前退展交接",
+      "method": "POST",
+      "path": "/loans/67/return-handovers",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提前退展归还版本",
+      "method": "GET",
+      "path": "/loans/67",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提前退展物主收件",
+      "method": "POST",
+      "path": "/loans/67/return-confirmations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "登记并发专用实物",
+      "method": "POST",
+      "path": "/exhibits",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "上传展览封面",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "创建展览",
+      "method": "POST",
+      "path": "/exhibitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "编辑草稿",
+      "method": "PATCH",
+      "path": "/exhibitions/32",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "指派工作人员",
+      "method": "PUT",
+      "path": "/exhibitions/32/members",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "公开征集",
+      "method": "POST",
+      "path": "/exhibitions/32/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提交本人借展",
+      "method": "POST",
+      "path": "/loans",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "上传展览封面",
+      "method": "POST",
+      "path": "/files",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "创建展览",
+      "method": "POST",
+      "path": "/exhibitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "编辑草稿",
+      "method": "PATCH",
+      "path": "/exhibitions/33",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "指派工作人员",
+      "method": "PUT",
+      "path": "/exhibitions/33/members",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "公开征集",
+      "method": "POST",
+      "path": "/exhibitions/33/transitions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "提交本人借展",
+      "method": "POST",
+      "path": "/loans",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "两场同时批准同一实物",
+      "responses": [
+        {
+          "loan": "68",
+          "http": 409,
+          "code": "RESOURCE_CONFLICT"
+        },
+        {
+          "loan": "69",
+          "http": 200,
+          "code": "OK"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "冲突方保持待确认",
+      "method": "GET",
+      "path": "/loans/68",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "失败事务无审批历史",
+      "method": "GET",
+      "path": "/loans/68/timeline",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "取消获批借展释放占用",
+      "method": "POST",
+      "path": "/loans/69/cancellations",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    },
+    {
+      "name": "释放后另一场重新批准",
+      "method": "POST",
+      "path": "/loans/68/decisions",
+      "http": 200,
+      "code": "OK",
+      "passed": true
+    }
+  ],
+  "pass": 151,
+  "mainLoan": "64",
+  "mainExhibition": "29",
+  "winner": "69",
+  "loser": "68"
+}

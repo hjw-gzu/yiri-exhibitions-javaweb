@@ -1,0 +1,176 @@
+{
+  "executedAt": "2026-11-05T23:49:23.531684+08:00",
+  "devBaseUrl": "http://127.0.0.1:18088",
+  "prodBaseUrl": "http://127.0.0.1:18089",
+  "scope": "Local first-week supplemental HTTP verification; not public deployment or full business-flow acceptance.",
+  "counts": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "EXTRA-CON-01",
+      "title": "同名注册并发与唯一行",
+      "passed": true,
+      "actual": {
+        "responses": [
+          {
+            "status": 201,
+            "code": "OK"
+          },
+          {
+            "status": 409,
+            "code": "DUPLICATE_SUBMISSION"
+          }
+        ],
+        "databaseRows": 1,
+        "testUsername": "concurrent_02537a7d3742"
+      }
+    },
+    {
+      "id": "EXTRA-CORS-01",
+      "title": "允许前端18087的预检",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "allowOrigin": "http://127.0.0.1:18087"
+      }
+    },
+    {
+      "id": "EXTRA-CORS-02",
+      "title": "拒绝非白名单来源预检",
+      "passed": true,
+      "actual": {
+        "status": 403,
+        "allowOrigin": null
+      }
+    },
+    {
+      "id": "EXTRA-CORS-03",
+      "title": "拒绝非白名单来源实际请求",
+      "passed": true,
+      "actual": {
+        "status": 403,
+        "allowOrigin": null
+      }
+    },
+    {
+      "id": "EXTRA-PROD-01",
+      "title": "生产配置健康探针",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "body": {
+          "code": "OK",
+          "message": "操作成功",
+          "data": {
+            "status": "UP"
+          }
+        }
+      }
+    },
+    {
+      "id": "EXTRA-PROD-02",
+      "title": "生产阻断开发环境真实存在的Knife4j静态脚本",
+      "passed": true,
+      "actual": {
+        "path": "/webjars/js/chunk-069eb437.355c4fb0.js",
+        "devStatus": 200,
+        "prodStatus": 404,
+        "retestedAt": "2026-11-05T23:52:32.626991+08:00",
+        "retestReason": "Corrected test HTML attribute parser to handle unquoted href/src; application code unchanged."
+      }
+    },
+    {
+      "id": "EXTRA-PROD-03",
+      "title": "生产关闭 /doc.html",
+      "passed": true,
+      "actual": {
+        "path": "/doc.html",
+        "status": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "EXTRA-PROD-04",
+      "title": "生产关闭 /v3/api-docs",
+      "passed": true,
+      "actual": {
+        "path": "/v3/api-docs",
+        "status": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "EXTRA-PROD-05",
+      "title": "生产关闭 /v3/api-docs/swagger-config",
+      "passed": true,
+      "actual": {
+        "path": "/v3/api-docs/swagger-config",
+        "status": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "EXTRA-PROD-06",
+      "title": "生产关闭 /swagger-ui/index.html",
+      "passed": true,
+      "actual": {
+        "path": "/swagger-ui/index.html",
+        "status": 404,
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "EXTRA-DOC-01",
+      "title": "导出17条实际OpenAPI路由",
+      "passed": true,
+      "actual": {
+        "operationCount": 17,
+        "paths": 17,
+        "export": "docs/api-doc/openapi-week1.json"
+      }
+    },
+    {
+      "id": "EXTRA-DOC-02",
+      "title": "公开6条、受保护11条安全声明",
+      "passed": true,
+      "actual": {
+        "publicCount": 6,
+        "protectedCount": 11,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "EXTRA-LOG-01",
+      "title": "本轮后端日志不含已知秘密与凭据模式",
+      "passed": true,
+      "actual": {
+        "logs": [
+          {
+            "file": "backend-dev-18088-error.log",
+            "bytes": 0,
+            "secretCategoriesFound": []
+          },
+          {
+            "file": "backend-dev-18088.log",
+            "bytes": 4907,
+            "secretCategoriesFound": []
+          },
+          {
+            "file": "backend-prod-18089-error.log",
+            "bytes": 0,
+            "secretCategoriesFound": []
+          },
+          {
+            "file": "backend-prod-18089.log",
+            "bytes": 2667,
+            "secretCategoriesFound": []
+          }
+        ],
+        "scanScope": "backend-*.log; known current DB/JWT secrets, fresh password/token, demo password, JWT/BCrypt patterns; values never exported"
+      }
+    }
+  ]
+}

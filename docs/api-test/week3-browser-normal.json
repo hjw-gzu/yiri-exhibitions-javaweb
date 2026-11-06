@@ -1,0 +1,164 @@
+{
+  "startedAt": "2026-11-06T10:19:08.728Z",
+  "flow": "normal",
+  "checks": [
+    "管理员从页面维护场地与三个真实展位",
+    "策展人创建展览、绑定封面、分配人员并开放征集",
+    "提供者从公开展览进入正确活动并提交实物",
+    "过小展位拒绝，草案未改变",
+    "撤销单步可恢复到已保存方案",
+    "保存后的展签重新读取一致",
+    "旧版返回 409，显式对照并载入服务器方案",
+    "现场成员可以读图但不能保存分配",
+    "开幕缺项关联具体借展和操作入口",
+    "已安装实物锁定，展签不可改",
+    "入场与归还分别显示实际带身份下载的图片",
+    "单展统计与归还记录一致",
+    "他人单据不可见且没有私有照片",
+    "管理员可检索用户及权限状态",
+    "视口无整页横向溢出 /workspace",
+    "视口无整页横向溢出 /studio",
+    "视口无整页横向溢出 /loans/78",
+    "视口无整页横向溢出 /loans/78",
+    "所有角色浏览器无未捕获脚本异常"
+  ],
+  "pageErrors": [],
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/venues",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/venues/25/slots",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/venues/25/slots",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/venues/25/slots",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/43/members",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/43/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/artworks",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibits",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/78/decisions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/43/layout",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/43/layout",
+      "status": 409,
+      "code": "VERSION_CONFLICT"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/78/receipts",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/78/installations",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/43/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/43/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/43/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/78/removals",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/43/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/78/return-handovers",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/78/return-confirmations",
+      "status": 200,
+      "code": "OK"
+    }
+  ],
+  "showId": "43",
+  "loanId": "78",
+  "passed": true,
+  "finishedAt": "2026-11-06T10:19:47.288Z"
+}

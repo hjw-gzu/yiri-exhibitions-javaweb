@@ -1,0 +1,13 @@
+**/node_modules
+**/target
+**/dist
+**/.git
+**/.env*
+docs
+*.mp4
+*.docx
+*.pptx
+*.zip
+backend/storage/uploads
+backend/storage/tmp
+**/*.log

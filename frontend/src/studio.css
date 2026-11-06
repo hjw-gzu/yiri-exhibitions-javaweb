@@ -1,0 +1,328 @@
+.studio button:not(.btn),
+.record-ops button:not(.btn) {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.studio button:disabled,
+.record-ops button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.studio .index-row {
+  border-bottom: 1px solid #d5d8cd;
+  line-height: 1.45;
+  padding: 1rem 0.7rem;
+}
+.studio .index-row:hover {
+  background: #eef0e7;
+}
+.studio .desk-heading button,
+.studio .desk-line button,
+.desk-paper .desk-buttons > button:not(.btn) {
+  border: 1px solid #b6baa9;
+  background: #faf9f3;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.86rem;
+  color: #693c30;
+}
+.desk-search {
+  display: block;
+  margin: 0.8rem 0;
+}
+.desk-search span {
+  display: block;
+  font-size: 0.77rem;
+  color: #555c52;
+  margin-bottom: 0.35rem;
+}
+.desk-search input {
+  width: 100%;
+  background: #fffdf8;
+  border: 1px solid #b6baa9;
+  padding: 0.65rem;
+  font: inherit;
+}
+.desk-index {
+  align-self: start;
+  max-height: min(70vh, 45rem);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.studio .show-heading {
+  background: #e8ebdf;
+  border-top: 2px solid #72826a;
+  padding: 1.25rem;
+  align-items: flex-start;
+}
+.studio .show-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  margin-top: 0.55rem;
+  overflow-wrap: anywhere;
+}
+.studio-title {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-inline: 1.3rem !important;
+  background: #ebece3;
+}
+.studio-title::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 42%;
+  background:
+    linear-gradient(90deg, #ebece3, rgba(235, 236, 227, 0.12)),
+    url('/art/city.svg') center 50% / cover;
+  z-index: -1;
+}
+.studio .desk-line:hover {
+  background: #f1f0e7;
+}
+.desk-paper h3 {
+  margin: 1.1rem 0 0.6rem;
+  font-size: 1.12rem;
+}
+.studio {
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+}
+.studio-title,
+.desk-heading,
+.desk-line,
+.index-row,
+.desk-tabs,
+.desk-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.studio-title {
+  padding: 1.8rem 0;
+  border-bottom: 2px solid #343a32;
+}
+.studio-title h1,
+.desk-paper h2,
+.desk-index h2,
+.record-ops h2 {
+  font-family: var(--serif, 'Songti SC'), serif;
+  font-weight: 500;
+}
+.studio-title h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin: 0;
+}
+.studio-title p,
+.desk-meta,
+.desk-line small,
+.index-row small,
+.ledger small {
+  color: #5d645b;
+}
+.studio-stamp {
+  background: #9c4934;
+  color: #fff8ed;
+  font-family: serif;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  padding: 0.7em 0.3em;
+}
+.desk-tabs {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #cbcfc4;
+  margin-bottom: 1.6rem;
+}
+.desk-tabs button,
+.desk-tabs a,
+.desk-entry {
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+}
+.desk-tabs [aria-pressed='true'],
+.desk-entry {
+  color: #923f2d;
+  border-bottom: 2px solid #a8543b;
+}
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.34fr) minmax(0, 1fr);
+  gap: clamp(1.3rem, 3.5vw, 3.8rem);
+}
+.desk-index,
+.desk-paper {
+  min-width: 0;
+}
+.desk-heading {
+  border-bottom: 1px solid #cdd0c6;
+  padding: 0.65rem 0;
+}
+.desk-heading h2,
+.desk-heading h3 {
+  margin: 0.3rem 0;
+}
+.desk-heading button,
+.desk-line button,
+.desk-chip,
+.record-ops button:not(.btn),
+.desk-paper summary {
+  color: #84412e;
+}
+.index-row,
+.desk-line {
+  width: 100%;
+  text-align: start;
+  padding: 1rem 0.2rem;
+  border-bottom: 1px solid #dedfd5;
+}
+.index-row[aria-current='true'] {
+  background: #e6ebde;
+  padding-left: 0.7rem;
+}
+.desk-line small,
+.index-row small {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+.desk-line button {
+  margin-left: 0.7rem;
+}
+.desk-paper {
+  padding: 0 0 2rem;
+}
+.desk-paper p {
+  overflow-wrap: anywhere;
+}
+.desk-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  background: #f0f1e8;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+.desk-form label {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+}
+.desk-form input:not([type='checkbox']),
+.desk-form select,
+.desk-form textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #aaafa1;
+  background: #fffdf6;
+  color: #242b23;
+  padding: 0.65rem;
+  font: inherit;
+}
+.desk-form textarea {
+  min-height: 4rem;
+}
+.desk-form input[type='checkbox'] {
+  width: 1em;
+  height: 1em;
+}
+.desk-form h3,
+.desk-form h2,
+.desk-form .desk-buttons,
+.desk-form > p {
+  grid-column: 1/-1;
+}
+.desk-form button.btn {
+  justify-self: start;
+  align-self: end;
+}
+.desk-buttons {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.desk-paper details {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #cdd0c6;
+}
+.desk-paper summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.desk-paper [role='alert'] {
+  border-left: 3px solid #a8543b;
+  padding: 0.75em;
+  background: #f4e5dc;
+}
+.desk-paper [role='status'] {
+  color: #385943;
+}
+.record-ops {
+  margin-top: 2rem;
+}
+.ledger {
+  list-style: none;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid #afbb9d;
+}
+.ledger li {
+  padding: 0.7rem 0;
+}
+.ledger strong,
+.ledger small {
+  display: block;
+}
+.ledger p {
+  margin: 0.25rem 0;
+}
+.incident-sheet {
+  padding: 1rem;
+  background: #f3e4db;
+  border-left: 3px solid #af593c;
+}
+.desk-chip {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #cdd0c6;
+  margin: 0.2rem;
+}
+.proof-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 28rem;
+  object-fit: contain;
+}
+.studio a:focus-visible,
+.studio button:focus-visible,
+.desk-form :focus-visible {
+  outline: 2px solid #92553a;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .desk-grid {
+    grid-template-columns: 1fr;
+  }
+  .desk-index {
+    max-height: 18rem;
+    overflow: auto;
+  }
+  .desk-tabs {
+    gap: 0;
+  }
+  .desk-tabs a,
+  .desk-tabs button {
+    padding: 0.7rem;
+  }
+  .desk-heading {
+    gap: 0.5rem;
+  }
+  .desk-form {
+    padding: 0.85rem;
+  }
+  .studio {
+    padding-top: 1rem;
+  }
+}

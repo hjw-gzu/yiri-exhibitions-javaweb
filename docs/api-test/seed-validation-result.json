@@ -1,0 +1,738 @@
+{
+  "tested_at": "2026-11-05T23:29:08.715530+08:00",
+  "database": "exhibition_week1_seed_final",
+  "server": "8.0.45",
+  "schema_sha256": "9f15fd345a9f8af9e1c21cd79e8841a7050a4306f89af69272f1a280fc917924",
+  "seed_sha256": "c15b4d60777a1926d81eee40387fd8cc9f1f3217a4fa1041af3db4824a6581e9",
+  "checks": [
+    {
+      "check": "all_tables_at_least_10",
+      "violations": 0
+    },
+    {
+      "check": "user_roles_and_enabled",
+      "violations": 0
+    },
+    {
+      "check": "curator_and_staff_roles",
+      "violations": 0
+    },
+    {
+      "check": "artwork_exhibit_loan_owners",
+      "violations": 0
+    },
+    {
+      "check": "loan_dates_equal_exhibition",
+      "violations": 0
+    },
+    {
+      "check": "custody_matches_received_and_returned",
+      "violations": 0
+    },
+    {
+      "check": "installed_slots_have_live_plan",
+      "violations": 0
+    },
+    {
+      "check": "installation_latest_fact_matches_snapshot",
+      "violations": 0
+    },
+    {
+      "check": "ended_exhibition_has_no_installed_item",
+      "violations": 0
+    },
+    {
+      "check": "ready_exhibition_items_ready",
+      "violations": 0
+    },
+    {
+      "check": "layout_venue_and_size_fit",
+      "violations": 0
+    },
+    {
+      "check": "slot_positions_within_venue",
+      "violations": 0
+    },
+    {
+      "check": "unreceived_final_has_no_active_resources",
+      "violations": 0
+    },
+    {
+      "check": "reservation_date_and_resource_match",
+      "violations": 0
+    },
+    {
+      "check": "reservation_full_initial_history",
+      "violations": 0
+    },
+    {
+      "check": "future_reservations_released_on_return_or_removal",
+      "violations": 0
+    },
+    {
+      "check": "release_preserves_used_calendar_history",
+      "violations": 0
+    },
+    {
+      "check": "release_dates_after_created",
+      "violations": 0
+    },
+    {
+      "check": "receive_handover_matches_custody_fact",
+      "violations": 0
+    },
+    {
+      "check": "return_owner_confirmation_matches_status",
+      "violations": 0
+    },
+    {
+      "check": "open_incident_matches_exception_loan",
+      "violations": 0
+    },
+    {
+      "check": "incident_assignee_is_member",
+      "violations": 0
+    },
+    {
+      "check": "closed_incident_review_is_owner",
+      "violations": 0
+    },
+    {
+      "check": "proposal_kept_separate_from_condition",
+      "violations": 0
+    },
+    {
+      "check": "incident_proposal_structured_record_matches",
+      "violations": 0
+    },
+    {
+      "check": "incident_evidence_is_private",
+      "violations": 0
+    },
+    {
+      "check": "every_handover_and_incident_has_evidence",
+      "violations": 0
+    },
+    {
+      "check": "state_log_chain_connected",
+      "violations": 0
+    },
+    {
+      "check": "state_log_final_matches_current",
+      "violations": 0
+    },
+    {
+      "check": "all_stateful_objects_have_logs",
+      "violations": 0
+    },
+    {
+      "check": "version_matches_status_changes",
+      "violations": 0
+    },
+    {
+      "check": "event_times_not_in_future",
+      "violations": 0
+    }
+  ],
+  "table_counts": {
+    "sys_user": 12,
+    "venue": 10,
+    "display_slot": 100,
+    "artwork": 20,
+    "exhibit": 40,
+    "exhibition": 10,
+    "exhibition_member": 10,
+    "loan_order": 40,
+    "layout_assignment": 33,
+    "resource_reservation": 748,
+    "handover_record": 38,
+    "processing_record": 163,
+    "incident": 13,
+    "incident_record": 49,
+    "state_change_log": 320,
+    "attachment": 81
+  },
+  "media": [
+    {
+      "id": 1,
+      "key": "demo/artwork-01.png",
+      "bytes": 14711,
+      "sha256": "4fbc8b6e5e9ad56e304be680cbdd51fdfa1757ab011226150aca5b5ab43a4ab4",
+      "ok": true
+    },
+    {
+      "id": 2,
+      "key": "demo/artwork-02.png",
+      "bytes": 16497,
+      "sha256": "5f95083f7fdf19abdf865501422177769f25d88f8968c901dc1e56dc6e68b055",
+      "ok": true
+    },
+    {
+      "id": 3,
+      "key": "demo/artwork-03.png",
+      "bytes": 18305,
+      "sha256": "6c00c02ce6c45cfeacfb6eb2dc26ed27049160e1672e8803549e4f38792e89a6",
+      "ok": true
+    },
+    {
+      "id": 4,
+      "key": "demo/artwork-04.png",
+      "bytes": 15976,
+      "sha256": "7e5d8d085e14cfc300d6d94a7f3698098a7d75d2dfebc590f1d187adf15edb5c",
+      "ok": true
+    },
+    {
+      "id": 5,
+      "key": "demo/artwork-05.png",
+      "bytes": 16426,
+      "sha256": "58c6d0380834739a8b561ba5bb1672abadaaf732f8661987d90c4e5a00108e69",
+      "ok": true
+    },
+    {
+      "id": 6,
+      "key": "demo/artwork-06.png",
+      "bytes": 16915,
+      "sha256": "cfe39c3b14aa4d5e22047a8ed09a4e302a6af2473e6644238c6f592121c8ad47",
+      "ok": true
+    },
+    {
+      "id": 7,
+      "key": "demo/artwork-07.png",
+      "bytes": 19622,
+      "sha256": "c3564e7f81337ce14e74959c2d8ed86fca487dded01ff22a02a384e0ebb7af0e",
+      "ok": true
+    },
+    {
+      "id": 8,
+      "key": "demo/artwork-08.png",
+      "bytes": 15295,
+      "sha256": "c45539cba55ed3fabc6ebd330b17db662645403bf9256040d052b6118cee138e",
+      "ok": true
+    },
+    {
+      "id": 9,
+      "key": "demo/artwork-09.png",
+      "bytes": 15337,
+      "sha256": "e68bb788a5169cfdc14d255d3edb996b0d9ed386a7b40cc341284cd1330adf26",
+      "ok": true
+    },
+    {
+      "id": 10,
+      "key": "demo/artwork-10.png",
+      "bytes": 14590,
+      "sha256": "76b1e666d6fbe50499f3ffdbbec1dfe78cc7dcc203869ab90f5273dbf370e750",
+      "ok": true
+    },
+    {
+      "id": 11,
+      "key": "demo/artwork-11.png",
+      "bytes": 13887,
+      "sha256": "5e1e0aff2b95826565de282a7cb31720ee95c2e6fce65d622eafee9741352b04",
+      "ok": true
+    },
+    {
+      "id": 12,
+      "key": "demo/artwork-12.png",
+      "bytes": 15803,
+      "sha256": "bf0d8bf8bcf929b4696efecd0d08cb279c8231b42b0b24a1c0ea7efab81362ae",
+      "ok": true
+    },
+    {
+      "id": 13,
+      "key": "demo/artwork-13.png",
+      "bytes": 18047,
+      "sha256": "f3cb23412ccf11b1c6139785a7d9a03c8c78f52e1f8a2ff9f53847fccf46d956",
+      "ok": true
+    },
+    {
+      "id": 14,
+      "key": "demo/artwork-14.png",
+      "bytes": 14162,
+      "sha256": "bfafeadec9679b90030d3ba4af1e4612b11d479ed1a425522dcdd08bed1c7d1d",
+      "ok": true
+    },
+    {
+      "id": 15,
+      "key": "demo/artwork-15.png",
+      "bytes": 15853,
+      "sha256": "2d5ee325c7c63c6c173ab453954b64840a969b11f366b340932da3a601d96956",
+      "ok": true
+    },
+    {
+      "id": 16,
+      "key": "demo/artwork-16.png",
+      "bytes": 14844,
+      "sha256": "77bcb8ce14ce37cdefa46ac10f35bfe51986146e68f66e601906125717dd777c",
+      "ok": true
+    },
+    {
+      "id": 17,
+      "key": "demo/artwork-17.png",
+      "bytes": 20567,
+      "sha256": "5cdd8746f38feeee871677c4e261290d336c6540c1a4a2cc3d8f752b237f25fc",
+      "ok": true
+    },
+    {
+      "id": 18,
+      "key": "demo/artwork-18.png",
+      "bytes": 15748,
+      "sha256": "0cc24cdb629c6a0de4c5a660ae8ffda9585921dd121de75a8909b93843a3c215",
+      "ok": true
+    },
+    {
+      "id": 19,
+      "key": "demo/artwork-19.png",
+      "bytes": 14867,
+      "sha256": "fb5ee65eb1ba82f45834b5d091a7ee872d8ded43b2197077c8c15a07fba26f86",
+      "ok": true
+    },
+    {
+      "id": 20,
+      "key": "demo/artwork-20.png",
+      "bytes": 13256,
+      "sha256": "a964716cee7a6b7da5c089d154047cb28467c266a27d35914f00a85fef659286",
+      "ok": true
+    },
+    {
+      "id": 1001,
+      "key": "demo/cover-01.png",
+      "bytes": 16613,
+      "sha256": "8d57b5bc6a3766e24fc5114d8265056268de7d0803edb6b269a95e91f1c7d82a",
+      "ok": true
+    },
+    {
+      "id": 1002,
+      "key": "demo/cover-02.png",
+      "bytes": 17026,
+      "sha256": "b12b4711bdd334596b73a812da3977765f189fb5a6e01eb7c1fefc30c8ee1995",
+      "ok": true
+    },
+    {
+      "id": 1003,
+      "key": "demo/cover-03.png",
+      "bytes": 19546,
+      "sha256": "b491c09ca700fb6eed0ecb036861159f0c3f6ba03b6550c30a8c867d7f5c055b",
+      "ok": true
+    },
+    {
+      "id": 1004,
+      "key": "demo/cover-04.png",
+      "bytes": 16529,
+      "sha256": "258e67b562649761011bcbc4d53465706ae0ef74d36cf9fd6e09294c96f56be3",
+      "ok": true
+    },
+    {
+      "id": 1005,
+      "key": "demo/cover-05.png",
+      "bytes": 17241,
+      "sha256": "9ea075e63cf7d0a691ecc75069607be611647d3515233b3263cb7a71a7a7b0ad",
+      "ok": true
+    },
+    {
+      "id": 1006,
+      "key": "demo/cover-06.png",
+      "bytes": 19123,
+      "sha256": "3caf4131da3f42521ab97deeb829b754a79333472890fe2082e9cc7b1e093f10",
+      "ok": true
+    },
+    {
+      "id": 1007,
+      "key": "demo/cover-07.png",
+      "bytes": 21120,
+      "sha256": "22d4b1a2b4ab108f44426ce70f1dada12b4e6c9c557f1db4147031c86d6d1a2a",
+      "ok": true
+    },
+    {
+      "id": 1008,
+      "key": "demo/cover-08.png",
+      "bytes": 16812,
+      "sha256": "7b31857516dc3dcdd907c03052ddd3c84a870fb5decdde601c830077c2b721ee",
+      "ok": true
+    },
+    {
+      "id": 1009,
+      "key": "demo/cover-09.png",
+      "bytes": 15963,
+      "sha256": "ab86ddb443eeabaa058a3d08a13f11f1af36663f0c5d417c8eaf8f80fe346844",
+      "ok": true
+    },
+    {
+      "id": 1010,
+      "key": "demo/cover-10.png",
+      "bytes": 16265,
+      "sha256": "76a5f5e1c999cb6417919d2aa263e4cf588a9f1fb2d329f0ab628e29eb1edeac",
+      "ok": true
+    },
+    {
+      "id": 2001,
+      "key": "demo/handover-001.png",
+      "bytes": 21669,
+      "sha256": "53b3080fb70a389a4464b6dd7d9fcd6210888f642aefda7057fa51ef42621d6b",
+      "ok": true
+    },
+    {
+      "id": 2002,
+      "key": "demo/handover-002.png",
+      "bytes": 18529,
+      "sha256": "1bea8b3cc74c57f12ee62c1e9050fa25762af1c69248c12cd70db7c38b166685",
+      "ok": true
+    },
+    {
+      "id": 2003,
+      "key": "demo/handover-003.png",
+      "bytes": 23484,
+      "sha256": "0be1abe2bc7350066e40603c0cb27761feba4095019fa2921fd27d335be7696b",
+      "ok": true
+    },
+    {
+      "id": 2004,
+      "key": "demo/incident-001.png",
+      "bytes": 21119,
+      "sha256": "ee87ccf1f73dfb347e319a6ad0afc970fe457047a92875d50caa59451254dcf0",
+      "ok": true
+    },
+    {
+      "id": 2005,
+      "key": "demo/handover-004.png",
+      "bytes": 18558,
+      "sha256": "c8fa2a6c30db164706bf7f8a450090e1fd2ab4959ae5c80c9f5d0d194a93a6c4",
+      "ok": true
+    },
+    {
+      "id": 2006,
+      "key": "demo/incident-002.png",
+      "bytes": 16935,
+      "sha256": "bee16881f1a36a94f98d388c168f2234936faece62f24358b39e78d69c74e88d",
+      "ok": true
+    },
+    {
+      "id": 2007,
+      "key": "demo/handover-005.png",
+      "bytes": 19384,
+      "sha256": "3dfdf1584a6ffb5f02992454373878029bb068c6ab6fb78634ec70d3fa009da8",
+      "ok": true
+    },
+    {
+      "id": 2008,
+      "key": "demo/incident-003.png",
+      "bytes": 17602,
+      "sha256": "cca2d375366657767211d0db039553a1f5365acce1aada415b8135bca6c31a34",
+      "ok": true
+    },
+    {
+      "id": 2009,
+      "key": "demo/handover-006.png",
+      "bytes": 18383,
+      "sha256": "0fb1cadcf458fafdeaa5cbd1029682e82ad8b4d4a5946dabd9bdf2be347ad19c",
+      "ok": true
+    },
+    {
+      "id": 2010,
+      "key": "demo/handover-007.png",
+      "bytes": 18973,
+      "sha256": "e7071d5b470298550aa90fc8c97ccb3027c610f8ab2491b5acd20145a83fda6c",
+      "ok": true
+    },
+    {
+      "id": 2011,
+      "key": "demo/handover-008.png",
+      "bytes": 22344,
+      "sha256": "ed86e5f5d8975425a0a4d8f722d89203f29082cb3bb5a1b7e040db6f543a52d1",
+      "ok": true
+    },
+    {
+      "id": 2012,
+      "key": "demo/incident-004.png",
+      "bytes": 20094,
+      "sha256": "b6a3de25417f91e2a50f38308aa7bc9e935489fb66a1c4e969a589621c42bea0",
+      "ok": true
+    },
+    {
+      "id": 2013,
+      "key": "demo/handover-009.png",
+      "bytes": 18726,
+      "sha256": "d1510747528c5a13eae99791d0e330b7080474cf7ad6529c8b0879cfde064ffc",
+      "ok": true
+    },
+    {
+      "id": 2014,
+      "key": "demo/incident-005.png",
+      "bytes": 16646,
+      "sha256": "9b20ea42193a379bc781e317fb90cdc5c05c466c6680dc85e0c6a993628f48bc",
+      "ok": true
+    },
+    {
+      "id": 2015,
+      "key": "demo/handover-010.png",
+      "bytes": 20173,
+      "sha256": "339d24c39094699e1c73e13c6e7d8d0b9a7e51c99ff5cfb1298b1d273e2c9a2e",
+      "ok": true
+    },
+    {
+      "id": 2016,
+      "key": "demo/incident-006.png",
+      "bytes": 18278,
+      "sha256": "7b46cf627e2f8584b8e91ac52357a3e9c3214feaed4d9f7e628e6639a2811118",
+      "ok": true
+    },
+    {
+      "id": 2017,
+      "key": "demo/handover-011.png",
+      "bytes": 19036,
+      "sha256": "2fb99a47458b125c4dd1c4b87fa336152e2ba341d066d6fe107a7f121bb51292",
+      "ok": true
+    },
+    {
+      "id": 2018,
+      "key": "demo/handover-012.png",
+      "bytes": 23853,
+      "sha256": "4049d97734eab8bf639f831e30add7d0f1a362addc0a0fa3155a7ad00f4a67c7",
+      "ok": true
+    },
+    {
+      "id": 2019,
+      "key": "demo/handover-013.png",
+      "bytes": 18925,
+      "sha256": "c7bcc0b26e0699e1ac6863981e515ab1c9237463fd3e03a3e2548a9fc99952af",
+      "ok": true
+    },
+    {
+      "id": 2020,
+      "key": "demo/incident-007.png",
+      "bytes": 16779,
+      "sha256": "3f2046e0767ec75b7c6d8ea43146c2fcdeeb22153a74f069b940ce964dff3a7c",
+      "ok": true
+    },
+    {
+      "id": 2021,
+      "key": "demo/handover-014.png",
+      "bytes": 19249,
+      "sha256": "57b5cb0b263167c77d8f5c360dda2bdb848057da79a7ca14f304a4dc3077d0e7",
+      "ok": true
+    },
+    {
+      "id": 2022,
+      "key": "demo/handover-015.png",
+      "bytes": 19006,
+      "sha256": "5198d1ec4ebe5202bebc5ce99aed9942cab9264b8a9ff822aa182155bfa673fd",
+      "ok": true
+    },
+    {
+      "id": 2023,
+      "key": "demo/handover-016.png",
+      "bytes": 17941,
+      "sha256": "6fb7ee13577ed35ba4a8c540342c41fce4cd89ebc69ed5544dea8f0b4076df6a",
+      "ok": true
+    },
+    {
+      "id": 2024,
+      "key": "demo/handover-017.png",
+      "bytes": 18001,
+      "sha256": "7fb4df0eb0cb44f623a299e26ce07fb2dc582ca2d3f453b966c3ff2747d55080",
+      "ok": true
+    },
+    {
+      "id": 2025,
+      "key": "demo/incident-008.png",
+      "bytes": 16384,
+      "sha256": "17784de98c10bd9535740e5b58a50c15318098db230ce81efec865cf32475759",
+      "ok": true
+    },
+    {
+      "id": 2026,
+      "key": "demo/handover-018.png",
+      "bytes": 17916,
+      "sha256": "ab5cc7b6f972eec85b4de1216ed0cb10ea83092992185001e74ab1dcf3465041",
+      "ok": true
+    },
+    {
+      "id": 2027,
+      "key": "demo/handover-019.png",
+      "bytes": 19198,
+      "sha256": "f7a6fdc7357816691c16a67fb269ba4703824e256ef7401c26351b1269e5dfbd",
+      "ok": true
+    },
+    {
+      "id": 2028,
+      "key": "demo/incident-009.png",
+      "bytes": 17277,
+      "sha256": "d2c1f3281613ab39a4fd4893301acd0b0b7a17f2a43203a99adfb59890adc90a",
+      "ok": true
+    },
+    {
+      "id": 2029,
+      "key": "demo/handover-020.png",
+      "bytes": 19020,
+      "sha256": "974d2ee7a7e3b132fb07eed989797dae286fdb6c43ec4c49e1cd3102966a36b6",
+      "ok": true
+    },
+    {
+      "id": 2030,
+      "key": "demo/handover-021.png",
+      "bytes": 22053,
+      "sha256": "cecde4805d0fd6ba611964250f816dd4d1e056885d59aa8db4543f8bb2a859f8",
+      "ok": true
+    },
+    {
+      "id": 2031,
+      "key": "demo/incident-010.png",
+      "bytes": 20364,
+      "sha256": "3c1b75f3bcb10df054ce584dd3358021bcb665e00802e2f428aaf932688e3413",
+      "ok": true
+    },
+    {
+      "id": 2032,
+      "key": "demo/handover-022.png",
+      "bytes": 21648,
+      "sha256": "16def0cb24dd7120a7928e2a9313baf5d02b30d54a25006ffaaff3cba0b87b7d",
+      "ok": true
+    },
+    {
+      "id": 2033,
+      "key": "demo/handover-023.png",
+      "bytes": 19009,
+      "sha256": "0e2e50c117e84705a1d85b0714cf6c0962f3e04d7f1918d6035b0d48e1f60fd9",
+      "ok": true
+    },
+    {
+      "id": 2034,
+      "key": "demo/incident-011.png",
+      "bytes": 16344,
+      "sha256": "4a9f95324a0d0c817e59861c1b86222c411021d464efd623462f6a5b8810d397",
+      "ok": true
+    },
+    {
+      "id": 2035,
+      "key": "demo/handover-024.png",
+      "bytes": 18371,
+      "sha256": "e36adfda26c8a7a2066937e8c4f597619e4921d811087ae04e43d1b5af41147b",
+      "ok": true
+    },
+    {
+      "id": 2036,
+      "key": "demo/handover-025.png",
+      "bytes": 20337,
+      "sha256": "7dd9b8b876e1c944f2ffe88b3e241913ce4141eba73dcb5f3c60d1248384082b",
+      "ok": true
+    },
+    {
+      "id": 2037,
+      "key": "demo/incident-012.png",
+      "bytes": 18219,
+      "sha256": "b6289e0b9c24ce36fef0ea51370cc9ed83170825e61c36fdde9d5aff873ce4f8",
+      "ok": true
+    },
+    {
+      "id": 2038,
+      "key": "demo/handover-026.png",
+      "bytes": 20182,
+      "sha256": "dffc5c7ddd0830321218d0dff707fae7a39ddffb35944aa7658f0a67e4a50345",
+      "ok": true
+    },
+    {
+      "id": 2039,
+      "key": "demo/handover-027.png",
+      "bytes": 19550,
+      "sha256": "b787fbea003ca0d5471de66f4855b944c0447cbc8d07a9e63935ab4dc536a973",
+      "ok": true
+    },
+    {
+      "id": 2040,
+      "key": "demo/incident-013.png",
+      "bytes": 17685,
+      "sha256": "cadfddecdad824812b7e4bb445fe908a0d7d0c5c6a33d44353b34b2e12070a2e",
+      "ok": true
+    },
+    {
+      "id": 2041,
+      "key": "demo/handover-028.png",
+      "bytes": 19545,
+      "sha256": "d388242977c177b0001c3f41bed98ec16f9635195a0febf322394e89cbc36b39",
+      "ok": true
+    },
+    {
+      "id": 2042,
+      "key": "demo/handover-029.png",
+      "bytes": 23947,
+      "sha256": "a67dc37af468c9071c399b9d1161fe99dc49e0411527f9b993f40f7095980057",
+      "ok": true
+    },
+    {
+      "id": 2043,
+      "key": "demo/handover-030.png",
+      "bytes": 23598,
+      "sha256": "6c24d02e137fd6761234debd51a54571ea62d5548786eb6615ac76e7008b6663",
+      "ok": true
+    },
+    {
+      "id": 2044,
+      "key": "demo/handover-031.png",
+      "bytes": 18924,
+      "sha256": "8875045dc814039136b7f7781cd9cee6c989a05cd018bf2ba5de72c9d97aa0f5",
+      "ok": true
+    },
+    {
+      "id": 2045,
+      "key": "demo/handover-032.png",
+      "bytes": 18891,
+      "sha256": "e4728add734ce6b386accab5352a5ccb52f2a38e7ba3decb357022e149cb867b",
+      "ok": true
+    },
+    {
+      "id": 2046,
+      "key": "demo/handover-033.png",
+      "bytes": 19509,
+      "sha256": "b0d096fa6aa449c34a4f84cd6258f6f5e55df7462066f15651719b4fc1a5fe4a",
+      "ok": true
+    },
+    {
+      "id": 2047,
+      "key": "demo/handover-034.png",
+      "bytes": 19340,
+      "sha256": "8d8c4b5787e0f8d6f65a5f991119c50614915dd461ff9966dafbbcac154bfcb0",
+      "ok": true
+    },
+    {
+      "id": 2048,
+      "key": "demo/handover-035.png",
+      "bytes": 18156,
+      "sha256": "fa7375b4a7c0d369f06fba3e7390d80599b1e34840b42e9e587ae17990681458",
+      "ok": true
+    },
+    {
+      "id": 2049,
+      "key": "demo/handover-036.png",
+      "bytes": 17914,
+      "sha256": "92f7073af4109324b51e04f406c9486d11ab60f4cf8f39f9fad70b6ddecf4885",
+      "ok": true
+    },
+    {
+      "id": 2050,
+      "key": "demo/handover-037.png",
+      "bytes": 18896,
+      "sha256": "42d0dbb5c27155b14723e6713626037cfc064d2841f5dedefa45874aa238367b",
+      "ok": true
+    },
+    {
+      "id": 2051,
+      "key": "demo/handover-038.png",
+      "bytes": 20664,
+      "sha256": "c6e42b916a9abf7eea2dbac5fd03c6bca6a98ea9148486568feda18eda44dfd9",
+      "ok": true
+    }
+  ],
+  "initialization": {
+    "database": "exhibition_week1_seed_final",
+    "schema": "exit 0",
+    "seed": "exit 0",
+    "mode": "fresh empty schema; each script executed once",
+    "simulated_midnight": false,
+    "at": "2026-11-05T23:29:08.501119"
+  },
+  "scope": "Database seed initialization and relational/file consistency only; not service, HTTP or authorization acceptance.",
+  "passed": true,
+  "bcrypt": {
+    "accounts": 12,
+    "correct_password_and_wrong_password_check": true
+  }
+}

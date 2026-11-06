@@ -1,0 +1,165 @@
+{
+  "executed_at": "2026-11-05T11:56:02.615972+08:00",
+  "database": "exhibition_day1_final_v2",
+  "server": "33307\t8.0.45",
+  "scope": "Database constraints only, not seed or Service/API tests",
+  "schema_sha256": "9f15fd345a9f8af9e1c21cd79e8841a7050a4306f89af69272f1a280fc917924",
+  "results": [
+    {
+      "id": "DB-01",
+      "title": "最新版DDL在新空库一次执行",
+      "status": "PASS",
+      "sha256": "9f15fd345a9f8af9e1c21cd79e8841a7050a4306f89af69272f1a280fc917924",
+      "server": "33307\t8.0.45",
+      "inventory": "tables\t16\nCHECK\t50\nFOREIGN KEY\t52\nPRIMARY KEY\t16\nUNIQUE\t26\nfks\t52",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_ms": 328.8
+      }
+    },
+    {
+      "id": "DB-02",
+      "title": "登录名大小写重复被唯一索引拒绝",
+      "status": "PASS",
+      "failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1062 (23000) at line 1: Duplicate entry 'DB_OWNER_A' for key 'sys_user.uk_user_username'",
+        "elapsed_ms": 54.9
+      },
+      "remaining_count": "1"
+    },
+    {
+      "id": "DB-03",
+      "title": "零尺寸被CHECK拒绝且原值保留",
+      "status": "PASS",
+      "failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_exhibit_dimensions' is violated.",
+        "elapsed_ms": 75.6
+      },
+      "width_after": 400
+    },
+    {
+      "id": "DB-04",
+      "title": "物主及预约实物复合外键拒绝错绑",
+      "status": "PASS",
+      "owner_failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`exhibition_day1_final_v2`.`loan_order`, CONSTRAINT `fk_loan_exhibit_owner` FOREIGN KEY (`exhibit_id`, `provider_id`) REFERENCES `exhibit` (`id`, `owner_id`))",
+        "elapsed_ms": 59.3
+      },
+      "reservation_failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`exhibition_day1_final_v2`.`resource_reservation`, CONSTRAINT `fk_reservation_loan_exhibit` FOREIGN KEY (`loan_id`, `exhibit_id`) REFERENCES `loan_order` (`id`, `exhibit_id`))",
+        "elapsed_ms": 57.3
+      }
+    },
+    {
+      "id": "DB-05",
+      "title": "实物和展位同日均拒绝重复预约",
+      "status": "PASS",
+      "exhibit_failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1062 (23000) at line 1: Duplicate entry '1-2026-11-12' for key 'resource_reservation.uk_reservation_exhibit_day'",
+        "elapsed_ms": 56.9
+      },
+      "slot_failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1062 (23000) at line 1: Duplicate entry '1-2026-11-12' for key 'resource_reservation.uk_reservation_slot_day'",
+        "elapsed_ms": 60.3
+      }
+    },
+    {
+      "id": "DB-06",
+      "title": "释放后重新占用成功且历史行保留",
+      "status": "PASS",
+      "counts_type_total_active_released": "EXHIBIT\t2\t1\t1\nSLOT\t2\t1\t1"
+    },
+    {
+      "id": "DB-07",
+      "title": "实际展位唯一且安装状态必须有事实",
+      "status": "PASS",
+      "conflict": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'loan_order.uk_loan_installed_slot'",
+        "elapsed_ms": 60.6
+      },
+      "missing_fact": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_loan_installation' is violated.",
+        "elapsed_ms": 61.1
+      },
+      "installed_count": "1"
+    },
+    {
+      "id": "DB-08",
+      "title": "异常唯一及结构化处置物况约束",
+      "status": "PASS",
+      "failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'incident.uk_incident_active_loan'",
+        "elapsed_ms": 54.4
+      },
+      "missing_condition_failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_incident_review_resolution' is violated.",
+        "elapsed_ms": 61.7
+      },
+      "invalid_restore_failure": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "ERROR 3819 (HY000) at line 1: Check constraint 'ck_incident_review_resolution' is violated.",
+        "elapsed_ms": 62.1
+      },
+      "total_closed_open": "2\t1\t1"
+    },
+    {
+      "id": "DB-09",
+      "title": "两个真实客户端重叠竞争一成一败",
+      "status": "PASS",
+      "clients": [
+        {
+          "loan_id": 5,
+          "started_ms": 3.3,
+          "exit_code": 0,
+          "stdout": "83\nLOCK_HELD",
+          "stderr": "",
+          "elapsed_ms": 1261.0
+        },
+        {
+          "loan_id": 6,
+          "started_ms": 3.3,
+          "exit_code": 1,
+          "stdout": "82",
+          "stderr": "ERROR 1062 (23000) at line 1: Duplicate entry '3-2026-11-12' for key 'resource_reservation.uk_reservation_exhibit_day'",
+          "elapsed_ms": 1260.9
+        }
+      ],
+      "winner_loan_and_active_count": "5\t1"
+    },
+    {
+      "id": "DB-10",
+      "title": "多表写入中途冲突后显式ROLLBACK无残留",
+      "status": "PASS",
+      "before_status_version": "SUBMITTED\t0",
+      "rollback_client": {
+        "exit_code": 0,
+        "stdout": "TX_AFTER\tSUBMITTED\t0\nLOG_AFTER\t0\nRESOURCE_AFTER\t1",
+        "stderr": "ERROR 1062 (23000) at line 4: Duplicate entry '3-2026-11-12' for key 'resource_reservation.uk_reservation_exhibit_day'",
+        "elapsed_ms": 52.2
+      }
+    }
+  ]
+}

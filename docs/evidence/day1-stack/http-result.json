@@ -1,0 +1,13 @@
+{
+  "health": {
+    "database": 1,
+    "status": "UP"
+  },
+  "openapiVersion": "3.1.0",
+  "documentedHealth": true,
+  "knife4jStatus": 200,
+  "swaggerConfigUrl": "/v3/api-docs",
+  "previewStatus": 200,
+  "bindAddress": "127.0.0.1",
+  "port": 18085
+}

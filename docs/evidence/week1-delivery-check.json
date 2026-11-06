@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-11-06T00:09:43.684206+08:00",
+  "scope": "Source/document snapshot; node_modules, target, dist and local runtime secrets excluded.",
+  "relativeMarkdownLinksChecked": 182,
+  "missingLinks": [],
+  "knownPrivateRuntimeValueMatches": 0,
+  "screenshots": [
+    "desktop-exhibition.jpg",
+    "desktop-home.jpg",
+    "desktop-loan-detail.jpg",
+    "desktop-workspace.jpg",
+    "knife4j.jpg",
+    "mobile-empty-workspace.jpg",
+    "mobile-home.jpg",
+    "mobile-loan-detail.jpg"
+  ],
+  "sourceJarSha256": "9b480d79434ee5d9ddda6d73f6952957e1d14b728bf63b9827310f046a67e980",
+  "schemaSha256": "9f15fd345a9f8af9e1c21cd79e8841a7050a4306f89af69272f1a280fc917924",
+  "seedSha256": "c15b4d60777a1926d81eee40387fd8cc9f1f3217a4fa1041af3db4824a6581e9"
+}
