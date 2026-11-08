@@ -28,8 +28,8 @@ java -jar backend/target/exhibition-backend-1.0.0.jar
 | [接口导出](docs/api-doc/openapi-1.0.0.json)、[最终验证](docs/final-acceptance.md)、[业务记录](docs/business-flow-record.md) | 参数、结果、异常、权限、竞态与回滚 |
 | [课程学习映射](docs/course-learning-map.md)、[评分要求](docs/course-requirements-checklist.md) | 教学方法、源码入口与 R01—R32 |
 | [贡献表](docs/contribution-table.md)、[AI 使用说明](docs/ai-usage-statement.md) | 已发生的工作及学生本人复核登记 |
-| [课程设计报告](课程设计报告.docx)、[演示 PPT](项目演示.pptx)、[运行演示](运行演示.mp4) | 教师模板报告、演示讲稿与实际页面录像 |
+| [课程设计报告](课程设计报告.docx)、[演示 PPT](项目演示.pptx)、[运行演示](运行演示.mp4) | 20 页教师模板报告、20 页演示文稿与实际页面录像 |
 
 登录演示账号为 `demo_provider`（提供者）、`demo_curator`（策展人）、`demo_staff`（现场）、`demo_admin`（管理）。本地演示口令均为 `Cezhan2026!`。只在演示数据环境中使用这些账号。
 
-最终源码与报告、PPT、视频随 Git 标签 `v1.0.2` 保存，构建产物与版本校验文件随 ZIP 交付。生产模式已在本机用 Nginx、JAR、MySQL 联调。国内公网与容器实机验证的条件见部署说明。
+最终源码与报告、PPT、视频随 Git 标签 `v1.0.3` 保存，构建产物与版本校验文件随 ZIP 交付。本次修订整理报告和演示文稿，应用源码沿用 v1.0.2。生产模式已在本机用 Nginx、JAR、MySQL 联调。国内公网与容器实机验证的条件见部署说明。
