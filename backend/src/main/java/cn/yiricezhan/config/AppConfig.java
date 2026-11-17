@@ -96,6 +96,7 @@ public class AppConfig implements WebMvcConfigurer {
                     .allowedOrigins(allowed)
                     .allowedMethods("GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS")
                     .allowedHeaders("Authorization", "Content-Type", "X-Request-Id")
+                    .exposedHeaders("X-Correlation-Id")
                     .allowCredentials(false)
                     .maxAge(600);
         }

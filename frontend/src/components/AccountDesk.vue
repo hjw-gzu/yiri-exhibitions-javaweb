@@ -1,7 +1,9 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { roles, auth, clearSession } from '../api';
-import { change, read, useOperation } from '../studio';
+import PageControls from './PageControls.vue';
+import { change, read, readPage, useOperation } from '../studio';
+const auditUser = ref(null), audits = ref(null);
 const pageSize = 10,
   keyword = ref(''),
   role = ref(''),
@@ -19,6 +21,10 @@ async function load(page = 1) {
   if (enabled.value !== '') search.set('enabled', enabled.value);
   data.value = await read('/users?' + search);
   editing.value = null;
+}
+async function loadAudits(user = auditUser.value, page = 1) {
+  auditUser.value = user;
+  audits.value = await readPage(`/users/${user.id}/permission-audits`, page);
 }
 function edit(item) {
   editing.value = item;
@@ -45,7 +51,8 @@ async function save() {
       return;
     }
     await load(data.value.page);
-    message.value = '账号权限已更新';
+    await loadAudits(item);
+    message.value = '账号权限已更新，调整原因已记入历史';
   });
 }
 onMounted(() => execute(load));
@@ -81,7 +88,8 @@ onMounted(() => execute(load));
           {{ u.username }} · {{ roles[u.role] }} · {{ u.enabled ? '已启用' : '已停用' }}
         </small>
       </div>
-      <button @click="edit(u)" :disabled="busy">调整 {{ u.displayName }}</button>
+      <div class="desk-buttons"><button @click="execute(() => loadAudits(u))" :disabled="busy">{{ u.displayName }}的调整记录</button>
+      <button @click="edit(u)" :disabled="busy">调整 {{ u.displayName }}</button></div>
     </div>
     <p v-if="data && !data.records.length">没有匹配的账号。</p>
     <div class="desk-buttons" v-if="data">
@@ -100,7 +108,7 @@ onMounted(() => execute(load));
       <h3>{{ editing.displayName }} · 权限调整</h3>
       <label>
         新角色
-        <select v-model="editRole">
+        <select aria-label="新角色" v-model="editRole">
           <option v-for="(label, k) in roles" :key="k" :value="k">{{ label }}</option>
         </select>
       </label>
@@ -122,6 +130,18 @@ onMounted(() => execute(load));
         <button type="button" @click="editing = null">取消</button>
       </div>
     </form>
+    <section v-if="auditUser && audits" class="permission-history" aria-label="权限调整记录">
+      <header class="section-rule"><h3>{{ auditUser.displayName }} · 权限调整记录</h3><button type="button" @click="auditUser = null">收起记录</button></header>
+      <p v-if="!audits.total">暂无调整记录。</p>
+      <ol>
+        <li v-for="a in audits.records" :key="a.id">
+          <p><strong>{{ a.actorName }}</strong> · {{ a.occurredAt.replace('T', ' ') }}</p>
+          <p>{{ roles[a.beforeRole] }} / {{ a.beforeEnabled ? '启用' : '停用' }} → {{ roles[a.afterRole] }} / {{ a.afterEnabled ? '启用' : '停用' }}</p>
+          <p>{{ a.reason }}</p>
+        </li>
+      </ol>
+      <PageControls :data="audits" :busy="busy" label="权限调整记录分页" @page="n => execute(() => loadAudits(auditUser, n))" />
+    </section>
     <p v-if="error" role="alert">
       {{ error }}
       <button @click="execute(() => load(data?.page || 1))">重新读取</button>

@@ -34,8 +34,23 @@ public class GlobalExceptionHandler {
         org.springframework.web.multipart.MaxUploadSizeExceededException.class,
         MissingServletRequestParameterException.class
     })
-    ResponseEntity<Result<Void>> validation(Exception e) {
-        return response(400, "VALIDATION_ERROR", "参数不合法，请检查字段、长度与格式");
+    ResponseEntity<Result<java.util.Map<String, String>>> validation(Exception e) {
+        var fields = new java.util.TreeMap<String, String>();
+        if (e instanceof MethodArgumentNotValidException invalid) {
+            invalid.getBindingResult().getFieldErrors().forEach(f ->
+                fields.putIfAbsent(f.getField(), f.getDefaultMessage() == null ? "格式不正确" : f.getDefaultMessage()));
+        } else if (e instanceof ConstraintViolationException invalid) {
+            invalid.getConstraintViolations().forEach(v -> fields.putIfAbsent(
+                v.getPropertyPath().toString().replaceFirst("^.*\\.", ""), v.getMessage()));
+        } else if (e instanceof MethodArgumentTypeMismatchException invalid) {
+            fields.put(invalid.getName(), "格式或取值不正确");
+        } else if (e instanceof MissingServletRequestParameterException invalid) {
+            fields.put(invalid.getParameterName(), "不能为空");
+        }
+        String message = fields.isEmpty() ? "请求格式不正确，请检查字段、文件大小与内容" :
+                fields.entrySet().stream().map(f -> f.getKey() + "：" + f.getValue())
+                    .collect(java.util.stream.Collectors.joining("；"));
+        return ResponseEntity.badRequest().body(Result.error("VALIDATION_ERROR", message, fields));
     }
 
     @ExceptionHandler(DuplicateKeyException.class)
@@ -60,13 +75,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataAccessException.class)
     ResponseEntity<Result<Void>> database(DataAccessException e) {
-        log.error("Database operation failed: type={}", e.getClass().getSimpleName());
+        log.error("Database operation failed: traceId={}{}", org.slf4j.MDC.get("traceId"), SafeDiagnostics.describe(e));
         return response(500, "SYSTEM_ERROR", "服务暂不可用，请稍后重试");
     }
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<Result<Void>> system(Exception e) {
-        log.error("Unhandled application error: type={}", e.getClass().getSimpleName());
+        log.error("Unhandled application error: traceId={}{}", org.slf4j.MDC.get("traceId"), SafeDiagnostics.describe(e));
         return response(500, "SYSTEM_ERROR", "服务暂不可用，请稍后重试");
     }
 

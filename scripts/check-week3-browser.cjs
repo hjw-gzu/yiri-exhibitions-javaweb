@@ -62,7 +62,7 @@ async function run(){
   await c.getByRole('combobox',{name:'场地',exact:true}).selectOption({label:venue});
   await field(c,'介绍').fill('一场关于城市街景的插画展');await field(c,'公开封面').setInputFiles(asset('artwork-01.png'));
   const show=await submit(c,button(c,'保存展览'),'/exhibitions');showId=show.id;report.showId=showId;
-  await c.getByText('现场成员',{exact:true}).click();await c.getByRole('checkbox',{name:'周望',exact:true}).check();
+  await c.getByText(/^现场成员 · 已选/).click();await c.getByRole('checkbox',{name:'周望',exact:true}).check();
   await submit(c,button(c,'保存成员'),'/exhibitions/'+showId+'/members');await showPage(c);await trans(c,'PUBLISH','开放公众征集');
   ok('策展人创建展览、绑定封面、分配人员并开放征集',true);
   await p.getByRole('link',{name:'展览协作 ↗'}).click();await button(p,'＋ 新增').click();await field(p,'作品名').fill(work);
@@ -87,18 +87,25 @@ async function run(){
   await c.reload();await ticket.click();ok('保存后的展签重新读取一致',await field(c,'展签').inputValue()==='纸本微喷 · '+work);
   if(!mobile)await pic(c,'desktop-plan');
   await button(old,'C03 南侧展墙').click();await submit(old,button(old,'保存方案'),'/exhibitions/'+showId+'/layout',409);
-  await old.getByRole('heading',{name:'草案与服务器方案'}).waitFor();await button(old,'放弃本地草案，载入服务器版本').click();
-  ok('旧版返回 409，显式对照并载入服务器方案',await button(old,'保存方案').isDisabled());await old.close();
+  await old.getByRole('heading',{name:'草案与服务器方案'}).waitFor();
+  const download = old.waitForEvent('download'); await button(old,'下载草稿副本').click();
+  const backup = await download; ok('冲突草稿可以下载 JSON', backup.suggestedFilename().endsWith('.json'));
+  await button(old,'载入最新方案并逐项重用修改').click();
+  ok('待决冲突不能直接保存',await button(old,'保存方案').isDisabled());
+  await button(old,'重用此项').click();
+  await submit(old,button(old,'保存方案'),'/exhibitions/'+showId+'/layout');
+  await old.getByText(/方案已保存/).first().waitFor();
+  ok('旧版返回 409 后能逐项重用并保存新方案',await button(old,'保存方案').isDisabled());await old.close();
   await s.goto(planUrl);await s.locator('.map-mark').first().waitFor();ok('现场成员可以读图但不能保存分配',await button(s,'保存方案').count()===0);
   await showPage(c);await c.getByRole('heading',{name:'开幕准备'}).waitFor();
   ok('开幕缺项关联具体借展和操作入口',await c.locator('.readiness-panel a[href="/loans/'+loanId+'"]').count()>0);
-  await loanAction(s,'RECEIVE','入场接收','receipts',form=>form.getByLabel('现场图片（可选）').setInputFiles(asset('artwork-03.png')));
+  await loanAction(s,'RECEIVE','入场接收','receipts',form=>form.getByLabel('现场图片（可选）').setInputFiles(asset('artwork-02.png')));
   await loanAction(s,'INSTALL','确认安装','installations');
   await c.goto(planUrl);await ticket.click();ok('已安装实物锁定，展签不可改',await field(c,'展签').isDisabled());
   await showPage(c);await waitText(c,'条件已满足');await trans(c,'MARK_READY','展签与实物已经核对');await showPage(c);await trans(c,'START','正式开幕');
   await showPage(c);await trans(c,'START_DISMANTLING','展览闭幕');
   if(anomaly){
-    const incident=await loanAction(s,'REPORT','报告异常','incidents',form=>form.getByLabel('现场图片（可选）').setInputFiles(asset('artwork-04.png')));
+    const incident=await loanAction(s,'REPORT','报告异常','incidents',form=>form.getByLabel('现场图片（可选）').setInputFiles(asset('artwork-02.png')));
     const incidentId=incident.incident.id,records='/incidents/'+incidentId+'/records',reviews='/incidents/'+incidentId+'/reviews';
     await loanAction(s,'ASSIGN','认领处理',records);
     const proposal=form=>form.getByRole('combobox',{name:'交接物况',exact:true}).selectOption('MAINTENANCE');
@@ -109,7 +116,7 @@ async function run(){
     ok('损伤报告、认领、物主退回和最终复核在页面完成',true);
   }
   await loanAction(s,'REMOVE','确认已撤下','removals');await showPage(c);await trans(c,'END','实物均已撤下');
-  await loanAction(s,'RETURN_PREPARE','登记归还交接','return-handovers',form=>form.getByLabel('现场图片（可选）').setInputFiles(asset('artwork-05.png')));
+  await loanAction(s,'RETURN_PREPARE','登记归还交接','return-handovers',form=>form.getByLabel('现场图片（可选）').setInputFiles(asset('artwork-02.png')));
   await loanAction(p,'RETURN_CONFIRM','物主确认归还','return-confirmations');await loanPage(p);
   await p.locator('.comparison-pair img').nth(1).waitFor();await waitText(p,'物主已确认收件');
   const photoInfo=await p.locator('.comparison-pair img').evaluateAll(images=>images.map(i=>({src:i.currentSrc,width:i.naturalWidth})));
@@ -121,5 +128,6 @@ async function run(){
   for(const page of [a,c,p,s]){const size=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);ok('视口无整页横向溢出 '+new URL(page.url()).pathname,size[1]<=size[0]+1);}
   ok('所有角色浏览器无未捕获脚本异常',!report.pageErrors.length);
 }
-(async()=>{try{await run();report.passed=true;}catch(e){report.passed=false;report.failure=e.message;console.error(e.message);process.exitCode=1;}
+(async()=>{try{await run();report.passed=true;}catch(e){report.passed=false;report.failure=e.message;console.error(e.message);
+process.exitCode=1;}
 finally{report.finishedAt=new Date().toISOString();fs.writeFileSync(path.join(doc,'api-test','week3-browser-'+report.flow+'.json'),JSON.stringify(report,null,2));if(browser)await browser.close();console.log(JSON.stringify({flow:report.flow,passed:report.passed,checks:report.checks.length,writes:report.writes.length}));}})();

@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "一日策展—小一策展助理",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "从登录集合取得 token 后手动运行。生成请求会调用已配置的付费模型；采用前填写真实草稿编号和资料快照版本。模型密钥由后端配置，不填入此集合。"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18098/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "exhibitionId",
+      "value": "60001"
+    },
+    {
+      "key": "loanId",
+      "value": "60001"
+    },
+    {
+      "key": "draftId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "服务状态",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/assistant/status"
+      }
+    },
+    {
+      "name": "策展资料",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/assistant/exhibitions/{{exhibitionId}}/context"
+      }
+    },
+    {
+      "name": "生成草稿",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/assistant/drafts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestKey\": \"{{$guid}}\",\n  \"exhibitionId\": \"{{exhibitionId}}\",\n  \"kind\": \"PLAN\",\n  \"loanIds\": [\n    \"{{loanId}}\"\n  ],\n  \"instruction\": \"为邻里观众起草温柔易读的展览介绍\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "历史分页",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/assistant/drafts?exhibitionId={{exhibitionId}}&page=1&pageSize=5"
+      }
+    },
+    {
+      "name": "草稿详情",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/assistant/drafts/{{draftId}}"
+      }
+    },
+    {
+      "name": "人工确认采用",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/assistant/drafts/{{draftId}}/acceptance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"expectedVersion\": 0,\n  \"expectedLayoutVersion\": 0,\n  \"title\": \"请先编辑为审阅后的标题\",\n  \"body\": \"请先核对草稿资料和当前版本，再执行此请求。\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

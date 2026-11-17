@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, onBeforeUnmount } from 'vue';
+import { computed, ref, watch, onBeforeUnmount, nextTick } from 'vue';
 import { auth, clearSession } from '../api';
 const props = defineProps({ loan: { type: Object, required: true } });
 const active = ref({ RECEIVE: 0, RETURN: 0 }),
@@ -7,6 +7,13 @@ const active = ref({ RECEIVE: 0, RETURN: 0 }),
   attempt = ref(0),
   sides = ['RECEIVE', 'RETURN'];
 const captions = { RECEIVE: '入场记录', RETURN: '归还记录' };
+const lightbox = ref(null), enlarged = ref(null);
+async function enlarge(pair) {
+  enlarged.value = pair;
+  await nextTick();
+  lightbox.value?.showModal();
+}
+function closePhoto() { lightbox.value?.close(); enlarged.value = null; }
 const conditions = { NORMAL: '正常', MAINTENANCE: '维护中', RETIRED: '退役' };
 const pairs = computed(() =>
   sides.map((kind) => {
@@ -25,6 +32,7 @@ let controller;
 let generation = 0;
 let urls = [];
 function dispose() {
+  closePhoto();
   generation++;
   controller?.abort();
   urls.forEach(URL.revokeObjectURL);
@@ -88,11 +96,13 @@ onBeforeUnmount(dispose);
           <span>{{ p.record ? conditions[p.record.conditionStatus] : '待交接' }}</span>
         </header>
         <div class="capture-frame">
-          <img
+          <button class="photo-open" type="button"
             v-if="states[p.kind]?.url && p.file"
-            :src="states[p.kind].url"
-            :alt="captions[p.kind] + ' · ' + p.file.originalName"
-          />
+            :aria-label="'放大' + captions[p.kind] + ' · ' + loan.exhibitCode"
+            @click="enlarge(p)">
+            <img :src="states[p.kind].url" :alt="loan.artworkTitle + ' · ' + loan.exhibitCode + ' · ' + captions[p.kind]" />
+            <span aria-hidden="true">放大查看</span>
+          </button>
           <span v-else-if="states[p.kind]?.pending">正在读取图片…</span>
           <span v-else-if="states[p.kind]?.error" role="alert">
             {{ states[p.kind].error }}
@@ -121,5 +131,15 @@ onBeforeUnmount(dispose);
         </small>
       </article>
     </div>
+    <dialog ref="lightbox" class="photo-lightbox" aria-labelledby="photo-dialog-title" @click="$event.target === lightbox && closePhoto()" @cancel="closePhoto">
+      <template v-if="enlarged">
+        <header>
+          <h3 id="photo-dialog-title">{{ loan.exhibitCode }} · {{ captions[enlarged.kind] }}</h3>
+          <button type="button" autofocus @click="closePhoto">关闭照片</button>
+        </header>
+        <img :src="states[enlarged.kind]?.url" :alt="loan.artworkTitle + ' · ' + captions[enlarged.kind]" />
+        <p>{{ enlarged.record?.note }}</p>
+      </template>
+    </dialog>
   </section>
 </template>

@@ -1,0 +1,578 @@
+{
+  "startedAt": "2026-11-09T19:17:58",
+  "checks": [
+    {
+      "name": "真实策展姓名",
+      "passed": true
+    },
+    {
+      "name": "60001 公开五件作品",
+      "passed": true
+    },
+    {
+      "name": "60001 业务案例明确标注",
+      "passed": true
+    },
+    {
+      "name": "60002 公开五件作品",
+      "passed": true
+    },
+    {
+      "name": "60002 业务案例明确标注",
+      "passed": true
+    },
+    {
+      "name": "61001 公开五件作品",
+      "passed": true
+    },
+    {
+      "name": "61001 业务案例明确标注",
+      "passed": true
+    },
+    {
+      "name": "61002 公开五件作品",
+      "passed": true
+    },
+    {
+      "name": "61002 业务案例明确标注",
+      "passed": true
+    },
+    {
+      "name": "61003 公开五件作品",
+      "passed": true
+    },
+    {
+      "name": "61003 业务案例明确标注",
+      "passed": true
+    },
+    {
+      "name": "61004 公开五件作品",
+      "passed": true
+    },
+    {
+      "name": "61004 业务案例明确标注",
+      "passed": true
+    },
+    {
+      "name": "睡莲（百子莲） 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "睡莲（百子莲） 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "睡莲（百子莲） 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "睡莲（百子莲） 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "普尔维尔退潮时 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "普尔维尔退潮时 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "普尔维尔退潮时 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "普尔维尔退潮时 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "春花 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "春花 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "春花 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "春花 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "昂蒂布的园丁小屋 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "昂蒂布的园丁小屋 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "昂蒂布的园丁小屋 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "昂蒂布的园丁小屋 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔的别墅 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔的别墅 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔的别墅 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔的别墅 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "春景山水 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "春景山水 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "春景山水 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "春景山水 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "仿郭忠恕山水 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "仿郭忠恕山水 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "仿郭忠恕山水 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "仿郭忠恕山水 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "仿倪瓒山水 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "仿倪瓒山水 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "仿倪瓒山水 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "仿倪瓒山水 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "仿古册：倪瓒山水 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "仿古册：倪瓒山水 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "仿古册：倪瓒山水 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "仿古册：倪瓒山水 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "山水册：武陵溪 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "山水册：武陵溪 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "山水册：武陵溪 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "山水册：武陵溪 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "花瓶中的鲜花 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "花瓶中的鲜花 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "花瓶中的鲜花 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "花瓶中的鲜花 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "玫瑰瓶花 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "玫瑰瓶花 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "玫瑰瓶花 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "玫瑰瓶花 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "瓶中玫瑰 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "瓶中玫瑰 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "瓶中玫瑰 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "瓶中玫瑰 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "玻璃杯中的花 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "玻璃杯中的花 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "玻璃杯中的花 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "玻璃杯中的花 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "瓶中花束 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "瓶中花束 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "瓶中花束 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "瓶中花束 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔海岸 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔海岸 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔海岸 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "特鲁维尔海岸 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "海滩景象 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "海滩景象 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "海滩景象 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "海滩景象 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "从沙特龙码头望波尔多 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "从沙特龙码头望波尔多 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "从沙特龙码头望波尔多 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "从沙特龙码头望波尔多 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "索姆河畔圣瓦莱里港景 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "索姆河畔圣瓦莱里港景 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "索姆河畔圣瓦莱里港景 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "索姆河畔圣瓦莱里港景 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "海上风暴后的清晨 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "海上风暴后的清晨 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "海上风暴后的清晨 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "海上风暴后的清晨 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "庄野白雨 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "庄野白雨 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "庄野白雨 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "庄野白雨 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "大桥安宅骤雨 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "大桥安宅骤雨 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "大桥安宅骤雨 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "大桥安宅骤雨 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "两国花火 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "两国花火 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "两国花火 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "两国花火 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "蒲原夜雪 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "蒲原夜雪 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "蒲原夜雪 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "蒲原夜雪 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "唐崎夜雨 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "唐崎夜雨 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "唐崎夜雨 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "唐崎夜雨 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "桃枝双禽 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "桃枝双禽 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "桃枝双禽 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "桃枝双禽 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "花枝栖鸟 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "花枝栖鸟 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "花枝栖鸟 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "花枝栖鸟 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：梅枝小鸟 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：梅枝小鸟 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：梅枝小鸟 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：梅枝小鸟 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：群雀 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：群雀 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：群雀 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "花鸟册：群雀 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "芍药 题名作者来源一致",
+      "passed": true
+    },
+    {
+      "name": "芍药 本地原图校验",
+      "passed": true
+    },
+    {
+      "name": "芍药 后端返回真实原图",
+      "passed": true
+    },
+    {
+      "name": "芍药 持久化来源字段",
+      "passed": true
+    },
+    {
+      "name": "他人不能取得三十件作品管理资料",
+      "passed": true
+    },
+    {
+      "name": "绘画与来源字段可创建并持久化",
+      "passed": true
+    },
+    {
+      "name": "来源编辑保持所有权和管理员限制",
+      "passed": true
+    },
+    {
+      "name": "拒绝不合法来源地址 javascript",
+      "passed": true
+    },
+    {
+      "name": "拒绝不合法来源地址 http",
+      "passed": true
+    },
+    {
+      "name": "拒绝不合法来源地址 https",
+      "passed": true
+    },
+    {
+      "name": "旧版请求省略来源时保留原值",
+      "passed": true
+    },
+    {
+      "name": "提供者可以明确清空来源",
+      "passed": true
+    },
+    {
+      "name": "OpenAPI 覆盖 65 个接口（含策展助理）",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-11-09T19:18:00",
+  "passed": true,
+  "operations": 65,
+  "realArtworks": 30,
+  "exhibitions": 6
+}

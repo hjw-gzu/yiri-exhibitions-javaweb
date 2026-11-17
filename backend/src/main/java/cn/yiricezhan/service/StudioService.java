@@ -61,6 +61,8 @@ public class StudioService {
                         old.title().equals(d.title())
                                 && old.authorName().equals(d.authorName())
                                 && old.category().equals(d.category())
+                                && (d.sourceUrl() == null || old.sourceUrl().equals(d.sourceUrl()))
+                                && (d.sourceCredit() == null || old.sourceCredit().equals(d.sourceCredit()))
                                 && old.description().equals(Objects.toString(d.description(), ""))
                                 && d.promoAttachmentId() == null
                                 && !Boolean.TRUE.equals(d.publicConsent())
@@ -89,6 +91,7 @@ public class StudioService {
 
     public Page<Piece> pieces(
             Long id, Long art, String condition, LocalDate from, LocalDate to, int page, int size) {
+        cn.yiricezhan.validation.QueryValues.check(condition, "conditionStatus", "NORMAL", "MAINTENANCE", "RETIRED");
         if (from != null || to != null) dates(from, to);
         long start = offset(page, size);
         return new Page<>(
@@ -231,7 +234,10 @@ public class StudioService {
 
     public ShowDetail showDetail(long id) {
         Show e = show(id);
-        return new ShowDetail(e, role(PROVIDER) ? List.of() : db.members(id));
+        Long cover = data.publicCover(id);
+        return new ShowDetail(e, role(PROVIDER) ? List.of() : db.members(id),
+                role(PROVIDER) ? List.of() : data.namedMembers(id),
+                cover == null ? null : "/api/public/media/" + cover, data.showVenue(id));
     }
 
     public Show saveShow(Long id, StudioRequests.Show d) {

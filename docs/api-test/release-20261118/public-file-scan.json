@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-18",
+  "filesScanned": 506,
+  "officeContentsExpanded": true,
+  "patterns": [
+    "api_key",
+    "bearer_jwt",
+    "private_key"
+  ],
+  "privateRuntimeFilesRead": false,
+  "findings": [],
+  "largestFiles": [
+    {
+      "path": "项目演示.pptx",
+      "bytes": 23343584
+    },
+    {
+      "path": "运行演示.mp4",
+      "bytes": 7822232
+    },
+    {
+      "path": "docs/evidence/promenade-motion/promenade-motion.mp4",
+      "bytes": 4076673
+    },
+    {
+      "path": "docs/evidence/editorial-motion/home-desktop.png",
+      "bytes": 3449145
+    },
+    {
+      "path": "docs/evidence/editorial-motion/navigation-motion.mp4",
+      "bytes": 2745873
+    }
+  ]
+}

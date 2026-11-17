@@ -10,9 +10,28 @@ import java.util.List;
 
 @Mapper
 public interface StudioMapper {
+    @Select("""
+        SELECT MIN(f.id) FROM attachment f
+        JOIN exhibition e ON e.id=f.exhibition_id JOIN venue v ON v.id=e.venue_id
+        WHERE e.id=#{id} AND f.purpose='EXHIBITION_COVER'
+        AND f.public_authorized=1 AND f.bound_at IS NOT NULL
+        AND e.is_public=1 AND e.status NOT IN ('DRAFT','CANCELLED') AND v.enabled=1
+        """)
+    Long publicCover(long id);
+
+    @Select("SELECT v.name FROM venue v JOIN exhibition e ON e.venue_id=v.id WHERE e.id=#{id}")
+    String showVenue(long id);
+
+    @Select("""
+        SELECT CAST(u.id AS CHAR) AS id, u.display_name AS displayName
+        FROM exhibition_member m JOIN sys_user u ON u.id=m.user_id
+        WHERE m.exhibition_id=#{id} AND m.enabled=1 AND u.enabled=1 AND u.role='STAFF'
+        ORDER BY u.id
+        """)
+    List<cn.yiricezhan.vo.Views.StaffCandidate> namedMembers(long id);
     @Select(
             """
-            SELECT a.id,a.owner_id,a.title,a.author_name,a.category,a.description,a.enabled,a.version FROM artwork a WHERE (#{role}='ADMIN' OR a.owner_id=#{user} AND #{role}='PROVIDER' OR EXISTS(SELECT 1 FROM exhibit x JOIN loan_order l ON l.exhibit_id=x.id JOIN exhibition e ON e.id=l.exhibition_id WHERE x.artwork_id=a.id AND (#{role}='ADMIN' OR (#{role}='CURATOR' AND e.curator_id=#{user}) OR (#{role}='STAFF' AND EXISTS(SELECT 1 FROM exhibition_member m WHERE m.exhibition_id=e.id AND m.user_id=#{user} AND m.enabled=1)) OR (#{role}='PROVIDER' AND l.provider_id=#{user})))) AND (#{word} IS NULL OR a.title LIKE CONCAT('%',#{word},'%')) AND (#{enabled} IS NULL OR a.enabled=#{enabled}) AND (#{id} IS NULL OR a.id=#{id}) ORDER BY a.id DESC LIMIT #{size} OFFSET #{offset}
+            SELECT a.id,a.owner_id,a.title,a.author_name,a.category,a.description,a.enabled,a.version,a.source_url,a.source_credit FROM artwork a WHERE (#{role}='ADMIN' OR a.owner_id=#{user} AND #{role}='PROVIDER' OR EXISTS(SELECT 1 FROM exhibit x JOIN loan_order l ON l.exhibit_id=x.id JOIN exhibition e ON e.id=l.exhibition_id WHERE x.artwork_id=a.id AND (#{role}='ADMIN' OR (#{role}='CURATOR' AND e.curator_id=#{user}) OR (#{role}='STAFF' AND EXISTS(SELECT 1 FROM exhibition_member m WHERE m.exhibition_id=e.id AND m.user_id=#{user} AND m.enabled=1)) OR (#{role}='PROVIDER' AND l.provider_id=#{user})))) AND (#{word} IS NULL OR a.title LIKE CONCAT('%',#{word},'%')) AND (#{enabled} IS NULL OR a.enabled=#{enabled}) AND (#{id} IS NULL OR a.id=#{id}) ORDER BY a.id DESC LIMIT #{size} OFFSET #{offset}
             """)
     List<Art> artList(
             @Param("role") String role,
@@ -151,13 +170,14 @@ public interface StudioMapper {
 
     @Insert(
             """
-            INSERT INTO artwork(owner_id,title,author_name,category,description,enabled) VALUES(#{parent},#{d.title},#{d.authorName},#{d.category},COALESCE(#{d.description},''),COALESCE(#{d.enabled},1))
+            INSERT INTO artwork(owner_id,title,author_name,category,description,enabled,source_url,source_credit) VALUES(#{parent},#{d.title},#{d.authorName},#{d.category},COALESCE(#{d.description},''),COALESCE(#{d.enabled},1),COALESCE(#{d.sourceUrl},''),COALESCE(#{d.sourceCredit},''))
             """)
     void createArt(@Param("d") StudioRequests.Art d, @Param("parent") long parent);
 
     @Update(
             """
             UPDATE artwork SET title=#{d.title},
+            source_url=COALESCE(#{d.sourceUrl},source_url),source_credit=COALESCE(#{d.sourceCredit},source_credit),
             author_name=#{d.authorName},
             category=#{d.category},
             description=COALESCE(#{d.description},''),

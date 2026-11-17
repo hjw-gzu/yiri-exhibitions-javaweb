@@ -1,0 +1,119 @@
+[
+  {
+    "chapter": 1,
+    "title": "从城市展览日历出发",
+    "role": "公众",
+    "actualScreenSeconds": 5.388,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "aaf23d99c9625a73930fbc7448fcc0ac.webm"
+  },
+  {
+    "chapter": 2,
+    "title": "建立场地与展位",
+    "role": "管理员",
+    "actualScreenSeconds": 3.286,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "aaf23d99c9625a73930fbc7448fcc0ac.webm"
+  },
+  {
+    "chapter": 3,
+    "title": "策划城市纸本展",
+    "role": "策展人",
+    "actualScreenSeconds": 4.892,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "7eef57a858557684db60c5c799d5c4d0.webm"
+  },
+  {
+    "chapter": 4,
+    "title": "从作品到借展申请",
+    "role": "作品提供者",
+    "actualScreenSeconds": 3.301,
+    "displaySeconds": 17,
+    "playbackStretch": 1.6,
+    "sourceVideo": "a52d3f6d930d461270eb676f62259f0b.webm"
+  },
+  {
+    "chapter": 5,
+    "title": "审核与二维布展",
+    "role": "策展人",
+    "actualScreenSeconds": 7.53,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "7eef57a858557684db60c5c799d5c4d0.webm"
+  },
+  {
+    "chapter": 6,
+    "title": "两份草案发生冲突",
+    "role": "策展人",
+    "actualScreenSeconds": 3.241,
+    "displaySeconds": 16,
+    "playbackStretch": 1.6,
+    "sourceVideo": "16a06d7186d467d5dcb694c902d55814.webm"
+  },
+  {
+    "chapter": 7,
+    "title": "登记入场与安装",
+    "role": "现场工作人员",
+    "actualScreenSeconds": 5.008,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "309866f00a47c516edd1b2d0f2a213aa.webm"
+  },
+  {
+    "chapter": 8,
+    "title": "开幕前检查每件实物",
+    "role": "策展人",
+    "actualScreenSeconds": 4.887,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "7eef57a858557684db60c5c799d5c4d0.webm"
+  },
+  {
+    "chapter": 9,
+    "title": "发现异常并提交处置",
+    "role": "现场工作人员",
+    "actualScreenSeconds": 6.055,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "309866f00a47c516edd1b2d0f2a213aa.webm"
+  },
+  {
+    "chapter": 10,
+    "title": "物主复核处置结果",
+    "role": "作品提供者",
+    "actualScreenSeconds": 3.592,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "a52d3f6d930d461270eb676f62259f0b.webm"
+  },
+  {
+    "chapter": 11,
+    "title": "撤下实物并交还",
+    "role": "现场工作人员",
+    "actualScreenSeconds": 3.748,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "309866f00a47c516edd1b2d0f2a213aa.webm"
+  },
+  {
+    "chapter": 12,
+    "title": "核对交接影像",
+    "role": "作品提供者",
+    "actualScreenSeconds": 1.505,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "a52d3f6d930d461270eb676f62259f0b.webm"
+  },
+  {
+    "chapter": 13,
+    "title": "核对归还统计",
+    "role": "策展人",
+    "actualScreenSeconds": 3.844,
+    "displaySeconds": 15,
+    "playbackStretch": 1.6,
+    "sourceVideo": "7eef57a858557684db60c5c799d5c4d0.webm"
+  }
+]

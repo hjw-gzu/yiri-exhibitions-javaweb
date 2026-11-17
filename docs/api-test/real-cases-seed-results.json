@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-09T15:37:02",
+  "database": "yiri_w3_20261109_153700",
+  "tableCounts": {
+    "artwork": 30,
+    "attachment": 93,
+    "display_slot": 110,
+    "exhibit": 50,
+    "exhibition": 12,
+    "exhibition_member": 12,
+    "handover_record": 38,
+    "incident": 13,
+    "incident_record": 49,
+    "layout_assignment": 33,
+    "loan_order": 50,
+    "processing_record": 183,
+    "resource_reservation": 858,
+    "state_change_log": 354,
+    "sys_user": 12,
+    "user_permission_audit": 10,
+    "venue": 12
+  },
+  "totalRows": 1919,
+  "consistencyChecks": [
+    {
+      "check": "all_tables_at_least_10",
+      "violations": 0
+    },
+    {
+      "check": "user_roles_and_enabled",
+      "violations": 0
+    },
+    {
+      "check": "curator_and_staff_roles",
+      "violations": 0
+    },
+    {
+      "check": "artwork_exhibit_loan_owners",
+      "violations": 0
+    },
+    {
+      "check": "loan_dates_equal_exhibition",
+      "violations": 0
+    },
+    {
+      "check": "custody_matches_received_and_returned",
+      "violations": 0
+    },
+    {
+      "check": "installed_slots_have_live_plan",
+      "violations": 0
+    },
+    {
+      "check": "installation_latest_fact_matches_snapshot",
+      "violations": 0
+    },
+    {
+      "check": "ended_exhibition_has_no_installed_item",
+      "violations": 0
+    },
+    {
+      "check": "ready_exhibition_items_ready",
+      "violations": 0
+    },
+    {
+      "check": "layout_venue_and_size_fit",
+      "violations": 0
+    },
+    {
+      "check": "slot_positions_within_venue",
+      "violations": 0
+    },
+    {
+      "check": "unreceived_final_has_no_active_resources",
+      "violations": 0
+    },
+    {
+      "check": "reservation_date_and_resource_match",
+      "violations": 0
+    },
+    {
+      "check": "reservation_full_initial_history",
+      "violations": 0
+    },
+    {
+      "check": "future_reservations_released_on_return_or_removal",
+      "violations": 0
+    },
+    {
+      "check": "release_preserves_used_calendar_history",
+      "violations": 0
+    },
+    {
+      "check": "release_dates_after_created",
+      "violations": 0
+    },
+    {
+      "check": "receive_handover_matches_custody_fact",
+      "violations": 0
+    },
+    {
+      "check": "return_owner_confirmation_matches_status",
+      "violations": 0
+    },
+    {
+      "check": "open_incident_matches_exception_loan",
+      "violations": 0
+    },
+    {
+      "check": "incident_assignee_is_member",
+      "violations": 0
+    },
+    {
+      "check": "closed_incident_review_is_owner",
+      "violations": 0
+    },
+    {
+      "check": "proposal_kept_separate_from_condition",
+      "violations": 0
+    },
+    {
+      "check": "incident_proposal_structured_record_matches",
+      "violations": 0
+    },
+    {
+      "check": "incident_evidence_is_private",
+      "violations": 0
+    },
+    {
+      "check": "every_handover_and_incident_has_evidence",
+      "violations": 0
+    },
+    {
+      "check": "state_log_chain_connected",
+      "violations": 0
+    },
+    {
+      "check": "state_log_final_matches_current",
+      "violations": 0
+    },
+    {
+      "check": "all_stateful_objects_have_logs",
+      "violations": 0
+    },
+    {
+      "check": "version_matches_status_changes",
+      "violations": 0
+    },
+    {
+      "check": "event_times_not_in_future",
+      "violations": 0
+    }
+  ]
+}

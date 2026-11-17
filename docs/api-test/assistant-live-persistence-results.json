@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-10T10:52:39",
+  "database": "yiri_w3_20261109_153700",
+  "passed": true,
+  "drafts": [
+    {
+      "id": "2",
+      "kind": "PLAN",
+      "status": "ACCEPTED",
+      "model": "deepseek-v4-pro",
+      "contextJsonValid": true,
+      "rawJsonValid": true,
+      "acceptedJsonValid": true,
+      "businessValueMatches": true
+    },
+    {
+      "id": "3",
+      "kind": "LABEL",
+      "status": "ACCEPTED",
+      "model": "deepseek-v4-pro",
+      "contextJsonValid": true,
+      "rawJsonValid": true,
+      "acceptedJsonValid": true,
+      "businessValueMatches": true
+    }
+  ]
+}

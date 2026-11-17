@@ -1,0 +1,98 @@
+const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const { chromium } = require(require.resolve('playwright-core', { paths: [process.env.BROWSER_TEST_TOOLS] }));
+const base = process.env.W3_UI_BASE;
+if (!base || !['localhost', '127.0.0.1'].includes(new URL(base).hostname)) throw Error('Use a local preview URL.');
+const root = path.resolve(__dirname, '..'), out = path.join(root, 'docs/evidence/promenade-motion');
+fs.mkdirSync(out, { recursive: true });
+const report = { date: new Date().toISOString(), checks: [], pageErrors: [], externalRequests: [] };
+const ok = (name, value) => { assert.ok(value, name); report.checks.push(name); };
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.EDGE_PATH, headless: true, args: ['--disable-background-networking'] });
+  const p = await browser.newPage({ viewport: { width: 1440, height: 950 }, locale: 'zh-CN' });
+  p.setDefaultTimeout(12000);
+  p.on('pageerror', e => report.pageErrors.push(e.message));
+  p.on('request', r => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== base) report.externalRequests.push(r.url()); });
+  const go = async () => { await p.goto(base); await p.locator('.promenade-frame').first().waitFor(); await p.waitForTimeout(250); };
+  const park = async selector => { await p.locator(selector).evaluate(e => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 114, behavior: 'instant' })); await p.waitForTimeout(300); };
+  try {
+    await go(); await park('.print-desk'); await p.mouse.move(1, 110);
+    await p.locator('.folio-playback-meter i').waitFor();
+    const initial = await p.locator('.folio-page').getAttribute('href');
+    await p.waitForFunction(href => document.querySelector('.folio-page')?.getAttribute('href') !== href, initial, { timeout: 8500 });
+    ok('展册真实自动翻到另一场展览', true);
+    await p.waitForTimeout(700);
+    await p.locator('.floating-caption').hover();
+    await p.waitForFunction(() => !document.querySelector('.folio-playback-meter i'));
+    const paused = await p.locator('.folio-page').getAttribute('href'); await p.waitForTimeout(6300);
+    ok('鼠标停留时自动翻页确实停止', await p.locator('.folio-page').getAttribute('href') === paused);
+    await p.getByRole('button', { name: '暂停自动翻阅', exact: true }).click();
+    ok('可主动关闭自动翻阅', await p.getByRole('button', { name: '开启自动翻阅', exact: true }).count() === 1);
+    await p.getByRole('button', { name: '开启自动翻阅', exact: true }).click(); await p.mouse.move(1, 110);
+    await p.locator('.folio-playback-meter i').waitFor(); ok('主动开启后恢复播放', true);
+    await p.locator('.folio-thumbnails button').first().focus();
+    ok('键盘进入展册时暂停自动播放', await p.locator('.folio-playback-meter i').count() === 0);
+    await p.keyboard.press('Enter');
+    ok('手动翻页后保持手动模式', await p.getByRole('button', { name: '开启自动翻阅', exact: true }).count() === 1);
+    ok('展册增加为四层真实纸页', await p.locator('.folio-companion').count() === 3);
+
+    await park('.exhibition-promenade');
+    ok('长卷读取六场真实展览', await p.locator('.promenade-frame').count() === 6);
+    ok('桌面启用纵向滚动驱动长卷', await p.locator('.exhibition-promenade').getAttribute('data-scroll-gallery') === 'on');
+    const a = await p.locator('.promenade-track').evaluate(e => getComputedStyle(e).transform);
+    const pinTop = await p.locator('.promenade-pin').evaluate(e => e.getBoundingClientRect().top);
+    const first = await p.locator('.promenade-frame').first().boundingBox(), second = await p.locator('.promenade-frame').nth(1).boundingBox();
+    ok('画框具有真实重叠而非等距排列', second.x < first.x + first.width - 40);
+    await p.screenshot({ path: path.join(out, 'gallery-start-desktop.png') });
+    await p.mouse.wheel(0, 500); await p.waitForTimeout(450);
+    ok('滚动产生明显的横向画面移动', a !== await p.locator('.promenade-track').evaluate(e => getComputedStyle(e).transform));
+    ok('长卷在同一屏连续展开', Math.abs(pinTop - await p.locator('.promenade-pin').evaluate(e => e.getBoundingClientRect().top)) < 2);
+    ok('页码与当前画框同步', (await p.locator('.promenade-page').innerText()).trim().startsWith('03'));
+    ok('当前画框处于前景层', await p.locator('.promenade-current').evaluate(e => Number(getComputedStyle(e).zIndex) > 6));
+    await p.screenshot({ path: path.join(out, 'gallery-middle-desktop.png') });
+    const beforeHover = await p.locator('.promenade-current .promenade-link').evaluate(e => getComputedStyle(e).transform);
+    await p.locator('.promenade-current').hover(); await p.waitForTimeout(300);
+    ok('鼠标经过画框时有可见的抬起反馈', beforeHover !== await p.locator('.promenade-current .promenade-link').evaluate(e => getComputedStyle(e).transform));
+    await p.mouse.move(1, 110);
+    const position = await p.evaluate(() => scrollY);
+    await p.getByRole('button', { name: '长卷下一场展览', exact: true }).focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    ok('键盘按钮可以前往下一段长卷', await p.evaluate(() => scrollY) > position + 100);
+    await p.getByRole('button', { name: '长卷上一场展览', exact: true }).focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    ok('长卷能够反向浏览', await p.evaluate(() => scrollY) < position + 30);
+    await p.getByRole('link', { name: '继续查看展览目录', exact: false }).click(); await p.waitForTimeout(900);
+    ok('可直接跳过长卷进入目录', await p.locator('#exhibitions').evaluate(e => { const top = e.getBoundingClientRect().top; return top >= 90 && top <= 170; }));
+    const image = p.locator('.exhibition-image').first(); const drift = await image.evaluate(e => e.style.getPropertyValue('--art-drift'));
+    await p.mouse.wheel(0, 220); await p.waitForTimeout(200);
+    ok('目录图像随阅读位置产生层次移动', drift !== await image.evaluate(e => e.style.getPropertyValue('--art-drift')));
+    await park('.exhibition-promenade'); const destination = await p.locator('.promenade-link').first().getAttribute('href');
+    await p.locator('.promenade-link').first().click(); await p.waitForURL(base + destination); await p.locator('.work-card').first().waitFor();
+    ok('长卷里的展览能够真正打开', await p.locator('.detail-title h1').count() === 1);
+
+    await p.setViewportSize({ width: 1265, height: 712 }); await go(); await park('.exhibition-promenade');
+    ok('常用小窗口也启用横向动效', await p.locator('.exhibition-promenade').getAttribute('data-scroll-gallery') === 'on');
+    ok('小窗口操作入口完整可见', await p.locator('.promenade-skip').evaluate(e => e.getBoundingClientRect().bottom <= innerHeight));
+    await p.screenshot({ path: path.join(out, 'gallery-compact.png') });
+    await p.setViewportSize({ width: 390, height: 844 }); await go(); await park('.exhibition-promenade');
+    ok('手机使用原生水平滑动布局', await p.locator('.exhibition-promenade').getAttribute('data-scroll-gallery') === 'off');
+    await p.getByRole('button', { name: '长卷下一场展览', exact: true }).focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    ok('手机长卷按钮确实移动内容', await p.locator('.promenade-window').evaluate(e => e.scrollLeft > 100));
+    ok('手机整页没有横向溢出', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await p.screenshot({ path: path.join(out, 'gallery-mobile.png') });
+    await p.setViewportSize({ width: 768, height: 900 }); await go(); await park('.exhibition-promenade');
+    for (let i = 0; i < 5; i++) { const next = p.getByRole('button', { name: '长卷下一场展览', exact: true }); if (await next.isDisabled()) break; await next.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(80); }
+    ok('平板可以到达最后一场并正确禁用下一步', await p.getByRole('button', { name: '长卷下一场展览', exact: true }).isDisabled());
+
+    await p.emulateMedia({ reducedMotion: 'reduce' }); await p.setViewportSize({ width: 1440, height: 950 }); await go();
+    ok('减少动态时关闭自动翻阅', await p.getByRole('button', { name: '暂停自动翻阅', exact: true }).count() === 0 && await p.locator('.folio-playback-meter i').count() === 0);
+    ok('减少动态时长卷不固定也不空间旋转', await p.locator('.exhibition-promenade').getAttribute('data-scroll-gallery') === 'off' && await p.locator('.promenade-link').first().evaluate(e => getComputedStyle(e).transform === 'none'));
+    ok('减少动态时图像仍完整可读', await image.evaluate(e => getComputedStyle(e.querySelector('.art-image')).transform === 'none'));
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.goto(base + '/?preview=motion-check#exhibition-promenade'); await p.locator('.promenade-frame').first().waitFor(); await p.waitForTimeout(1200);
+    ok('动态长卷直达链接能够定位到新内容', await p.locator('#promenade-title').evaluate(e => { const top = e.getBoundingClientRect().top; return top >= 90 && top < 360; }));
+    ok('没有新增页面错误', report.pageErrors.length === 0); ok('没有外部运行资源请求', report.externalRequests.length === 0);
+    report.passed = true;
+  } finally {
+    fs.writeFileSync(path.join(root, 'docs/api-test/promenade-motion-results.json'), JSON.stringify(report, null, 2) + '\n');
+    await browser.close();
+  }
+  console.log(JSON.stringify({ passed: true, checks: report.checks.length }));
+})().catch(e => { console.error(e.stack); process.exit(1); });

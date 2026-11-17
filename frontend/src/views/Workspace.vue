@@ -4,11 +4,19 @@ import { useRoute } from 'vue-router';
 import { auth, request, restoreSession, roles, statuses, dateLabel, dateRange } from '../api';
 import AccountDesk from '../components/AccountDesk.vue';
 import AsyncState from '../components/AsyncState.vue';
+import IllustratedAction from '../components/IllustratedAction.vue';
+import ExhibitionCover from '../components/ExhibitionCover.vue';
 const route = useRoute();
 const tab = ref(route.query.tab === 'loans' ? 'loans' : 'overview');
 const loanKeyword = ref('');
 const loanStatus = ref('');
 const role = computed(() => auth.user?.role);
+const entry = computed(() => ({
+  CURATOR: ['筹备我的展览', '创建展览、安排成员，逐项核对开幕准备', '/studio?tab=shows'],
+  PROVIDER: ['整理我的作品', '登记作品与实物，再选择一场展览参加', '/studio?tab=inventory'],
+  STAFF: ['处理现场任务', '查看接收、安装、异常与归还交接', '/studio?tab=shows'],
+  ADMIN: ['管理合作场地', '维护空间、展位与可用尺寸', '/studio?tab=inventory'],
+})[role.value] || ['进入展览协作', '查看与你相关的记录', '/studio']);
 const roleCopy = computed(
   () =>
     ({
@@ -95,7 +103,6 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
           <small>{{ roles[role] || '身份验证中' }}</small>
         </div>
       </div>
-      <p class="sidebar-label">MY EXHIBITIONS</p>
       <nav aria-label="工作台导航">
         <RouterLink class="desk-entry" to="/studio">展览协作 ↗</RouterLink>
         <button :class="{ selected: tab === 'overview' }" @click="switchTab('overview')">
@@ -127,7 +134,6 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
     <section class="workspace-content">
       <div class="workspace-heading">
         <div>
-          <p class="eyebrow">{{ roleCopy[0] }}</p>
           <h1>
             {{
               tab === 'overview'
@@ -158,21 +164,9 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
       </div>
       <template v-else>
         <template v-if="tab === 'overview'">
-          <div class="workspace-highlight">
-            <div>
-              <p class="eyebrow">EVERY PIECE HAS A JOURNEY</p>
-              <h2>
-                从第一次交接，
-                <br />
-                到安心归还。
-              </h2>
-              <p>{{ roleCopy[2] }}</p>
-            </div>
-            <div class="highlight-graphic" aria-hidden="true">
-              <span class="graphic-frame one"></span>
-              <span class="graphic-frame two"></span>
-              <i></i>
-            </div>
+          <div class="workspace-actions">
+            <IllustratedAction :to="entry[2]" image="/art/city-scenes/cafe.jpg" :label="entry[0]" :description="entry[1]" />
+            <IllustratedAction to="/guide" image="/art/city-scenes/window.jpg" label="完成一次策展" description="七步操作指南，从资料录入到物主签收" />
           </div>
           <AsyncState
             :loading="modules.operations.loading"
@@ -224,12 +218,12 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
               >
                 <div class="compact-exhibitions">
                   <article
-                    v-for="(item, index) in modules.exhibitions.data.records.slice(0, 4)"
+                    v-for="item in modules.exhibitions.data.records.slice(0, 4)"
                     :key="item.id"
                   >
-                    <span class="compact-index">{{ String(index + 1).padStart(2, '0') }}</span>
+                    <ExhibitionCover :path="item.coverUrl" :title="item.title" thumbnail />
                     <div>
-                      <h3>{{ item.title }}</h3>
+                      <h3><RouterLink :to="{ path: '/studio', query: { show: item.id } }">{{ item.title }}</RouterLink></h3>
                       <p>{{ item.venueName }} · {{ dateLabel(item.openingDate) }}</p>
                     </div>
                     <span class="status" :data-status="item.status">
@@ -291,7 +285,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
                 <tbody>
                   <tr v-for="item in modules.exhibitions.data.records" :key="item.id">
                     <td>
-                      <strong>{{ item.title }}</strong>
+                      <RouterLink class="text-link" :to="{ path: '/studio', query: { show: item.id } }">{{ item.title }}</RouterLink>
                       <small>{{ item.code }}</small>
                     </td>
                     <td>{{ item.venueName }}</td>
@@ -327,7 +321,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
             </div>
           </AsyncState>
           <p class="module-footnote">
-            当前支持展览查询。创建、成员安排与状态操作将在后续业务阶段开放。
+            点击展览名称可进入协作详情。创建展览、安排成员和推进状态，请进入 <RouterLink class="text-link" to="/studio?tab=shows">展览协作</RouterLink>。
           </p>
         </template>
         <template v-if="tab === 'loans'">
@@ -433,7 +427,6 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
           <div class="account-panel">
             <span class="avatar extra-large">{{ auth.user.displayName.slice(0, 1) }}</span>
             <div>
-              <p class="eyebrow">CURRENT IDENTITY</p>
               <h2>{{ auth.user.displayName }}</h2>
               <span class="status">{{ roles[auth.user.role] }}</span>
             </div>

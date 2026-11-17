@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 import { request } from './api';
-export const read = (path) => request(path, { authenticated: true });
+export const read = (path, signal) => request(path, { authenticated: true, signal });
 export const change = (path, body, method = 'POST') =>
   request(path, { method, body, authenticated: true, requestId: crypto.randomUUID() });
 export async function upload(file, purpose) {
@@ -10,17 +10,14 @@ export async function upload(file, purpose) {
   data.set('intendedPurpose', purpose);
   return (await change('/files', data)).id;
 }
-export async function records(path) {
-  const result = [];
-  let page = 1;
-  while (true) {
-    const response = await read(
-      path + (path.includes('?') ? '&' : '?') + 'pageSize=100&page=' + page
-    );
-    result.push(...response.records);
-    if (result.length >= response.total || !response.records.length) return result;
-    page++;
-  }
+export function readPage(path, page = 1, pageSize = 10, filters = {}, signal) {
+  const [pathname, existing = ''] = path.split('?');
+  const query = new URLSearchParams(existing);
+  query.set('page', page); query.set('pageSize', pageSize);
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== '' && value !== undefined && value !== null) query.set(key, value);
+  });
+  return read(pathname + '?' + query, signal);
 }
 export function useOperation() {
   const busy = ref(false),

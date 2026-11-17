@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-06T14:30:31.952Z",
+  "startedAt": "2026-11-09T11:18:39.058Z",
   "flow": "incident",
   "checks": [
     "管理员从页面维护场地与三个真实展位",
@@ -8,7 +8,9 @@
     "过小展位拒绝，草案未改变",
     "撤销单步可恢复到已保存方案",
     "保存后的展签重新读取一致",
-    "旧版返回 409，显式对照并载入服务器方案",
+    "冲突草稿可以下载 JSON",
+    "待决冲突不能直接保存",
+    "旧版返回 409 后能逐项重用并保存新方案",
     "现场成员可以读图但不能保存分配",
     "开幕缺项关联具体借展和操作入口",
     "已安装实物锁定，展签不可改",
@@ -19,8 +21,8 @@
     "管理员可检索用户及权限状态",
     "视口无整页横向溢出 /workspace",
     "视口无整页横向溢出 /studio",
-    "视口无整页横向溢出 /loans/55",
-    "视口无整页横向溢出 /loans/55",
+    "视口无整页横向溢出 /loans/61021",
+    "视口无整页横向溢出 /loans/61021",
     "所有角色浏览器无未捕获脚本异常"
   ],
   "pageErrors": [],
@@ -33,19 +35,19 @@
     },
     {
       "method": "POST",
-      "path": "/venues/15/slots",
+      "path": "/venues/61005/slots",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/venues/15/slots",
+      "path": "/venues/61005/slots",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/venues/15/slots",
+      "path": "/venues/61005/slots",
       "status": 200,
       "code": "OK"
     },
@@ -57,13 +59,13 @@
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/23/members",
+      "path": "/exhibitions/61005/members",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/23/transitions",
+      "path": "/exhibitions/61005/transitions",
       "status": 200,
       "code": "OK"
     },
@@ -87,115 +89,121 @@
     },
     {
       "method": "POST",
-      "path": "/loans/55/decisions",
+      "path": "/loans/61021/decisions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/23/layout",
+      "path": "/exhibitions/61005/layout",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "PUT",
-      "path": "/exhibitions/23/layout",
+      "path": "/exhibitions/61005/layout",
       "status": 409,
       "code": "VERSION_CONFLICT"
     },
     {
-      "method": "POST",
-      "path": "/loans/55/receipts",
+      "method": "PUT",
+      "path": "/exhibitions/61005/layout",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/55/installations",
+      "path": "/loans/61021/receipts",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/23/transitions",
+      "path": "/loans/61021/installations",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/23/transitions",
+      "path": "/exhibitions/61005/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/23/transitions",
+      "path": "/exhibitions/61005/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/55/incidents",
+      "path": "/exhibitions/61005/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/20/records",
+      "path": "/loans/61021/incidents",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/20/records",
+      "path": "/incidents/18/records",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/20/reviews",
+      "path": "/incidents/18/records",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/20/records",
+      "path": "/incidents/18/reviews",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/incidents/20/reviews",
+      "path": "/incidents/18/records",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/55/removals",
+      "path": "/incidents/18/reviews",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/exhibitions/23/transitions",
+      "path": "/loans/61021/removals",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/55/return-handovers",
+      "path": "/exhibitions/61005/transitions",
       "status": 200,
       "code": "OK"
     },
     {
       "method": "POST",
-      "path": "/loans/55/return-confirmations",
+      "path": "/loans/61021/return-handovers",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61021/return-confirmations",
       "status": 200,
       "code": "OK"
     }
   ],
-  "showId": "23",
-  "loanId": "55",
+  "showId": "61005",
+  "loanId": "61021",
   "passed": true,
-  "finishedAt": "2026-11-06T14:31:17.167Z"
+  "finishedAt": "2026-11-09T11:19:19.110Z"
 }

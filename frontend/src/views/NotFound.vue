@@ -1,6 +1,5 @@
 <template>
   <section class="not-found shell">
-    <span class="eyebrow">A LITTLE DETOUR / 404</span>
     <h1>
       这条小路，
       <br />

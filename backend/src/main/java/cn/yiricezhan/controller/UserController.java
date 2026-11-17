@@ -55,4 +55,14 @@ public class UserController {
             @RequestParam(required = false) @Size(max = 80) String keyword) {
         return Result.ok(users.staff(page, pageSize, keyword));
     }
+
+    @GetMapping("/users/{id}/permission-audits")
+    @Roles(Role.ADMIN)
+    @Operation(summary = "分页读取账号权限调整记录")
+    public Result<Views.Page<cn.yiricezhan.vo.UserAuditView>> audits(
+            @PathVariable @Positive long id,
+            @RequestParam(defaultValue = "1") @Min(1) int page,
+            @RequestParam(defaultValue = "10") @Min(1) @Max(100) int pageSize) {
+        return Result.ok(users.audits(id, page, pageSize));
+    }
 }

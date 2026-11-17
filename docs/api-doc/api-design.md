@@ -1,6 +1,6 @@
 # 一日策展接口设计
 
-对照接口版本 1.0.0。A01—A58 的路径与数据模型见[冻结版本 OpenAPI](openapi-1.0.0.json)。本次运行导出及[实测记录](../api-test/final/submission-audit.json)均将注册成功标为 201，探针标出 200 与数据库不可用时的 503。
+当前工作副本有 59 个接口，见[当前 OpenAPI](openapi-current.json)。A01—A58 的原冻结文档仍保留在 [v1.0.3 OpenAPI](openapi-1.0.0.json)。本次运行导出及[实测记录](../api-test/final/submission-audit.json)均将注册成功标为 201，探针标出 200 与数据库不可用时的 503。
 
 依据：`../requirements.md`、`../database-design.md`、`../course-requirements-checklist.md`。表名与约束以数据库设计和 `database/schema.sql` 为准；接口使用驼峰 DTO/VO，不直接返回 Entity。
 
@@ -281,3 +281,17 @@ A54 只上传临时文件，不接受客户端直接指定任意 loanId/磁盘�
 5. Controller 的路径、DTO 字段、返回 VO 或规则变化时，同步本文件、Knife4j 和 `../api-test/test-plan.md`；不能只改页面按钮。
 
 A29 返回展览和权限内成员 ID；A38 保留原字段并增加 handovers、incidents、photos；A45 返回 handoverId；A24 返回展位与所选区间的 available。创建业务对象返回 200 和实际对象，公开注册返回 201。
+
+## 新增账号调整历史接口
+
+`GET /api/users/{id}/permission-audits`，仅 ADMIN 可用。参数为 `page`（默认 1）和 `pageSize`（默认 10，最大 100）。响应为分页 `UserAuditView`，含目标用户、操作者姓名、调整前后角色与启用状态、原因、时间。非管理员返回 403，目标不存在返回 404，非法分页返回 400。账号 PATCH 成功后可立即查询本次记录。
+
+所有响应附 `X-Correlation-Id`，系统错误可以据此关联服务日志。参数校验响应 `data` 提供字段与错误原因；日志保留异常类型、调用栈和 SQLState，不输出异常消息中的密码、Token 或 SQL 参数。展览列表与详情新增 `coverUrl`，仅指向授权公开且当前可见的封面；详情同时提供 `venueName` 和授权范围内的现场成员姓名。
+
+## 2026-11-09 作品来源字段
+
+`POST /api/artworks`、`PATCH /api/artworks/{id}` 新增可选 `sourceUrl` 与 `sourceCredit`，各最多 500 字符。sourceUrl 只接受 HTTPS 链接或空值；未知类别拒绝，新增 PAINTING 绘画类别。修改请求省略来源字段时保留现值，明确传空字符串可清空。作品管理 VO 与已授权公开作品 VO 返回两个字段。所有权和管理员仅可停用/撤销公开的规则保持不变；管理员不可改写来源。来源、许可、原图与实例见[资料清单](../real-artwork-sources.md)，契约已导出到 `openapi-current.json`。
+
+## 小一策展助理（2026-11-09）
+
+新增 6 个 JWT/CURATOR 接口，完整契约与错误码见[策展助理设计](../curator-assistant.md)。当前 OpenAPI 导出为 65 个操作。请求样例见 `../api-test/assistant.postman_collection.json`。

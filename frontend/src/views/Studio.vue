@@ -7,7 +7,7 @@ import ExhibitionDesk from '../components/ExhibitionDesk.vue';
 const role = computed(() => auth.user?.role);
 const route = useRoute();
 const tab = ref(
-  route.query.show
+  route.query.show || route.query.tab === 'shows'
     ? 'shows'
     : role.value === 'ADMIN' || role.value === 'PROVIDER'
       ? 'inventory'
@@ -30,7 +30,11 @@ const inventoryTitle = computed(() => (role.value === 'ADMIN' ? '合作场地' :
           }}
         </p>
       </div>
-      <div class="studio-stamp" aria-hidden="true">一日</div>
+      <div class="studio-scenes" aria-hidden="true">
+        <img src="/art/city-scenes/cafe.jpg" alt="" width="376" height="672" />
+        <img src="/art/city-scenes/skyline.jpg" alt="" width="512" height="512" />
+        <img src="/art/city-scenes/window.jpg" alt="" width="376" height="672" />
+      </div>
     </header>
     <nav class="desk-tabs" aria-label="协作分区">
       <button
@@ -44,6 +48,7 @@ const inventoryTitle = computed(() => (role.value === 'ADMIN' ? '合作场地' :
         {{ role === 'PROVIDER' ? '征集与参展' : '展览执行' }}
       </button>
       <RouterLink to="/workspace?tab=loans">借展档案 ↗</RouterLink>
+      <RouterLink to="/guide">策展指南</RouterLink>
     </nav>
     <InventoryDesk v-if="tab === 'inventory'" />
     <ExhibitionDesk v-else />

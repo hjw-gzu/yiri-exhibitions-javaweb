@@ -1,10 +1,8 @@
 # 一日策展 数据库设计
 
-> 第二周继续使用本文的 16 表结构，活动唯一约束、保管、日志和多表回滚已在真实业务验证。[第二周证据](week2-completion-record.md)
+更新日期：2026-11-17。当前源码共有 **18 张表**。schema.sql 与 seed.sql 在全新 MySQL 8 数据库一次执行成功，初始业务数据共 2363 行，17 张主要业务及审计表每表至少 10 条；辅助表 assistant_draft 初始为空，仅记录真实发起的助理请求；data.sql 与 seed.sql 一致。当前验证器已补入权限审计表并检查所有表的分类，34 项一致性检查通过，详见[本轮隔离验证](api-test/backend-fix-20261117.json)。
 
-版本：v0.1；日期：2026-11-05。依据 `requirements.md` 的个人课程项目范围独立设计，共 16 张表。
-
-本文件与 `database/schema.sql` 对应。最新版已于 2026-11-05 在独立 MySQL 8.0.45 实例的新空库 `exhibition_day1_final_v2` 一次执行成功，并通过 10 组数据库层检查；包含 16 表、52 外键、50 CHECK、26 UNIQUE。脚本 SHA-256 为 `9f15fd345a9f8af9e1c21cd79e8841a7050a4306f89af69272f1a280fc917924`。详见[数据库约束验证结果](api-test/database-constraint-result.md)。第一周已补齐 `seed.sql` 并在新的空库 `exhibition_week1_seed_final` 一次初始化成功，16 表各不少于 10 条、32 项种子一致性检查通过、81 张配套图片校验通过；详见[种子初始化记录](api-test/seed-initialization-result.md)。数据库与种子验证不等于业务服务、接口权限或最终交付验收。
+已有 v1.0.3 数据库按顺序执行尚未执行的 `database/migrations/V104__user_permission_audit.sql`、`V105__artwork_sources.sql`，不要再次运行完整种子。新增案例的可选导入见[来源与升级说明](real-artwork-sources.md)。首周 16 表的约束检查保留在历史测试记录中。
 
 ## 1. 通用约定
 
@@ -26,12 +24,38 @@ MySQL 8.0.16 起才实际执行本脚本使用的 CHECK 约束；在更早版本
 
 ## 2. 关系总图
 
-[打开可离线缩放的 16 表 ER 图](er-diagram.svg)。下方文本模型补充各联系名称与基数。
+[当前独立 ER 图](er-diagram.svg)和下方 Mermaid 模型均展示 18 张表，包含权限审计与助理请求关系。独立图可用 `python scripts/update-er-diagram.py` 离线重建。
 
 图中展示主关系；具体操作者外键、复合归属外键和索引以 DDL 及下表为准。
 
 ```mermaid
 erDiagram
+    sys_user ||--o{ assistant_draft : creates
+    exhibition ||--o{ assistant_draft : has_drafts
+    assistant_draft {
+        BIGINT id PK
+        BIGINT creator_id FK
+        BIGINT exhibition_id FK
+        CHAR request_key UK
+        VARCHAR kind
+        JSON context_json
+        JSON content_json
+        JSON accepted_json
+        VARCHAR status
+    }
+    sys_user ||--o{ user_permission_audit : target
+    sys_user ||--o{ user_permission_audit : operator
+    user_permission_audit {
+        BIGINT id PK
+        BIGINT target_user_id FK
+        BIGINT actor_id FK
+        VARCHAR before_role
+        TINYINT before_enabled
+        VARCHAR after_role
+        TINYINT after_enabled
+        VARCHAR reason
+        DATETIME occurred_at
+    }
     sys_user ||--o{ artwork : owns
     artwork ||--o{ exhibit : has_copies
     sys_user ||--o{ exhibit : owns_and_custodies
@@ -207,8 +231,10 @@ erDiagram
 | 表.字段 | 类型 | 含义 |
 |---|---|---|
 | artwork.owner_id | BIGINT FK | 资料管理者，须为提供者；author_name 是署名，不用于授权 |
-| artwork.title/author_name/category | VARCHAR | 标题、作者、PHOTOGRAPHY 或 ILLUSTRATION |
+| artwork.title/author_name/category | VARCHAR | 标题、作者、PHOTOGRAPHY / ILLUSTRATION / PAINTING |
 | artwork.description | VARCHAR(3000) | 内容介绍 |
+| artwork.source_url | VARCHAR(500) | 可选 HTTPS 来源；空字符串表示未填写，服务端校验格式和长度 |
+| artwork.source_credit | VARCHAR(500) | 可选署名、原题、年代与图片许可说明 |
 | exhibit.artwork_id/owner_id | BIGINT FK | 复合外键保证实物所有者与所属作品所有者一致 |
 | exhibit.code | VARCHAR(48) | 唯一实物编号，同一作品多份实物编号不同 |
 | exhibit.width_mm/height_mm/display_method | INT/VARCHAR | 装裱后尺寸与展示方式 |
@@ -410,38 +436,34 @@ erDiagram
 
 DDL 不是可重复迁移脚本，没有 `IF NOT EXISTS` 掩盖不一致；重复运行到非空同名库应失败。MySQL DDL 不与整个脚本组成一个可整体回滚事务，若中途失败，在确认是独立验收库后重新建空库验证，不对既有项目数据执行自动清理。
 
-### 6.2 种子数据（第一周已初始化验证）
+### 6.2 当前种子数据
 
-16 张表各不少于 10 条，数量如下：
+以下为新空库一次导入后的实测数量。17 张主要业务与审计表各不少于 10 条，辅助表 `assistant_draft` 初始为空。
 
-| 表 | 实际行数 |
+| 表 | 行数 |
 |---|---:|
-| `sys_user` | 12 |
-| `venue` | 10 |
-| `display_slot` | 100 |
-| `artwork` | 20 |
-| `exhibit` | 40 |
-| `exhibition` | 10 |
-| `exhibition_member` | 10 |
-| `loan_order` | 40 |
-| `layout_assignment` | 33 |
-| `resource_reservation` | 748 |
+| `artwork` | 50 |
+| `assistant_draft` | 0 |
+| `attachment` | 117 |
+| `display_slot` | 130 |
+| `exhibit` | 70 |
+| `exhibition` | 16 |
+| `exhibition_member` | 16 |
 | `handover_record` | 38 |
-| `processing_record` | 163 |
 | `incident` | 13 |
 | `incident_record` | 49 |
-| `state_change_log` | 320 |
-| `attachment` | 81 |
+| `layout_assignment` | 33 |
+| `loan_order` | 70 |
+| `processing_record` | 223 |
+| `resource_reservation` | 1078 |
+| `state_change_log` | 422 |
+| `sys_user` | 12 |
+| `user_permission_audit` | 10 |
+| `venue` | 16 |
 
-用户含四类角色及越权/停用对照账号，专用演示密码 `Cezhan2026!` 对应有效 BCrypt 哈希。详细账号与场景位置见[种子验证记录](api-test/seed-initialization-result.md)。作品与图像为原创程序绘制的城市插画，角色和场地为虚构数据；初始化历史不是实际用户操作证明。
+合计 2363 行。原有城市案例保留状态与异常覆盖；三十件真实馆藏作品组成六场复制展件课程案例。所有附件有本地文件，交接与异常资料仍须鉴权读取。新案例初始化到借展已批准。来源、尺寸口径与导入说明见[真实作品来源](real-artwork-sources.md)，逐文件信息见 `backend/storage/demo/manifest.json`。
 
-种子覆盖征集、批准、接收、安装、展出、撤展、物主确认归还、拒绝和接收前取消；13 张异常含 7 张未结、6 张已由物主复核关闭。借展 17 已待归还但仍实际安装，借展 19 已填归还交接但尚未物主确认，明确区分流程状态、安装事实和保管责任。日期相对初始化北京时间生成。
-
-插入顺序遵循外键，循环保管引用在双方记录存在后更新。按日资源释放保留旧行，历史实物与展位占用不删除；320 条状态日志保存连续过程，最新值与实体一致。原始种子每张已批准单据均有完整逐日资源记录。
-
-81 条附件有实际本地 PNG、大小与 SHA-256；公开宣传图仍受展览公开状态和授权条件约束。交接、异常图私有，统一通过受控文件接口读取。环境变量 `FILE_STORAGE_ROOT` 指向 `backend/storage`，不可静态暴露存储根。
-
-### 6.3 已执行的验收
+### 6.3 第一周历史验收（当前结果见本页开头）
 
 - [x] 最新 schema 在 MySQL 8.0.45 全新空库一次执行成功，文件 hash、表与约束数量已记录。
 - [x] schema + seed 一次初始化成功，16 表各不少于 10 条；81 个图片路径、字节数、哈希和解码通过。
@@ -460,3 +482,13 @@ DDL 不是可重复迁移脚本，没有 `IF NOT EXISTS` 掩盖不一致；重�
 - [x] 角色、归属、状态前置条件在 Service/API 中通过真实测试；数据库约束测试不能替代授权测试。
 
 结构约束见[数据库专项](api-test/database-constraint-result.md)。服务层联动、权限、分页、统计及事务分别见[HTTP 实测](api-test/final/http.json)、[身份权限](api-test/final/auth-newman.json)及[15 项日志、并发与回滚检查](api-test/final/transactions.json)。
+
+## 账号权限审计表
+
+`user_permission_audit` 的 `id` 为自增主键；`target_user_id` 与 `actor_id` 均以外键关联 `sys_user.id`。`before_role`、`after_role` 保存四种角色之一，`before_enabled`、`after_enabled` 保存 0/1。`reason` 为不可空的 500 字符调整原因，`occurred_at` 由数据库记录毫秒时间。CHECK 约束拒绝空原因、无实际变更和非法角色、开关值。
+
+`idx_user_audit_target_time(target_user_id, occurred_at, id)` 支持按用户追踪历史，`idx_user_audit_actor_time(actor_id, occurred_at)` 支持按操作者核对。账号更新与审计插入位于同一个 Service 事务；审计写入失败时，角色、启停状态和版本号一起回滚。历史仅追加，接口不提供修改和删除。
+
+## 策展助理扩展表
+
+`assistant_draft` 的字段、外键、索引、状态、并发及采用事务见[助理设计说明](curator-assistant.md)。现有数据库追加执行一次 `V106__assistant_drafts.sql`；空库 schema 已包含该表。助理历史属于辅助执行记录，不填充虚构模型调用。

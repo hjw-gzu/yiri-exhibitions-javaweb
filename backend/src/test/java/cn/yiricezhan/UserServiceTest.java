@@ -85,4 +85,49 @@ class UserServiceTest {
                         () -> service.update(2, new Requests.UserUpdate(0, null, false, "测试")));
         assertEquals(403, e.status());
     }
+
+    @Test
+    void auditRecordsActorBeforeAfterAndReason() {
+        when(mapper.lockAdmins()).thenReturn(List.of(user(4, "ADMIN")));
+        when(mapper.lockById(8)).thenReturn(user(8, "PROVIDER"));
+        when(mapper.guardedUpdate(8, "STAFF", 1, 0)).thenReturn(1);
+        when(mapper.insertAudit(any())).thenReturn(1);
+        when(mapper.selectById(8L)).thenReturn(user(8, "STAFF"));
+        service.update(8, new Requests.UserUpdate(0, Role.STAFF, true, "  负责新展现场交接  "));
+        var captured = org.mockito.ArgumentCaptor.forClass(cn.yiricezhan.entity.UserPermissionAudit.class);
+        verify(mapper).insertAudit(captured.capture());
+        var audit = captured.getValue();
+        assertEquals(4, audit.actorId());
+        assertEquals(8, audit.targetUserId());
+        assertEquals("PROVIDER", audit.beforeRole());
+        assertEquals("STAFF", audit.afterRole());
+        assertTrue(audit.beforeEnabled());
+        assertTrue(audit.afterEnabled());
+        assertEquals("负责新展现场交接", audit.reason());
+    }
+
+    @Test
+    void staleWriteCannotLeaveAudit() {
+        when(mapper.lockAdmins()).thenReturn(List.of(user(4, "ADMIN")));
+        when(mapper.lockById(8)).thenReturn(user(8, "PROVIDER"));
+        when(mapper.guardedUpdate(8, "STAFF", 1, 0)).thenReturn(0);
+        assertThrows(BusinessException.class, () -> service.update(8, new Requests.UserUpdate(0, Role.STAFF, true, "修改")));
+        verify(mapper, never()).insertAudit(any());
+    }
+
+    @Test
+    void auditWriteFailureIsNotTreatedAsSuccessfulUpdate() {
+        when(mapper.lockAdmins()).thenReturn(List.of(user(4, "ADMIN")));
+        when(mapper.lockById(8)).thenReturn(user(8, "PROVIDER"));
+        when(mapper.guardedUpdate(8, "STAFF", 1, 0)).thenReturn(1);
+        when(mapper.insertAudit(any())).thenReturn(0);
+        assertThrows(IllegalStateException.class, () -> service.update(8, new Requests.UserUpdate(0, Role.STAFF, true, "修改")));
+    }
+
+    @Test
+    void providerCannotReadPermissionAudit() {
+        CurrentUser.set(new Actor(1, Role.PROVIDER));
+        assertEquals(403, assertThrows(BusinessException.class, () -> service.audits(1, 1, 10)).status());
+        verify(mapper, never()).audits(anyLong(), anyInt(), anyLong());
+    }
 }

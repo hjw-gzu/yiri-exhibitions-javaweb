@@ -55,7 +55,9 @@ public class CatalogService {
                                                 s(r, "category"),
                                                 media(r, "imageId"),
                                                 (int) n(r, "widthMm"),
-                                                (int) n(r, "heightMm")))
+                                                (int) n(r, "heightMm"),
+                                                s(r, "sourceUrl"),
+                                                s(r, "sourceCredit")))
                         .toList();
         return publicView(row, works);
     }
@@ -90,7 +92,8 @@ public class CatalogService {
                                                 d(r, "returnDueDate"),
                                                 s(r, "status"),
                                                 (int) n(r, "version"),
-                                                (int) n(r, "layoutVersion")))
+                                                (int) n(r, "layoutVersion"),
+                                                media(r, "coverId")))
                         .toList(),
                 mapper.countExhibitions(q),
                 page,

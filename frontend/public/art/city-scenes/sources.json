@@ -1,0 +1,34 @@
+{
+  "publisher": "StockCake",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://stockcake.com/info/license",
+  "origin": "AI-generated stock illustrations",
+  "retrieved": "2026-11-09",
+  "usage": "Decorative city scenes; not exhibit photographs or evidence",
+  "items": [
+    {
+      "name": "skyline",
+      "page": "https://stockcake.com/i/flat-vector-skyline_5284570_2158763",
+      "image": "https://images.stockcake.com/public/a/f/1/af1fa4fc-cef3-4f40-a9e5-3ad48069c840_large/flat-vector-skyline-stockcake.jpg",
+      "size": 25947
+    },
+    {
+      "name": "window",
+      "page": "https://stockcake.com/i/urban-window-view_4293257_1907371",
+      "image": "https://images.stockcake.com/public/0/9/9/099a6336-4a68-429a-bd99-0c7026820d6e_large/urban-window-view-stockcake.jpg",
+      "size": 62104
+    },
+    {
+      "name": "dawn",
+      "page": "https://stockcake.com/i/pastel-dawn-skyline_5340008_2166781",
+      "image": "https://images.stockcake.com/public/5/4/a/54aee522-5bf7-4a60-9e94-6d0455541a79_large/pastel-dawn-skyline-stockcake.jpg",
+      "size": 17748
+    },
+    {
+      "name": "cafe",
+      "page": "https://stockcake.com/i/cozy-caf%C3%A9-illustration_5082788_2115876",
+      "image": "https://images.stockcake.com/public/3/a/1/3a15df9f-1647-440a-b1dc-14b79ced9e69_large/cozy-caf%C3%A9-illustration-stockcake.jpg",
+      "size": 44282
+    }
+  ]
+}

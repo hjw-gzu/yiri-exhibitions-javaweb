@@ -1,7 +1,10 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { auth } from '../api';
-import { read, records, upload, change, useOperation } from '../studio';
+import { read, readPage, upload, change, useOperation } from '../studio';
+import PageControls from './PageControls.vue';
+import IllustratedAction from './IllustratedAction.vue';
+const parentPage = ref(null), childPage = ref(null), keyword = ref(''), selectedParent = ref(null);
 const admin = computed(() => auth.user.role === 'ADMIN');
 const parents = ref([]),
   children = ref([]),
@@ -10,18 +13,28 @@ const parents = ref([]),
   image = ref(null);
 const { busy, error, message, execute } = useOperation();
 const form = ref({});
-const parent = computed(() => parents.value.find((v) => String(v.id) === String(selected.value)));
-async function loadChildren() {
-  children.value = !selected.value
-    ? []
-    : admin.value
-      ? (await read('/venues/' + selected.value + '/slots')).map((x) => x.slot)
-      : await records('/exhibits?artworkId=' + selected.value);
+const parent = computed(() => selectedParent.value);
+async function loadChildren(page = 1) {
+  childPage.value = null;
+  if (!selected.value) { children.value = []; return; }
+  if (admin.value) children.value = (await read('/venues/' + selected.value + '/slots')).map(x => x.slot);
+  else {
+    childPage.value = await readPage('/exhibits?artworkId=' + selected.value, page);
+    children.value = childPage.value.records;
+  }
+}
+async function loadParents(page = 1) {
+  parentPage.value = await readPage(admin.value ? '/venues' : '/artworks', page, 10, { keyword: keyword.value.trim() });
+  parents.value = parentPage.value.records;
 }
 async function refresh() {
-  parents.value = await records(admin.value ? '/venues' : '/artworks');
-  if (!parents.value.some((x) => String(x.id) === String(selected.value)))
-    selected.value = parents.value[0]?.id || '';
+  await loadParents(parentPage.value?.page || 1);
+  if (!selected.value) selected.value = parents.value[0]?.id || '';
+  selectedParent.value = selected.value ? await read((admin.value ? '/venues/' : '/artworks/') + selected.value) : null;
+  await loadChildren(childPage.value?.page || 1);
+}
+async function selectParent(row) {
+  selected.value = row.id; selectedParent.value = row; mode.value = '';
   await loadChildren();
 }
 onMounted(() => execute(refresh));
@@ -77,6 +90,8 @@ function persist() {
           authorName: f.authorName,
           category: f.category,
           description: f.description,
+          sourceUrl: f.sourceUrl || '',
+          sourceCredit: f.sourceCredit || '',
         };
         if (image.value) {
           body.promoAttachmentId = await upload(image.value, 'ARTWORK_PROMO');
@@ -116,8 +131,12 @@ function persist() {
     <aside class="desk-index">
       <div class="desk-heading">
         <h2>{{ admin ? '场地目录' : '我的作品' }}</h2>
-        <button @click="begin('parent')">＋ 新增</button>
       </div>
+      <IllustratedAction compact label="＋ 新增" :description="admin ? '登记空间与场地尺寸' : '录入作品并上传图片'" :image="admin ? '/art/city-scenes/cafe.jpg' : '/art/city-scenes/window.jpg'" :disabled="busy" @click="begin('parent')" />
+      <form class="desk-search-form" @submit.prevent="execute(() => loadParents(1))">
+        <input v-model="keyword" :aria-label="admin ? '查找场地' : '查找作品'" placeholder="输入名称查找" maxlength="160" />
+        <button :disabled="busy">查找</button>
+      </form>
       <button
         v-for="p in parents"
         :key="p.id"
@@ -125,16 +144,15 @@ function persist() {
         :aria-current="String(p.id) === String(selected)"
         @click="
           execute(async () => {
-            selected = p.id;
-            mode = '';
-            await loadChildren();
+            await selectParent(p);
           })
         "
       >
         {{ p.name || p.title }}
         <span>↗</span>
       </button>
-      <p v-if="!parents.length && !busy">暂无记录，可在此新增。</p>
+      <p v-if="!parents.length && !busy">{{ keyword ? '没有匹配记录，请修改关键词。' : '暂无记录，可在此新增。' }}</p>
+      <PageControls :data="parentPage" :busy="busy" label="目录分页" @page="n => execute(() => loadParents(n))" />
     </aside>
     <section class="desk-paper">
       <div v-if="parent" class="desk-heading">
@@ -144,6 +162,8 @@ function persist() {
       <p v-if="parent" class="desk-meta">
         {{ parent.address || parent.authorName }} · {{ parent.description || '暂无简介' }}
       </p>
+      <p v-if="parent?.sourceCredit" class="source-credit">{{ parent.sourceCredit }}</p>
+      <a v-if="parent?.sourceUrl?.startsWith('https://')" class="text-link" :href="parent.sourceUrl" target="_blank" rel="noopener noreferrer">查看作品来源（新窗口）</a>
       <div v-if="parent" class="desk-heading">
         <h3>{{ admin ? '固定展位' : '实体展品' }}</h3>
         <button @click="begin('child')">＋ 登记</button>
@@ -161,6 +181,7 @@ function persist() {
           <button v-if="!admin" @click="begin('condition', c)">物况</button>
         </div>
       </div>
+      <PageControls v-if="childPage" :data="childPage" :busy="busy" label="实物分页" @page="n => execute(() => loadChildren(n))" />
       <form v-if="mode" class="desk-form" @submit.prevent="persist">
         <h3>
           {{
@@ -220,7 +241,16 @@ function persist() {
             <select v-model="form.category">
               <option value="ILLUSTRATION">插画</option>
               <option value="PHOTOGRAPHY">摄影</option>
+              <option value="PAINTING">绘画</option>
             </select>
+          </label>
+          <label>
+            来源链接（选填）
+            <input v-model="form.sourceUrl" type="url" pattern="https://.*" maxlength="500" placeholder="https://… 馆藏或授权页面" />
+          </label>
+          <label>
+            来源与署名（选填）
+            <textarea v-model="form.sourceCredit" maxlength="500" placeholder="原作题名、年代、馆藏编号与图片许可；自己的作品可留空" />
           </label>
           <label>
             宣传图片

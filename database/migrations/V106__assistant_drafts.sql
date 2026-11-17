@@ -1,0 +1,27 @@
+-- 现有数据库执行一次；空库已在 schema.sql 包含此表，无须重复执行。
+CREATE TABLE assistant_draft (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    creator_id BIGINT UNSIGNED NOT NULL,
+    exhibition_id BIGINT UNSIGNED NOT NULL,
+    kind VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    request_key CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    instruction VARCHAR(1000) NOT NULL,
+    context_json JSON NOT NULL,
+    content_json JSON NULL,
+    accepted_json JSON NULL,
+    status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'GENERATING',
+    error_code VARCHAR(40) NULL,
+    model VARCHAR(100) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_assistant_request (creator_id,request_key),
+    KEY idx_assistant_show_history (creator_id,exhibition_id,id),
+    KEY idx_assistant_quota (creator_id,created_at,status),
+    CONSTRAINT fk_assistant_creator FOREIGN KEY (creator_id) REFERENCES sys_user(id),
+    CONSTRAINT fk_assistant_exhibition FOREIGN KEY (exhibition_id) REFERENCES exhibition(id),
+    CONSTRAINT ck_assistant_kind CHECK (kind IN ('PLAN','LABEL')),
+    CONSTRAINT ck_assistant_status CHECK (status IN ('GENERATING','GENERATED','FAILED','ACCEPTED')),
+    CONSTRAINT ck_assistant_content CHECK (status NOT IN ('GENERATED','ACCEPTED') OR content_json IS NOT NULL),
+    CONSTRAINT ck_assistant_accept CHECK (status <> 'ACCEPTED' OR accepted_json IS NOT NULL)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='策展助理真实请求、草稿和用户采用记录；空库不伪造模型历史';

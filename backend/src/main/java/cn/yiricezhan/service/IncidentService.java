@@ -27,6 +27,8 @@ public class IncidentService {
     }
 
     public Page<Incident> list(Long show, String status, String type, int page, int size) {
+        cn.yiricezhan.validation.QueryValues.check(status, "status", "OPEN", "PROCESSING", "WAITING_REVIEW", "CLOSED");
+        cn.yiricezhan.validation.QueryValues.check(type, "type", "DAMAGE", "MISSING_PART", "OTHER");
         long start = offset(page, size);
         String role = actor().role().name();
         return new Page<>(

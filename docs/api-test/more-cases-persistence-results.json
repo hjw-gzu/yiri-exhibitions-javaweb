@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-11-09T19:27:23",
+  "passed": true,
+  "database": "yiri_w3_20261109_153700",
+  "flows": [
+    {
+      "flow": "normal",
+      "exhibitionId": 60013,
+      "loanId": 60023,
+      "exhibitionStatus": "ENDED",
+      "loanStatus": "RETURNED",
+      "condition": "NORMAL",
+      "custodyRestored": true,
+      "validHandovers": 2,
+      "futureReservationsReleased": true,
+      "stateHistory": "SUBMITTED -> APPROVED -> RECEIVED -> INSTALLED -> ON_DISPLAY -> RETURN_PENDING -> RETURNED",
+      "pageChecks": 21,
+      "pageWrites": 23
+    },
+    {
+      "flow": "incident",
+      "exhibitionId": 61005,
+      "loanId": 61021,
+      "exhibitionStatus": "ENDED",
+      "loanStatus": "RETURNED",
+      "condition": "MAINTENANCE",
+      "custodyRestored": true,
+      "validHandovers": 2,
+      "futureReservationsReleased": true,
+      "stateHistory": "SUBMITTED -> APPROVED -> RECEIVED -> INSTALLED -> ON_DISPLAY -> RETURN_PENDING -> EXCEPTION -> RETURN_PENDING -> RETURNED",
+      "pageChecks": 22,
+      "pageWrites": 29
+    }
+  ],
+  "verifiedLocalAttachments": 117
+}

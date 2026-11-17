@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/auth/login",
+      "method": "POST",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/incidents?status=INVALID",
+      "method": "GET",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "path": "/incidents?type=INVALID",
+      "method": "GET",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "path": "/exhibits?conditionStatus=INVALID",
+      "method": "GET",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "path": "/auth/register",
+      "method": "POST",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "path": "/users/14",
+      "method": "PATCH",
+      "status": 500,
+      "passed": true
+    },
+    {
+      "name": "审计写入失败回滚账号角色与版本",
+      "passed": true
+    },
+    {
+      "path": "/users/14",
+      "method": "PATCH",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/users/14/permission-audits",
+      "method": "GET",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "操作者、前后权限、原因及时间完整",
+      "passed": true
+    },
+    {
+      "path": "/users/14/permission-audits",
+      "method": "GET",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "path": "/users/14",
+      "method": "PATCH",
+      "status": 409,
+      "passed": true
+    },
+    {
+      "path": "/users/14/permission-audits",
+      "method": "GET",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/users/14/permission-audits?page=0",
+      "method": "GET",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "path": "/exhibitions?pageSize=10",
+      "method": "GET",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/exhibitions?pageSize=10",
+      "method": "GET",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/exhibitions?pageSize=10",
+      "method": "GET",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "分页封面仅返回可公开访问的授权附件",
+      "passed": true
+    }
+  ],
+  "passed": 20
+}

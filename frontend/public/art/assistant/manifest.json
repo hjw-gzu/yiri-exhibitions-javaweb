@@ -1,0 +1,37 @@
+{
+  "name": "小一",
+  "approvedDirection": "陶土贝雷帽、绿外套、托举册子的立体纸黏土策展员",
+  "runtime": "Three.js 0.187.0, local geometry, real WebGL, articulated arm and head",
+  "conceptTool": "built-in image_gen",
+  "promptSummary": "Original adult exhibition curator, matte paper-clay, cream face, terracotta beret, sage coat, ochre pocket, cream trousers, charcoal shoes, exhibition catalogue; transparent background; no text or brands.",
+  "references": [
+    {
+      "url": "https://www.behance.net/gallery/183921015/Playful-Paper",
+      "usage": "纸艺材质参考，未复用人物或图片"
+    },
+    {
+      "url": "https://ogaleria.com/products/amor",
+      "usage": "印刷色彩参考，未复用人物或图片"
+    }
+  ],
+  "assets": [
+    {
+      "file": "frontend/public/art/assistant/xiaoyi-clay-concept.png",
+      "sha256": "ef058e15d0c284c674a87123a630a19d03a00c60cc01ef99ffdf00ef738357e6",
+      "bytes": 2324908,
+      "purpose": "WebGL fallback and concept reference"
+    },
+    {
+      "file": "frontend/public/art/assistant/xiaoyi-greeting.png",
+      "sha256": "5833d459df6e707f46f2e3e2fa29e12bcef3c12fe0c18717914d4b4aefe33ab2",
+      "bytes": 2171390,
+      "purpose": "Initial concept archive; not used by 3D renderer"
+    },
+    {
+      "file": "frontend/public/art/assistant/xiaoyi-reading.png",
+      "sha256": "6a223ccfba81f169da7fd822bfacf49b29d0f1968f55163977fe5ce48db42edf",
+      "bytes": 2044845,
+      "purpose": "Initial concept archive; not used by 3D renderer"
+    }
+  ]
+}

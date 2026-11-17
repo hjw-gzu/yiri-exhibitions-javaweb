@@ -71,6 +71,8 @@ CREATE TABLE artwork (
     author_name VARCHAR(100) NOT NULL,
     category VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     description VARCHAR(3000) NOT NULL DEFAULT '',
+    source_url VARCHAR(500) NOT NULL DEFAULT '',
+    source_credit VARCHAR(500) NOT NULL DEFAULT '',
     enabled TINYINT NOT NULL DEFAULT 1,
     version INT UNSIGNED NOT NULL DEFAULT 0,
     created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -80,7 +82,7 @@ CREATE TABLE artwork (
     KEY idx_artwork_owner_enabled (owner_id, enabled, id),
     KEY idx_artwork_category (category),
     CONSTRAINT fk_artwork_owner FOREIGN KEY (owner_id) REFERENCES sys_user(id),
-    CONSTRAINT ck_artwork_category CHECK (category IN ('PHOTOGRAPHY','ILLUSTRATION')),
+    CONSTRAINT ck_artwork_category CHECK (category IN ('PHOTOGRAPHY','ILLUSTRATION','PAINTING')),
     CONSTRAINT ck_artwork_enabled CHECK (enabled IN (0,1))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='作品内容；一件作品可有多个实物份数';
 
@@ -457,3 +459,51 @@ CREATE TABLE attachment (
         OR (purpose = 'HANDOVER' AND loan_id IS NOT NULL AND handover_id IS NOT NULL AND artwork_id IS NULL AND exhibition_id IS NULL AND incident_record_id IS NULL AND bound_at IS NOT NULL)
         OR (purpose = 'INCIDENT' AND loan_id IS NOT NULL AND incident_record_id IS NOT NULL AND artwork_id IS NULL AND exhibition_id IS NULL AND handover_id IS NULL AND bound_at IS NOT NULL))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='受控图片文件；存储键不公开，私有文件下载逐次鉴权';
+
+CREATE TABLE user_permission_audit (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    target_user_id BIGINT UNSIGNED NOT NULL,
+    actor_id BIGINT UNSIGNED NOT NULL,
+    before_role VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    before_enabled TINYINT NOT NULL,
+    after_role VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    after_enabled TINYINT NOT NULL,
+    reason VARCHAR(500) NOT NULL,
+    occurred_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    KEY idx_user_audit_target_time (target_user_id, occurred_at, id),
+    KEY idx_user_audit_actor_time (actor_id, occurred_at),
+    CONSTRAINT fk_user_audit_target FOREIGN KEY (target_user_id) REFERENCES sys_user(id),
+    CONSTRAINT fk_user_audit_actor FOREIGN KEY (actor_id) REFERENCES sys_user(id),
+    CONSTRAINT ck_user_audit_roles CHECK (before_role IN ('PROVIDER','CURATOR','STAFF','ADMIN') AND after_role IN ('PROVIDER','CURATOR','STAFF','ADMIN')),
+    CONSTRAINT ck_user_audit_flags CHECK (before_enabled IN (0,1) AND after_enabled IN (0,1)),
+    CONSTRAINT ck_user_audit_change CHECK (before_role <> after_role OR before_enabled <> after_enabled),
+    CONSTRAINT ck_user_audit_reason CHECK (CHAR_LENGTH(TRIM(reason)) > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='账号权限调整审计；与权限更新同事务';
+
+CREATE TABLE assistant_draft (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    creator_id BIGINT UNSIGNED NOT NULL,
+    exhibition_id BIGINT UNSIGNED NOT NULL,
+    kind VARCHAR(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    request_key CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    instruction VARCHAR(1000) NOT NULL,
+    context_json JSON NOT NULL,
+    content_json JSON NULL,
+    accepted_json JSON NULL,
+    status VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'GENERATING',
+    error_code VARCHAR(40) NULL,
+    model VARCHAR(100) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_assistant_request (creator_id,request_key),
+    KEY idx_assistant_show_history (creator_id,exhibition_id,id),
+    KEY idx_assistant_quota (creator_id,created_at,status),
+    CONSTRAINT fk_assistant_creator FOREIGN KEY (creator_id) REFERENCES sys_user(id),
+    CONSTRAINT fk_assistant_exhibition FOREIGN KEY (exhibition_id) REFERENCES exhibition(id),
+    CONSTRAINT ck_assistant_kind CHECK (kind IN ('PLAN','LABEL')),
+    CONSTRAINT ck_assistant_status CHECK (status IN ('GENERATING','GENERATED','FAILED','ACCEPTED')),
+    CONSTRAINT ck_assistant_content CHECK (status NOT IN ('GENERATED','ACCEPTED') OR content_json IS NOT NULL),
+    CONSTRAINT ck_assistant_accept CHECK (status <> 'ACCEPTED' OR accepted_json IS NOT NULL)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='策展助理真实请求、草稿和用户采用记录；空库不伪造模型历史';

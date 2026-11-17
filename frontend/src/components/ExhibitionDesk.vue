@@ -1,18 +1,22 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onBeforeUnmount, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import { downloadLoanPage } from '../export';
 import ShowOverview from './ShowOverview.vue';
+import ExhibitionCover from './ExhibitionCover.vue';
 import { auth, statuses, dateRange } from '../api';
-import { change, chinaDate, read, records, upload, useOperation } from '../studio';
+import { change, chinaDate, read, readPage, upload, useOperation } from '../studio';
+import PageControls from './PageControls.vue';
+import RemoteSelect from './RemoteSelect.vue';
+import IllustratedAction from './IllustratedAction.vue';
+const showPage = ref(null), loanPage = ref(null), staffPage = ref(null), staffKeyword = ref('');
 const route = useRoute();
 const operations = ref(null),
   states = ref(null);
 const role = auth.user.role,
   curator = role === 'CURATOR',
   provider = role === 'PROVIDER';
-const exhibits = ref([]),
-  venues = ref([]),
-  staff = ref([]),
+const staff = ref([]),
   shows = ref([]),
   chosen = ref(String(route.query.show || '')),
   show = ref(null),
@@ -27,10 +31,9 @@ const editing = ref(false),
   form = ref({}),
   cover = ref(null);
 const { execute, busy, error, message } = useOperation();
-const search = ref('');
-const filteredShows = computed(() =>
-  shows.value.filter((e) => (e.title + ' ' + e.venueName).includes(search.value.trim()))
-);
+const search = ref(''), showStatus = ref(''), loanStatus = ref(''), loanMode = ref('table');
+const showStates = ['DRAFT','COLLECTING','READY','ON_DISPLAY','DISMANTLING','ENDED','CANCELLED'];
+const loanStates = ['SUBMITTED','APPROVED','RECEIVED','INSTALLED','ON_DISPLAY','RETURN_PENDING','RETURNED','EXCEPTION','REJECTED','CANCELLED'];
 const moves = {
   DRAFT: [
     ['PUBLISH', '开放征集'],
@@ -51,6 +54,7 @@ const moves = {
 };
 const choices = computed(() => moves[show.value?.status] || []);
 async function loadShow() {
+  loanStatus.value = '';
   show.value = null;
   loans.value = [];
   operations.value = null;
@@ -63,7 +67,7 @@ async function loadShow() {
   const result = await read('/exhibitions/' + id);
   show.value = result;
   [loans.value, states.value, operations.value] = await Promise.all([
-    records('/loans?exhibitionId=' + id),
+    readPage('/loans?exhibitionId=' + id, 1).then(data => { loanPage.value = data; return data.records; }),
     read('/statistics/loan-states?exhibitionId=' + id),
     read('/statistics/operations?exhibitionId=' + id),
   ]);
@@ -73,22 +77,29 @@ async function loadShow() {
     members.value = (result.staffUserIds || []).map(String);
   }
 }
+async function loadShows(page = 1) {
+  showPage.value = await readPage('/exhibitions', page, 10, { keyword: search.value.trim(), status: showStatus.value });
+  shows.value = showPage.value.records;
+}
+async function loadLoans(page = 1) {
+  loanPage.value = await readPage('/loans?exhibitionId=' + chosen.value, page, 10, { status: loanStatus.value });
+  loans.value = loanPage.value.records;
+}
+async function loadStaff(page = 1) {
+  staffPage.value = await readPage('/staff-candidates', page, 10, { keyword: staffKeyword.value.trim() });
+  staff.value = staffPage.value.records;
+}
 async function refresh() {
-  shows.value = await records('/exhibitions');
-  if (!shows.value.some((e) => String(e.id) === String(chosen.value)))
-    chosen.value = shows.value[0]?.id || '';
+  await loadShows(showPage.value?.page || 1);
+  if (!chosen.value) chosen.value = shows.value[0]?.id || '';
   await loadShow();
 }
-onMounted(() =>
-  execute(async () => {
-    if (provider) exhibits.value = await records('/exhibits');
-    if (curator) {
-      venues.value = await records('/venues');
-      staff.value = await records('/staff-candidates');
-    }
-    await refresh();
-  })
-);
+onMounted(() => execute(refresh));
+function onAssistantApplied(event) {
+  if (String(event.detail) === String(chosen.value) && !editing.value) execute(refresh);
+}
+onMounted(() => window.addEventListener('yiri:assistant-applied', onAssistantApplied));
+onBeforeUnmount(() => window.removeEventListener('yiri:assistant-applied', onAssistantApplied));
 function begin(existing) {
   editing.value = true;
   cover.value = null;
@@ -96,7 +107,7 @@ function begin(existing) {
     ? { ...show.value }
     : {
         title: '',
-        venueId: venues.value[0]?.id,
+        venueId: '',
         entryDate: chinaDate(),
         openingDate: chinaDate(),
         closingDate: chinaDate(),
@@ -142,16 +153,19 @@ function perform(path, body, method, label) {
     <aside class="desk-index">
       <div class="desk-heading">
         <h2>{{ provider ? '征集与参展' : '展览目录' }}</h2>
-        <button v-if="curator" @click="begin(false)">＋ 新展览</button>
       </div>
-      <label class="desk-search">
-        <span>查找展览</span>
-        <input type="search" v-model="search" placeholder="展览或场地名称" />
+      <IllustratedAction v-if="curator" compact label="＋ 新展览" description="主题、展期与空间" :disabled="busy" @click="begin(false)" />
+      <form class="desk-search-form" @submit.prevent="execute(() => loadShows(1))">
+        <input type="search" v-model="search" aria-label="查找展览" placeholder="展览或场地名称" maxlength="160" />
+        <button :disabled="busy">查找</button>
+      </form>
+      <label class="directory-filter">展览阶段
+        <select aria-label="展览阶段筛选" v-model="showStatus" :disabled="busy" @change="execute(() => loadShows(1))"><option value="">全部阶段</option><option v-for="state in showStates" :key="state" :value="state">{{ statuses[state] }}</option></select>
       </label>
-      <p v-if="search && !filteredShows.length">没有匹配的展览。</p>
+      <p v-if="search && !shows.length && !busy">没有匹配的展览。</p>
       <button
-        class="index-row"
-        v-for="e in filteredShows"
+        class="index-row exhibition-index-row"
+        v-for="e in shows"
         :key="e.id"
         :aria-current="String(e.id) === String(chosen)"
         @click="
@@ -162,13 +176,15 @@ function perform(path, body, method, label) {
           })
         "
       >
-        <span>
+        <ExhibitionCover :path="e.coverUrl" :title="e.title" thumbnail />
+        <span class="index-label">
           {{ e.title }}
           <small>{{ e.venueName }}</small>
         </span>
         <span>↗</span>
       </button>
-      <p v-if="!shows.length && !busy">暂无展览。</p>
+      <p v-if="!shows.length && !search && !busy">暂无展览。</p>
+      <PageControls :data="showPage" :busy="busy" label="展览目录分页" @page="n => execute(() => loadShows(n))" />
     </aside>
     <section class="desk-paper">
       <form v-if="editing" @submit.prevent="saveShow" class="desk-form">
@@ -177,12 +193,7 @@ function perform(path, body, method, label) {
           主题
           <input v-model="form.title" required maxlength="160" />
         </label>
-        <label>
-          场地
-          <select v-model="form.venueId" required>
-            <option v-for="v in venues" :value="v.id" :key="v.id">{{ v.name }}</option>
-          </select>
-        </label>
+        <RemoteSelect v-model="form.venueId" path="/venues?enabled=true" label="场地" :initial-label="form.venueName" required />
         <label
           v-for="[k, t] in [
             ['entryDate', '入场'],
@@ -214,20 +225,16 @@ function perform(path, body, method, label) {
       </form>
       <template v-else-if="show">
         <header class="desk-heading show-heading">
-          <div>
+          <div class="show-heading-copy">
             <span class="status" :data-status="show.status">{{ statuses[show.status] }}</span>
             <h2>{{ show.title }}</h2>
+            <p class="show-venue">{{ show.venueName }}</p>
+            <p class="desk-meta">{{ dateRange(show.openingDate, show.closingDate) }}</p>
+            <p class="desk-meta">归还期限 {{ show.returnDueDate }}</p>
+            <button v-if="curator && ['DRAFT', 'COLLECTING'].includes(show.status)" @click="begin(true)">编辑展览</button>
           </div>
-          <button
-            v-if="curator && ['DRAFT', 'COLLECTING'].includes(show.status)"
-            @click="begin(true)"
-          >
-            编辑
-          </button>
+          <ExhibitionCover :path="show.coverUrl" :title="show.title" eager />
         </header>
-        <p class="desk-meta">
-          {{ dateRange(show.openingDate, show.closingDate) }} · 归还期限 {{ show.returnDueDate }}
-        </p>
         <form
           v-if="provider && show.status === 'COLLECTING'"
           class="desk-form"
@@ -248,19 +255,8 @@ function perform(path, body, method, label) {
         >
           <h3>提交借展</h3>
           <p>提交即确认借期 {{ dateRange(show.entryDate, show.returnDueDate) }}。</p>
-          <label>
-            我的实物
-            <select v-model="piece" required>
-              <option value="" disabled>选择实物</option>
-              <option
-                v-for="x in exhibits.filter((x) => x.enabled && x.conditionStatus === 'NORMAL')"
-                :key="x.id"
-                :value="x.id"
-              >
-                {{ x.code }} · {{ x.widthMm }} × {{ x.heightMm }} mm
-              </option>
-            </select>
-          </label>
+          <RemoteSelect v-model="piece" path="/exhibits?conditionStatus=NORMAL" label="我的实物" :searchable="false" required
+            :item-label="x => x.code + ' · ' + x.widthMm + ' × ' + x.heightMm + ' mm'" />
           <label>
             申请备注
             <input v-model="memo" maxlength="1000" />
@@ -275,8 +271,21 @@ function perform(path, body, method, label) {
           打开二维布展图 ↗
         </RouterLink>
         <ShowOverview :show="show" :ready="ready" :operations="operations" :states="states" />
-        <h3>借展记录</h3>
-        <p v-if="!loans.length">这场展览还没有你可查看的借展记录。</p>
+        <header class="loan-section-heading"><h3>借展记录 <span v-if="loanPage">{{ loanPage.total }}</span></h3>
+          <button class="export-button" :disabled="busy || !loans.length" @click="downloadLoanPage(loans, show.title, loanPage.page)">导出本页 CSV</button>
+        </header>
+        <div class="loan-toolbar">
+          <label>借展状态 <select aria-label="借展状态" v-model="loanStatus" :disabled="busy" @change="execute(() => loadLoans(1))"><option value="">全部状态</option><option v-for="state in loanStates" :key="state" :value="state">{{ statuses[state] }}</option></select></label>
+          <div class="view-toggle" role="group" aria-label="借展记录显示方式">
+            <button :aria-pressed="loanMode === 'table'" @click="loanMode = 'table'">表格</button><button :aria-pressed="loanMode === 'list'" @click="loanMode = 'list'">清单</button>
+          </div>
+        </div>
+        <p v-if="!loans.length" class="records-empty">{{ loanStatus ? '当前状态下没有借展记录，可切换其他状态。' : '这场展览还没有你可查看的借展记录。' }}</p>
+        <div v-else-if="loanMode === 'table'" class="loan-table-scroll" tabindex="0" aria-label="借展记录表格，可横向滚动">
+          <table class="loan-register"><thead><tr><th scope="col">作品 / 实物</th><th scope="col">提供者</th><th scope="col">状态</th><th scope="col">归还期限</th></tr></thead>
+          <tbody><tr v-for="l in loans" :key="l.id"><td><RouterLink :to="'/loans/' + l.id">{{ l.artworkTitle }}</RouterLink><small>{{ l.exhibitCode }}</small></td><td>{{ l.providerName }}</td><td><span class="status" :data-status="l.status">{{ statuses[l.status] }}</span></td><td>{{ l.returnDueDate }}</td></tr></tbody></table>
+        </div>
+        <template v-else>
         <RouterLink class="desk-line" v-for="l in loans" :key="l.id" :to="'/loans/' + l.id">
           <span>
             <strong>{{ l.artworkTitle }}</strong>
@@ -284,8 +293,14 @@ function perform(path, body, method, label) {
           </span>
           <span>{{ statuses[l.status] }} ↗</span>
         </RouterLink>
-        <details v-if="curator">
-          <summary>现场成员</summary>
+        </template>
+        <PageControls :data="loanPage" :busy="busy" label="借展记录分页" @page="n => execute(() => loadLoans(n))" />
+        <details v-if="curator" @toggle="$event.target.open && !staffPage && execute(() => loadStaff())">
+          <summary>现场成员 · 已选 {{ members.length }} 人</summary>
+          <form class="desk-search-form" @submit.prevent="execute(() => loadStaff(1))">
+            <input v-model="staffKeyword" aria-label="查找现场人员" placeholder="输入姓名查找" maxlength="160" />
+            <button :disabled="busy">查找</button>
+          </form>
           <form
             class="desk-form"
             @submit.prevent="
@@ -301,6 +316,8 @@ function perform(path, body, method, label) {
               <input type="checkbox" v-model="members" :value="String(s.id)" />
               {{ s.displayName }}
             </label>
+            <PageControls :data="staffPage" :busy="busy" label="现场人员分页" @page="n => execute(() => loadStaff(n))" />
+            <p class="remote-hint">切换页码保留已选成员，保存时更新全部选择。</p>
             <button class="btn small" :disabled="busy">保存成员</button>
           </form>
         </details>

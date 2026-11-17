@@ -29,7 +29,9 @@ public final class Views {
             String category,
             String promoUrl,
             int widthMm,
-            int heightMm) {}
+            int heightMm,
+            String sourceUrl,
+            String sourceCredit) {}
 
     public record PublicExhibition(
             String id,
@@ -57,7 +59,8 @@ public final class Views {
             LocalDate returnDueDate,
             String status,
             int version,
-            int layoutVersion) {}
+            int layoutVersion,
+            String coverUrl) {}
 
     public record Loan(
             String id,

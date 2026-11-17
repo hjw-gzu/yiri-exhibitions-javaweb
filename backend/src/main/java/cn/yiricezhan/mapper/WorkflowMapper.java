@@ -162,13 +162,13 @@ public interface WorkflowMapper {
 
     @Select(
             """
-            SELECT id,owner_id,title,author_name,category,description,enabled,version FROM artwork WHERE id=#{id} FOR UPDATE
+            SELECT id,owner_id,title,author_name,category,description,enabled,version,source_url,source_credit FROM artwork WHERE id=#{id} FOR UPDATE
             """)
     Art lockArt(@Param("id") long id);
 
     @Select(
             """
-            SELECT id,owner_id,title,author_name,category,description,enabled,version FROM artwork WHERE id=#{id}
+            SELECT id,owner_id,title,author_name,category,description,enabled,version,source_url,source_credit FROM artwork WHERE id=#{id}
             """)
     Art getArt(@Param("id") long id);
 

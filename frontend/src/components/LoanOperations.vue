@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch, onBeforeUnmount } from 'vue';
 import { auth } from '../api';
-import { change, read, records, upload, useOperation } from '../studio';
+import { change, read, upload, useOperation } from '../studio';
 const props = defineProps({ loan: { type: Object, required: true } });
 const emit = defineEmits(['updated']);
 const op = ref(''),
@@ -108,17 +108,7 @@ async function load() {
   timeline.value = await read(
     '/loans/' + props.loan.id + '/timeline?page=' + eventPage.value + '&pageSize=8'
   );
-  if (curator) {
-    staff.value = await records('/staff-candidates');
-    staff.value = staff.value.filter((s) =>
-      (show.value.staffUserIds || []).some((id) => String(id) === String(s.id))
-    );
-  } else if (crew) {
-    staff.value = (show.value.staffUserIds || []).map((id) => ({
-      id,
-      displayName: String(id) === String(auth.user.id) ? auth.user.displayName : '现场成员 #' + id,
-    }));
-  }
+  staff.value = crew ? show.value.staffMembers || [] : [];
 }
 onMounted(() => execute(load));
 watch(

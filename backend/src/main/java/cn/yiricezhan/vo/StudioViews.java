@@ -45,7 +45,9 @@ public final class StudioViews {
             String category,
             String description,
             boolean enabled,
-            int version) {}
+            int version,
+            String sourceUrl,
+            String sourceCredit) {}
 
     public record Piece(
             @Schema(type = "string") @JsonFormat(shape = JsonFormat.Shape.STRING) long id,
@@ -106,7 +108,10 @@ public final class StudioViews {
 
     public record ShowDetail(
             @com.fasterxml.jackson.annotation.JsonUnwrapped Show show,
-            @JsonSerialize(contentUsing = ToStringSerializer.class) List<Long> staffUserIds) {}
+            @JsonSerialize(contentUsing = ToStringSerializer.class) List<Long> staffUserIds,
+            List<Views.StaffCandidate> staffMembers,
+            String coverUrl,
+            String venueName) {}
 
     public record Entry(
             @Schema(type = "string") @JsonFormat(shape = JsonFormat.Shape.STRING) long id,

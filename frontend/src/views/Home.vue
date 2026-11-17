@@ -3,8 +3,17 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { request, statuses, dateRange } from '../api';
 import ArtImage from '../components/ArtImage.vue';
 import AsyncState from '../components/AsyncState.vue';
+import ExhibitionFolio from '../components/ExhibitionFolio.vue';
+import { usePrintDesk } from '../usePrintDesk';
+import { useExhibitionTravel } from '../useExhibitionTravel';
+import ExhibitionPromenade from '../components/ExhibitionPromenade.vue';
+import { useArtworkDrift } from '../useArtworkDrift';
+const { scene, visible } = usePrintDesk();
+const { openExhibition, openingId } = useExhibitionTravel();
 const records = ref([]);
-const featured = ref(null);
+const catalogue = ref(null);
+useArtworkDrift(catalogue, records);
+const featured = ref([]);
 const total = ref(0);
 const page = ref(1);
 const keyword = ref('');
@@ -26,8 +35,8 @@ async function load(target = page.value) {
     records.value = data.records;
     total.value = data.total;
     page.value = data.page;
-    if (!featured.value && !appliedKeyword.value && data.records.length)
-      featured.value = data.records[0];
+    if (!featured.value.length && !appliedKeyword.value && data.records.length)
+      featured.value = data.records;
   } catch (err) {
     if (err.name !== 'AbortError') error.value = err.message;
   } finally {
@@ -42,22 +51,12 @@ onMounted(() => load());
 onBeforeUnmount(() => controller?.abort());
 </script>
 <template>
-  <section class="home-intro shell">
-    <div class="intro-line">
-      <span>
-        <i class="tiny-dot"></i>
-        城市微展览，让日常重新被看见
-      </span>
-      <span>ART MEETS EVERYDAY LIFE</span>
-    </div>
+  <section ref="scene" class="home-intro shell print-desk" :class="{ 'scene-visible': visible }">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">A SMALL SPACE. A DIFFERENT VIEW.</p>
         <h1>
-          一场小展览，
-          <br />
-          一些
-          <span class="accent-text">新相遇。</span>
+          <span class="hero-line">一场小展览，</span>
+          <span class="hero-line">一些 <em>新相遇。</em></span>
         </h1>
         <p class="hero-text">
           在书店的一面墙，咖啡馆的转角，
@@ -70,49 +69,17 @@ onBeforeUnmount(() => controller?.abort());
         </RouterLink>
         <div class="hero-small">
           <span class="line"></span>
-          <span>从作品出发，也照顾每件实物的归途。</span>
+          <span>从作品出发，也照顾每件实物的归途。<small>城市微展览，让日常重新被看见。</small></span>
         </div>
+        <p class="desk-scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 2v25m-6-6 6 6 6-6" /></svg>向下滚动，展开这本展册</p>
       </div>
-      <div class="hero-visual">
-        <div class="hero-image-wrap">
-          <ArtImage
-            :path="featured?.coverUrl"
-            :alt="featured ? `${featured.title}展览封面插画` : '城市主题插画'"
-            eager
-          />
-          <div class="image-corner">
-            一日
-            <br />
-            一展
-          </div>
-        </div>
-        <div class="floating-caption">
-          <span class="caption-index">01 / EXHIBITION</span>
-          <h2>{{ featured?.title || '把日常，挂在墙上。' }}</h2>
-          <p>
-            {{
-              featured
-                ? `${featured.city} · ${featured.venueName}`
-                : '在小小的空间里，发现新的视角。'
-            }}
-          </p>
-          <RouterLink
-            v-if="featured"
-            :to="`/exhibitions/${featured.id}`"
-            class="circle-link"
-            :aria-label="`查看${featured.title}`"
-          >
-            ↗
-          </RouterLink>
-        </div>
-        <span class="visual-side-note">ORIGINAL CITY ILLUSTRATIONS</span>
-      </div>
+      <ExhibitionFolio :exhibitions="featured" />
     </div>
   </section>
-  <section class="exhibitions-section shell" id="exhibitions">
+  <div id="exhibition-promenade"><ExhibitionPromenade v-if="featured.length > 2" :exhibitions="featured" /></div>
+  <section ref="catalogue" class="exhibitions-section shell" id="exhibitions">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">SPACES, STORIES & EXHIBITIONS</p>
         <h2>
           走进一场展览
           <span class="small-red-dot">.</span>
@@ -127,7 +94,7 @@ onBeforeUnmount(() => controller?.abort());
     <div class="catalogue-toolbar">
       <span class="catalogue-label">
         展览精选
-        <small>EXHIBITIONS</small>
+
       </span>
       <form class="search-form" @submit.prevent="search">
         <label class="sr-only" for="exhibition-search">搜索展览主题</label>
@@ -149,27 +116,27 @@ onBeforeUnmount(() => controller?.abort());
       :loading="loading"
       :error="error"
       :empty="!records.length"
-      empty-title="暂时没有找到这场相遇"
+      empty-title="没有找到符合条件的展览"
       empty-text="试着换个关键词，或稍后回来看看新展览。"
       @retry="load()"
     >
-      <div class="exhibition-grid">
-        <RouterLink
+      <TransitionGroup name="catalogue" tag="div" class="exhibition-grid" :class="{ 'catalogue-curated': !appliedKeyword && records.length === 6 }" appear>
+        <a
           v-for="(item, index) in records"
           :key="item.id"
-          :to="`/exhibitions/${item.id}`"
+          :href="`/exhibitions/${item.id}`"
           class="exhibition-card"
+          :aria-busy="openingId === item.id || undefined"
+          @click="openExhibition($event, item)"
         >
           <div class="exhibition-image">
             <ArtImage
               :path="item.coverUrl"
-              :alt="`${item.title}封面插画`"
+              :alt="`${item.title}展览封面`"
               :variant="index % 2 ? 'window' : 'city'"
             />
-            <span class="image-index">
-              {{ String((page - 1) * 6 + index + 1).padStart(2, '0') }}
-            </span>
-            <span class="card-open" aria-hidden="true">↗</span>
+
+            <span class="card-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg></span>
           </div>
           <div class="card-overline">
             <span class="status" :data-status="item.status">
@@ -187,8 +154,8 @@ onBeforeUnmount(() => controller?.abort());
             <span>{{ dateRange(item.openingDate, item.closingDate) }}</span>
             <span>查看展览 ↗</span>
           </div>
-        </RouterLink>
-      </div>
+        </a>
+      </TransitionGroup>
       <div class="pagination" v-if="pages > 1">
         <button class="text-button" :disabled="page <= 1" @click="load(page - 1)">← 上一页</button>
         <span>{{ page }} / {{ pages }}</span>
@@ -201,7 +168,6 @@ onBeforeUnmount(() => controller?.abort());
   <section class="about-section" id="about">
     <div class="shell about-grid">
       <div class="about-title">
-        <p class="eyebrow">BEHIND EVERY EXHIBITION</p>
         <h2>
           展览很小，
           <br />

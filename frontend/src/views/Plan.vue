@@ -12,6 +12,7 @@ import {
   differences,
 } from '../planner';
 const route = useRoute();
+const recovery = ref([]);
 const show = ref(null),
   plan = ref(null),
   slots = ref([]),
@@ -103,6 +104,7 @@ function useSnapshot(snapshot) {
   focusedSlot.value = current.value?.slotId || '';
 }
 async function load() {
+  recovery.value = [];
   const seq = ++generation;
   busy.value = true;
   error.value = '';
@@ -165,7 +167,7 @@ function label(event) {
   labelEditStarted = true;
 }
 async function save() {
-  if (busy.value || !dirty.value || !editable.value || remote.value) return;
+  if (busy.value || !dirty.value || !editable.value || remote.value || recovery.value.length) return;
   busy.value = true;
   error.value = '';
   let committed = false;
@@ -207,19 +209,55 @@ function abandon() {
   error.value = '';
   feedback.value = '已还原保存版本';
 }
+function downloadDraft() {
+  const file = new Blob([JSON.stringify({ exhibitionId: show.value.id, title: show.value.title,
+    savedAt: new Date().toISOString(), basedOnVersion: plan.value.layoutVersion,
+    items: normalizeItems(draft.value) }, null, 2)], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(file), link = document.createElement('a');
+  link.href = url; link.download = '布展草稿-' + show.value.id + '-v' + plan.value.layoutVersion + '.json';
+  link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  feedback.value = '草稿副本已导出，请保存下载文件。';
+}
+function beginRecovery() {
+  const changes = differences(plan.value.items, draft.value);
+  useSnapshot(remote.value);
+  recovery.value = changes;
+  error.value = '';
+  feedback.value = '已载入最新方案，请逐项决定是否重用草稿修改。';
+}
+function reapply(item) {
+  const object = objects.value.find(o => String(o.loanId) === item.loanId);
+  if (!object || fixed(object)) { error.value = '这件实物已锁定或不再参与本展，无法重用此修改。'; return; }
+  const next = item.after;
+  if (next) {
+    const slot = slots.value.find(o => String(o.slot.id) === next.slotId);
+    const issue = slot ? placementIssue(object, slot, draft.value) : '原展位已不存在。';
+    if (issue) { error.value = issue + ' 可保留服务器内容，再手动安排。'; return; }
+  }
+  edit([...draft.value.filter(i => i.loanId !== item.loanId), ...(next ? [next] : [])]);
+  recovery.value = recovery.value.filter(x => x !== item);
+}
 function canLeave() {
-  return !busy.value && (!dirty.value || window.confirm('草案尚未保存，确定离开吗？'));
+  return !busy.value && ((!dirty.value && !recovery.value.length) || window.confirm('草案尚未保存，确定离开吗？'));
 }
 onBeforeRouteLeave(canLeave);
 onBeforeRouteUpdate(canLeave);
 function beforeUnload(e) {
-  if (dirty.value) {
+  if (dirty.value || recovery.value.length) {
     e.preventDefault();
     e.returnValue = '';
   }
 }
 onMounted(() => window.addEventListener('beforeunload', beforeUnload));
+function onAssistantApplied(event) {
+  if (String(event.detail) !== String(route.params.id)) return;
+  if (dirty.value || recovery.value.length) {
+    feedback.value = '助理已更新服务器上的文案。你的本地布展调整仍保留，保存时请核对版本差异。';
+  } else load();
+}
+onMounted(() => window.addEventListener('yiri:assistant-applied', onAssistantApplied));
 onBeforeUnmount(() => {
+  window.removeEventListener('yiri:assistant-applied', onAssistantApplied);
   generation++;
   window.removeEventListener('beforeunload', beforeUnload);
 });
@@ -227,11 +265,11 @@ onBeforeUnmount(() => {
 <template>
   <main class="plan-page shell">
     <RouterLink class="back-link" :to="{ path: '/studio', query: { show: route.params.id } }">
-      ← 展览执行
+      ← 展览执行 / 布展工作台
     </RouterLink>
     <header class="plan-title">
       <div>
-        <p class="overline">布展工作台</p>
+
         <h1>{{ show?.title || '场地布展图' }}</h1>
       </div>
       <div v-if="show" class="plan-period">
@@ -423,6 +461,9 @@ onBeforeUnmount(() => {
             d.before?.labelText || '—'
           }}」 / 服务器 {{ slotName(d.after?.slotId) }}「{{ d.after?.labelText || '—' }}」
         </p>
+        <div class="recovery-actions">
+        <button @click="downloadDraft">下载草稿副本</button>
+        <button @click="beginRecovery">载入最新方案并逐项重用修改</button>
         <button
           @click="
             useSnapshot(remote);
@@ -432,6 +473,20 @@ onBeforeUnmount(() => {
         >
           放弃本地草案，载入服务器版本
         </button>
+        </div>
+      </section>
+      <section v-if="recovery.length" class="version-compare">
+        <h3>重用草稿修改 · 剩余 {{ recovery.length }} 项</h3>
+        <p>每项修改都会重新检查尺寸、展位占用和实物状态。完成选择后再保存。</p>
+        <ul class="recovery-list">
+          <li v-for="item in recovery" :key="item.loanId">
+            <div><strong>{{ title(item.loanId) }}</strong><small>草稿：{{ item.after ? slotName(item.after.slotId) + ' · ' + item.after.labelText : '移出展位' }}</small></div>
+            <div class="recovery-actions">
+              <button @click="reapply(item)">重用此项</button>
+              <button @click="recovery = recovery.filter(x => x !== item)">保留服务器内容</button>
+            </div>
+          </li>
+        </ul>
       </section>
       <footer class="plan-tools">
         <span role="status">
@@ -440,7 +495,7 @@ onBeforeUnmount(() => {
         <template v-if="editable">
           <button :disabled="busy || !undo.length || !!remote" @click="undoOnce">撤销一步</button>
           <button :disabled="busy || !dirty || !!remote" @click="abandon">还原</button>
-          <button class="btn small" :disabled="busy || !dirty || !!remote" @click="save">
+          <button class="btn small" :disabled="busy || !dirty || !!remote || !!recovery.length" @click="save">
             保存方案
           </button>
         </template>

@@ -1,0 +1,133 @@
+{
+  "scope": "34 existing tests + 12 isolated MySQL assistant tests; paid model replaced by controlled test double",
+  "suites": [
+    {
+      "suite": "cn.yiricezhan.AssistantIntegrationTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "contextIsActualJoinAndScoped",
+        "labelNeedsAssignedUninstalledWork",
+        "staleVersionAndSourceChangesRejectAcceptance",
+        "generatedEditedAcceptedAndDuplicateAcceptance",
+        "rejectsForeignAndRepeatedSourcesBeforeCallingModel",
+        "badJsonOrInventedReferenceIsRejectedAndRecorded",
+        "sameRequestIsIdempotentEvenConcurrently",
+        "otherCuratorCannotReadOrAcceptDraft",
+        "acceptanceHistoryFailureRollsBackExhibition",
+        "timeoutHasNoBusinessWrites",
+        "labelUsesExistingLayoutTransactionAndPreservesHistory",
+        "unconfiguredLeavesNoFakeHistory"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.AuthInterceptorTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "publicGetIsOpenButPostIsNot",
+        "completionClearsIdentityEvenAfterFailure",
+        "disabledUserIsRecheckedAndRejected",
+        "roleFailureClearsThreadLocal"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.AuthServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "registrationAlwaysPersistsProviderAndBCrypt",
+        "disabledAndMissingAccountsReturnSameCredentialError",
+        "oversizedUtf8PasswordFailsWithoutBCryptException",
+        "concurrentUniqueConstraintConflictIs409"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.AuthValidationTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "extraRoleCannotEscalateRegistration",
+        "over72Utf8BytesIsValidation400"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.DiagnosticsTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "diagnosticsRetainCausalFramesWithoutSecretMessages",
+        "traceIsServerGeneratedAndRemovedAfterFailure"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.FileServiceTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "authorizedImageCanBeStreamed",
+        "traversalIsDeniedEvenIfDatabaseContainsUnsafeKey",
+        "executableMimeCannotBeServedInline",
+        "privateRequestUsesCurrentActorAndHidesForeignExistence"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.JwtServiceTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "expirationIsEnforced",
+        "validRoundtrip",
+        "wrongIssuerIsRejected",
+        "futureIssuedAtIsRejected",
+        "excessiveLifetimeIsRejected",
+        "validSignatureWithoutExpiryIsRejected",
+        "differentSignatureIsRejected",
+        "signedInvalidSubjectIsRejected",
+        "missingIssuedAtIsRejected"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.MapperSyntaxTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "privateFileAuthorizationSqlParsesForEveryRole"
+      ]
+    },
+    {
+      "suite": "cn.yiricezhan.UserServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "unfinishedResponsibilityBlocksRoleChange",
+        "auditWriteFailureIsNotTreatedAsSuccessfulUpdate",
+        "revokedAdministratorCannotWriteAfterWaitingForLock",
+        "auditRecordsActorBeforeAfterAndReason",
+        "lastAdminCannotBeDisabled",
+        "staleVersionIsRejected",
+        "staleWriteCannotLeaveAudit",
+        "providerCannotReadPermissionAudit"
+      ]
+    }
+  ],
+  "passed": 46
+}

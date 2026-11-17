@@ -90,6 +90,10 @@ public class UserService {
             throw BusinessException.guard("该账号仍有未结业务或保管责任，请先完成交接");
         if (users.guardedUpdate(id, role, enabled, user.getVersion()) != 1)
             throw new BusinessException(409, "VERSION_CONFLICT", "数据已更新，请刷新后重试");
+        if (users.insertAudit(new cn.yiricezhan.entity.UserPermissionAudit(0, id,
+                CurrentUser.require().id(), user.getRole(), user.getEnabled() == 1,
+                role, enabled == 1, request.reason().trim(), null)) != 1)
+            throw new IllegalStateException("Permission audit was not persisted");
         log.info(
                 "User permissions updated: actorId={} targetId={} role={} enabled={}",
                 CurrentUser.require().id(),
@@ -102,5 +106,12 @@ public class UserService {
     private void requireAdmin() {
         if (CurrentUser.require().role() != Role.ADMIN)
             throw new BusinessException(403, "FORBIDDEN", "需要管理员权限");
+    }
+
+    public Views.Page<cn.yiricezhan.vo.UserAuditView> audits(long id, int page, int size) {
+        requireAdmin();
+        if (users.selectById(id) == null) throw BusinessException.missing();
+        return new Views.Page<>(users.audits(id, size, ((long) page - 1) * size),
+                users.auditCount(id), page, size);
     }
 }

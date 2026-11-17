@@ -93,7 +93,6 @@ async function submit() {
     <section class="auth-art">
       <ArtImage variant="window" decorative eager />
       <div class="auth-art-overlay">
-        <p class="eyebrow">YOUR WORK. A NEW PLACE.</p>
         <h1>
           在日常里，
           <br />
@@ -104,7 +103,6 @@ async function submit() {
       <span class="auth-art-credit">原创城市插画</span>
     </section>
     <section class="auth-form-panel">
-      <p class="eyebrow">{{ registering ? 'JOIN THE EVERYDAY' : 'WELCOME BACK' }}</p>
       <h2>{{ registering ? '你好，新的相遇。' : '欢迎回到一日。' }}</h2>
       <p class="auth-subtitle">
         {{

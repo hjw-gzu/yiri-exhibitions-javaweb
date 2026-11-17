@@ -1,6 +1,6 @@
 {
   "project": "一日策展",
-  "source": "Original procedural illustrations generated for course demo; no external image dependencies",
+  "source": "Original procedural city demo images and CMA CC0 artworks, served locally. See docs/real-artwork-sources.json and docs/real-artwork-sources-v2.json.",
   "files": [
     {
       "id": 1,
@@ -649,25 +649,387 @@
       "content_type": "image/png",
       "size_bytes": 20664,
       "sha256": "c6e42b916a9abf7eea2dbac5fd03c6bca6a98ea9148486568feda18eda44dfd9"
+    },
+    {
+      "id": 2052,
+      "purpose": "EXHIBITION_COVER",
+      "storage_key": "demo/real-cases/cover-window.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 125355,
+      "sha256": "4c20ffad9fe2dadf335e825bce3d0983d9b65193fb23097dce659d4505fd8c2b",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2053,
+      "purpose": "EXHIBITION_COVER",
+      "storage_key": "demo/real-cases/cover-landscape.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 640143,
+      "sha256": "e4eb7b24e4d0aef17030fb6ec2dda7b0b5dcae8bcc307bd63731fe8043cc3431",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2054,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-136510.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 125355,
+      "sha256": "4c20ffad9fe2dadf335e825bce3d0983d9b65193fb23097dce659d4505fd8c2b",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2055,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-125234.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 251039,
+      "sha256": "4ee2e17432df04005ee923328dff0b3b54dd8acb52e8d4a630490a348ff29029",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2056,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-130391.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 205356,
+      "sha256": "fb9731f06fc21ac92e932b66e5369c7651cce4e80da5fe65bda2fccd455e20d7",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2057,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-95272.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 404254,
+      "sha256": "95142eba48d54f01352eb4ef6f04260cb3df3bcb1d9c86000c1284a7817674ca",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2058,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-91231.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 363046,
+      "sha256": "97fe21b02d9092b092edf44d3d4a537e8f877f753787d2329f5532f0819b79ac",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2059,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-142642.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 640143,
+      "sha256": "e4eb7b24e4d0aef17030fb6ec2dda7b0b5dcae8bcc307bd63731fe8043cc3431",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2060,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-132908.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 276175,
+      "sha256": "aaa492b373f8099a8e02d3230245cbc23754d364599f95b5d2efe8c358bcdece",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2061,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-132016.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 355505,
+      "sha256": "361bee9c1e725301a18c55dcbfcc40f3c6442050e5e6d63182847fe5860d03f0",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2062,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-149606.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 373636,
+      "sha256": "0a5be3400ab3290c948ef9a77923372e346e5fa3e3eabe55666f0ca4dae01b40",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 2063,
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-132926.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 785921,
+      "sha256": "64de72e71a0bb8a48ecff77dbf5591407cafb9c7eab7e23413504dc978b1a4d2",
+      "source": "Cleveland Museum of Art Open Access",
+      "license": "CC0-1.0"
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-115067.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 560470,
+      "sha256": "2a5683f8c1eb79c7f9f260455fa93482ed138ba1cd8b5000b5636fd4c05497d9",
+      "source_url": "https://clevelandart.org/art/1935.233",
+      "license": "CC0-1.0",
+      "artwork_id": 61001
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-120286.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 251269,
+      "sha256": "3c38844f80cb7e24b6c7ac4a97326ed5aa1f2c6b1fb0033a1d39da91ca54bae5",
+      "source_url": "https://clevelandart.org/art/1941.14",
+      "license": "CC0-1.0",
+      "artwork_id": 61002
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-149562.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 662337,
+      "sha256": "cea8b81288fa0045859b1a8a4c4ff5530a038602ddb69fcb281e1281b2bd32b5",
+      "source_url": "https://clevelandart.org/art/1979.137",
+      "license": "CC0-1.0",
+      "artwork_id": 61003
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-136207.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 475655,
+      "sha256": "bf683398482085cfadaa43ca4ea014bf4e4d5a22ecf68d273cb5e37ca3b04fbc",
+      "source_url": "https://clevelandart.org/art/1960.108",
+      "license": "CC0-1.0",
+      "artwork_id": 61004
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-150840.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 427218,
+      "sha256": "c9498d9565a9ec33add23279436d4e25bf0ac78d65fbbe1ab98357b7e0dd8a12",
+      "source_url": "https://clevelandart.org/art/1982.246",
+      "license": "CC0-1.0",
+      "artwork_id": 61005
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-142394.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 250078,
+      "sha256": "ae25c9de2925e72c1b5e8feba4d81e16c90c32095a8dada74f51475826a3afdf",
+      "source_url": "https://clevelandart.org/art/1966.208",
+      "license": "CC0-1.0",
+      "artwork_id": 61006
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-98000.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 204255,
+      "sha256": "b7e7af7f0f1c587fc34aec47cf74108c026ada554289f34de127f81ff43f8567",
+      "source_url": "https://clevelandart.org/art/1917.63",
+      "license": "CC0-1.0",
+      "artwork_id": 61007
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-153388.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 682225,
+      "sha256": "68c093781ca20e324f9fbd7e288f73307ea30e1873e392e150f729f545244994",
+      "source_url": "https://clevelandart.org/art/1986.73",
+      "license": "CC0-1.0",
+      "artwork_id": 61008
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-168471.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 219397,
+      "sha256": "875a2abe3be77b24372c44083928bfd26b1c4a5ef37a8a9f08ef52234a352d4d",
+      "source_url": "https://clevelandart.org/art/2010.23",
+      "license": "CC0-1.0",
+      "artwork_id": 61009
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-106088.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 646255,
+      "sha256": "c41b717c23ef7669165a1e4afe9b666517632311f24df31ffa4d47fa264c14e6",
+      "source_url": "https://clevelandart.org/art/1924.195",
+      "license": "CC0-1.0",
+      "artwork_id": 61010
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-126086.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 258775,
+      "sha256": "7c73441354a2c00bbd4eb869819e7cc0d342bdc1bb5dacae95dd60a4bf610802",
+      "source_url": "https://clevelandart.org/art/1948.306",
+      "license": "CC0-1.0",
+      "artwork_id": 61011
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-103244.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 253448,
+      "sha256": "cade35ac7118eb78787b5b639d82f6087c1658ab1bfbfbd3af0654799ba38018",
+      "source_url": "https://clevelandart.org/art/1921.318",
+      "license": "CC0-1.0",
+      "artwork_id": 61012
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-120225.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 203725,
+      "sha256": "addbffb114846a94e3ba8cf763f7abca5f8d64092d71eb70d6ab04d49497e671",
+      "source_url": "https://clevelandart.org/art/1940.986",
+      "license": "CC0-1.0",
+      "artwork_id": 61013
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-152495.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 213763,
+      "sha256": "21429099c8ff413a41364347401ba15bcaa51e36f9ef5b829bf2315884c4f1a4",
+      "source_url": "https://clevelandart.org/art/1985.317",
+      "license": "CC0-1.0",
+      "artwork_id": 61014
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-152490.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 234605,
+      "sha256": "7c21facb89dab0200ec82bc013ef9df0080e74af844a87b5556db1334d36fc8b",
+      "source_url": "https://clevelandart.org/art/1985.312",
+      "license": "CC0-1.0",
+      "artwork_id": 61015
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-152551.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 240894,
+      "sha256": "0f76ff758a0028bc23faa7088bdc9e53975534bc7f7d85cf58e804272fc6e294",
+      "source_url": "https://clevelandart.org/art/1985.367",
+      "license": "CC0-1.0",
+      "artwork_id": 61016
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-152556.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 406234,
+      "sha256": "f61c7011eff77b40231dbe53fe65162e593f2391849f805d474298fb9cb8988e",
+      "source_url": "https://clevelandart.org/art/1985.371",
+      "license": "CC0-1.0",
+      "artwork_id": 61017
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-143248.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 181990,
+      "sha256": "0824b7e2e65ab1f861a9b6199cab0a8e640a8c98f814c486d3dbd8394ae48337",
+      "source_url": "https://clevelandart.org/art/1967.193.j",
+      "license": "CC0-1.0",
+      "artwork_id": 61018
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-143247.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 190529,
+      "sha256": "71b16cb7db9c453b252b4bfa14e822cd36b63d65f1224fa0d077dceb0d9719b4",
+      "source_url": "https://clevelandart.org/art/1967.193.i",
+      "license": "CC0-1.0",
+      "artwork_id": 61019
+    },
+    {
+      "purpose": "ARTWORK_PROMO",
+      "storage_key": "demo/real-cases/cma-143237.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 338518,
+      "sha256": "efb7a8f11503dc61f839b8edf85dcda4e2b380231770d5ed81710ada9135c63e",
+      "source_url": "https://clevelandart.org/art/1967.192",
+      "license": "CC0-1.0",
+      "artwork_id": 61020
+    },
+    {
+      "purpose": "EXHIBITION_COVER",
+      "storage_key": "demo/real-cases/cover-flowers.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 251269,
+      "sha256": "3c38844f80cb7e24b6c7ac4a97326ed5aa1f2c6b1fb0033a1d39da91ca54bae5",
+      "source_url": "https://clevelandart.org/art/1941.14",
+      "license": "CC0-1.0",
+      "exhibition_id": 61001
+    },
+    {
+      "purpose": "EXHIBITION_COVER",
+      "storage_key": "demo/real-cases/cover-coast.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 250078,
+      "sha256": "ae25c9de2925e72c1b5e8feba4d81e16c90c32095a8dada74f51475826a3afdf",
+      "source_url": "https://clevelandart.org/art/1966.208",
+      "license": "CC0-1.0",
+      "exhibition_id": 61002
+    },
+    {
+      "purpose": "EXHIBITION_COVER",
+      "storage_key": "demo/real-cases/cover-weather.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 234605,
+      "sha256": "7c21facb89dab0200ec82bc013ef9df0080e74af844a87b5556db1334d36fc8b",
+      "source_url": "https://clevelandart.org/art/1985.312",
+      "license": "CC0-1.0",
+      "exhibition_id": 61003
+    },
+    {
+      "purpose": "EXHIBITION_COVER",
+      "storage_key": "demo/real-cases/cover-birds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 181990,
+      "sha256": "0824b7e2e65ab1f861a9b6199cab0a8e640a8c98f814c486d3dbd8394ae48337",
+      "source_url": "https://clevelandart.org/art/1967.193.j",
+      "license": "CC0-1.0",
+      "exhibition_id": 61004
     }
   ],
   "table_counts": {
-    "sys_user": 12,
-    "venue": 10,
-    "display_slot": 100,
-    "artwork": 20,
-    "exhibit": 40,
-    "exhibition": 10,
-    "exhibition_member": 10,
-    "loan_order": 40,
-    "layout_assignment": 33,
-    "resource_reservation": 748,
+    "artwork": 50,
+    "assistant_draft": 0,
+    "attachment": 117,
+    "display_slot": 130,
+    "exhibit": 70,
+    "exhibition": 16,
+    "exhibition_member": 16,
     "handover_record": 38,
-    "processing_record": 163,
     "incident": 13,
     "incident_record": 49,
-    "state_change_log": 320,
-    "attachment": 81
+    "layout_assignment": 33,
+    "loan_order": 70,
+    "processing_record": 223,
+    "resource_reservation": 1078,
+    "state_change_log": 422,
+    "sys_user": 12,
+    "user_permission_audit": 10,
+    "venue": 16
   },
   "public_media_contract": {
     "artwork_attachment_ids": "1..20",
@@ -690,5 +1052,6 @@
     "provider_he": 10,
     "provider_wen": 11,
     "disabled_provider": 12
-  }
+  },
+  "seed_counts_verified_at": "2026-11-09T19:17:15"
 }

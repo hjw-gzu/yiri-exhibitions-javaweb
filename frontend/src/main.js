@@ -2,6 +2,7 @@ import { createApp } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
 import App from './App.vue';
 import Home from './views/Home.vue';
+import Guide from './views/Guide.vue';
 import Exhibition from './views/Exhibition.vue';
 import Auth from './views/Auth.vue';
 import Workspace from './views/Workspace.vue';
@@ -13,11 +14,16 @@ import Loan from './views/Loan.vue';
 import NotFound from './views/NotFound.vue';
 import { auth, restoreSession } from './api';
 import './style.css';
+import './refinement.css';
+import './editorial-motion.css';
+import './promenade-motion.css';
+import { installMotion } from './motion';
 
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: Home, meta: { title: '发现展览' } },
+    { path: '/guide', component: Guide, meta: { title: '完成一次策展' } },
     { path: '/exhibitions/:id(\\d+)', component: Exhibition, meta: { title: '展览详情' } },
     { path: '/login', component: Auth, meta: { title: '登录', guestOnly: true } },
     { path: '/register', component: Auth, meta: { title: '注册', guestOnly: true } },
@@ -32,7 +38,7 @@ export const router = createRouter({
     { path: '/:pathMatch(.*)*', component: NotFound, meta: { title: '页面未找到' } },
   ],
   scrollBehavior(to, from, saved) {
-    return saved || (to.hash ? { el: to.hash, top: 100, behavior: 'smooth' } : { top: 0 });
+    return saved || (to.hash ? { el: to.hash, top: 100, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' } : { top: 0 });
   },
 });
 router.beforeEach(async (to) => {
@@ -49,3 +55,5 @@ window.addEventListener('yiri:session-expired', () => {
     router.replace({ path: '/login', query: { expired: '1' } });
 });
 createApp(App).use(router).mount('#app');
+const disposeMotion = installMotion();
+if (import.meta.hot) import.meta.hot.dispose(disposeMotion);

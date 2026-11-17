@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-17T23:40:32.959324+08:00",
+  "checks": [
+    {
+      "name": "three services",
+      "passed": true
+    },
+    {
+      "name": "Java 21 builder and runtime",
+      "passed": true
+    },
+    {
+      "name": "database health dependency",
+      "passed": true
+    },
+    {
+      "name": "web health dependency",
+      "passed": true
+    },
+    {
+      "name": "private database/backend ports",
+      "passed": true
+    },
+    {
+      "name": "persistent database and uploads",
+      "passed": true
+    },
+    {
+      "name": "backend Dockerfile exists",
+      "passed": true
+    },
+    {
+      "name": "web Dockerfile exists",
+      "passed": true
+    },
+    {
+      "name": "db probe configured",
+      "passed": true
+    },
+    {
+      "name": "backend probe configured",
+      "passed": true
+    },
+    {
+      "name": "schema/seed exist",
+      "passed": true
+    },
+    {
+      "name": "offline ER entities exactly match all DDL tables",
+      "passed": true
+    },
+    {
+      "name": "new documentation links resolve",
+      "passed": true
+    },
+    {
+      "name": "reusable helper syntax valid",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "containerRuntimeExecuted": false,
+  "containerRuntimeReason": "Docker Engine not found in the available environment; these are configuration/structure checks only."
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "E:\\CodexData\\2026-11-05\\https-my-xr-github-io-javaweb\\outputs\\G01-project\\frontend\\src\\style.css",
+    "line": 277,
+    "snippet": "font-family: Arial",
+    "importedBy": [
+      "main.js"
+    ]
+  },
+  {
+    "antipattern": "overused-font",
+    "name": "Overused font",
+    "description": "Inter, Roboto, Fraunces, Geist, Plus Jakarta Sans, and Space Grotesk are used on so many sites they no longer feel distinctive. Each new wave of AI-generated UIs converges on the same handful of faces. Choose a face that gives your interface personality.",
+    "severity": "warning",
+    "category": "slop",
+    "file": "E:\\CodexData\\2026-11-05\\https-my-xr-github-io-javaweb\\outputs\\G01-project\\frontend\\src\\style.css",
+    "line": 471,
+    "snippet": "font-family: Arial",
+    "importedBy": [
+      "main.js"
+    ]
+  },
+  {
+    "antipattern": "codex-grid-background",
+    "name": "Decorative grid-line background",
+    "description": "A decorative grid or line-field background drawn with hairline linear-gradient layers tiled by a fixed pixel cell is a recurring generated-UI signature. Reserve grid overlays for actual canvas, map, blueprint, or measurement surfaces; elsewhere use product structure or a plain surface.",
+    "severity": "advisory",
+    "category": "slop",
+    "file": "E:\\CodexData\\2026-11-05\\https-my-xr-github-io-javaweb\\outputs\\G01-project\\frontend\\src\\week3.css",
+    "line": 93,
+    "snippet": "two-axis grid-line gradient background",
+    "advisory": true
+  }
+]

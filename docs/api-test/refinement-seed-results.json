@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-11-09T14:58:50.491339",
+  "tableCount": 17,
+  "rows": 1697,
+  "tableRows": {
+    "artwork": 20,
+    "attachment": 81,
+    "display_slot": 100,
+    "exhibit": 40,
+    "exhibition": 10,
+    "exhibition_member": 10,
+    "handover_record": 38,
+    "incident": 13,
+    "incident_record": 49,
+    "layout_assignment": 33,
+    "loan_order": 40,
+    "processing_record": 163,
+    "resource_reservation": 748,
+    "state_change_log": 320,
+    "sys_user": 12,
+    "user_permission_audit": 10,
+    "venue": 10
+  },
+  "schemaSha256": "dce3c5303357baddd9ea0b6d4ba7317851b2f5d2faa111dd339b7581a9a8817a",
+  "seedEqualsData": true
+}

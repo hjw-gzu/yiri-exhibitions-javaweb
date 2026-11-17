@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-10T14:05:32",
+  "passed": true,
+  "launcherStartsExistingStack": true,
+  "homepageHttp": 200,
+  "health": "UP",
+  "curatorNameCorrect": true,
+  "assistantConfigurationLoaded": true,
+  "verifiedExhibitions": [
+    60001,
+    60002,
+    61001,
+    61002,
+    61003,
+    61004
+  ],
+  "verifiedFirstImagePerExhibition": true,
+  "rowCountsUnchangedAfterRestart": true,
+  "dataReinitialized": false,
+  "runtimeOnE": true,
+  "manualIndependentLaunchPending": false,
+  "duplicateStartPrevented": true,
+  "stopCommandVerified": true,
+  "allThreePortsClosedAfterManagedStop": true,
+  "manualIndependentLaunchVerified": true,
+  "independentManagerPhase": "READY",
+  "independentManagerProcessId": 18360,
+  "lastCheckedAt": "2026-11-10T14:10:13",
+  "manualStartLoginVerified": true,
+  "manualStartAssistantConfigured": true
+}

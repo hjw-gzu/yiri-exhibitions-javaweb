@@ -58,7 +58,6 @@ onBeforeUnmount(() => controller?.abort());
       <template v-if="loan">
         <div class="loan-heading">
           <div>
-            <p class="eyebrow">OBJECT RECORD / 实物借展档案</p>
             <h1>{{ loan.artworkTitle }}</h1>
             <p class="loan-number">{{ loan.orderNo }}</p>
           </div>
@@ -70,7 +69,6 @@ onBeforeUnmount(() => controller?.abort());
         <div class="loan-record-grid">
           <div class="loan-primary">
             <section class="loan-exhibition">
-              <p class="eyebrow">PART OF THE EXHIBITION</p>
               <h2>{{ loan.exhibitionTitle }}</h2>
               <p>每件实物都有自己的编号，每次借展都有清楚的记录。</p>
               <div class="loan-date-pair">
@@ -125,7 +123,6 @@ onBeforeUnmount(() => controller?.abort());
             <PhotoCompare :loan="loan" />
             <LoanOperations :loan="loan" @updated="load" />
             <section class="loan-note">
-              <p class="eyebrow">APPLICATION NOTE</p>
               <h2>申请备注</h2>
               <p :class="{ 'empty-note': !loan.applicationNote }">
                 {{ loan.applicationNote || '这份借展申请未填写备注。' }}
@@ -136,7 +133,6 @@ onBeforeUnmount(() => controller?.abort());
           <aside class="loan-side">
             <div class="loan-status-panel" :class="{ 'attention-panel': isException }">
               <span class="record-mark" aria-hidden="true">{{ isException ? '!' : '↔' }}</span>
-              <p class="eyebrow">CURRENT STATUS</p>
               <h2>{{ statuses[loan.status] || loan.status }}</h2>
               <p>
                 {{

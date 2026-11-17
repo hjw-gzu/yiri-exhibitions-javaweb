@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { auth, clearSession, roles } from './api';
+import CuratorAssistant from './components/CuratorAssistant.vue';
 const route = useRoute();
 const router = useRouter();
 const mobileOpen = ref(false);
@@ -46,7 +47,7 @@ function logout() {
       >
         发现展览
       </RouterLink>
-      <RouterLink to="/#about">关于一日</RouterLink>
+      <RouterLink to="/guide" :class="{ active: route.path === '/guide' }">策展指南</RouterLink>
       <RouterLink
         to="/workspace"
         :class="{ active: route.path === '/workspace' || route.path.startsWith('/loans/') }"
@@ -73,7 +74,7 @@ function logout() {
       </RouterLink>
     </div>
   </header>
-  <main id="main"><RouterView /></main>
+  <main id="main"><CuratorAssistant /><RouterView /></main>
   <footer class="footer">
     <div class="footer-top">
       <RouterLink class="footer-brand" to="/">
@@ -88,7 +89,7 @@ function logout() {
     </div>
     <div class="footer-bottom">
       <span>YIRI EXHIBITIONS © 2026</span>
-      <span>课程设计演示 · 展览、人物与插画为示例内容</span>
+      <span>课程案例 · 馆藏作品注明来源，展览安排与借展记录为演示</span>
       <span>城市微展览协同平台</span>
     </div>
   </footer>

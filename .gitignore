@@ -11,6 +11,8 @@
 **/node_modules/
 **/dist/
 **/coverage/
+**/__pycache__/
+*.pyc
 **/*.log
 **/*.pid
 .idea/

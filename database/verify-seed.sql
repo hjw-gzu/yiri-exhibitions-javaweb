@@ -1,6 +1,38 @@
 -- 只读种子一致性检查；所有 violation_count 预期为 0。先选中专用初始化库。
 SET time_zone='+08:00';
-SELECT 'all_tables_at_least_10' AS check_name, (SELECT COUNT(*) FROM (SELECT COUNT(*) AS n FROM sys_user UNION ALL SELECT COUNT(*) AS n FROM venue UNION ALL SELECT COUNT(*) AS n FROM display_slot UNION ALL SELECT COUNT(*) AS n FROM artwork UNION ALL SELECT COUNT(*) AS n FROM exhibit UNION ALL SELECT COUNT(*) AS n FROM exhibition UNION ALL SELECT COUNT(*) AS n FROM exhibition_member UNION ALL SELECT COUNT(*) AS n FROM loan_order UNION ALL SELECT COUNT(*) AS n FROM layout_assignment UNION ALL SELECT COUNT(*) AS n FROM resource_reservation UNION ALL SELECT COUNT(*) AS n FROM handover_record UNION ALL SELECT COUNT(*) AS n FROM processing_record UNION ALL SELECT COUNT(*) AS n FROM incident UNION ALL SELECT COUNT(*) AS n FROM incident_record UNION ALL SELECT COUNT(*) AS n FROM state_change_log UNION ALL SELECT COUNT(*) AS n FROM attachment) x WHERE n<10) AS violation_count;
+-- 17 张主要业务/审计表各至少 10 行；助理请求历史是运行时辅助记录，单独校验。
+SELECT 'principal_tables_at_least_10' AS check_name,
+    (SELECT COUNT(*) FROM (
+        SELECT COUNT(*) AS n FROM sys_user
+        UNION ALL SELECT COUNT(*) FROM venue
+        UNION ALL SELECT COUNT(*) FROM display_slot
+        UNION ALL SELECT COUNT(*) FROM artwork
+        UNION ALL SELECT COUNT(*) FROM exhibit
+        UNION ALL SELECT COUNT(*) FROM exhibition
+        UNION ALL SELECT COUNT(*) FROM exhibition_member
+        UNION ALL SELECT COUNT(*) FROM loan_order
+        UNION ALL SELECT COUNT(*) FROM layout_assignment
+        UNION ALL SELECT COUNT(*) FROM resource_reservation
+        UNION ALL SELECT COUNT(*) FROM handover_record
+        UNION ALL SELECT COUNT(*) FROM processing_record
+        UNION ALL SELECT COUNT(*) FROM incident
+        UNION ALL SELECT COUNT(*) FROM incident_record
+        UNION ALL SELECT COUNT(*) FROM state_change_log
+        UNION ALL SELECT COUNT(*) FROM attachment
+        UNION ALL SELECT COUNT(*) FROM user_permission_audit
+    ) counts WHERE n<10) AS violation_count;
+-- 以后新增表而没有明确初始化口径时，检查必须报出，不再静默漏表。
+SELECT 'every_schema_table_classified' AS check_name,
+    (SELECT COUNT(*) FROM information_schema.TABLES
+     WHERE TABLE_SCHEMA=DATABASE() AND TABLE_TYPE='BASE TABLE'
+       AND TABLE_NAME NOT IN ('sys_user','venue','display_slot','artwork','exhibit',
+        'exhibition','exhibition_member','loan_order','layout_assignment',
+        'resource_reservation','handover_record','processing_record','incident',
+        'incident_record','state_change_log','attachment','user_permission_audit',
+        'assistant_draft')) AS violation_count;
+-- 仅在新空库初始化后运行：不伪造已经发生过的模型调用。
+SELECT 'assistant_request_history_starts_empty' AS check_name,
+    (SELECT COUNT(*) FROM assistant_draft) AS violation_count;
 SELECT 'user_roles_and_enabled' AS check_name, (SELECT COUNT(*) FROM sys_user WHERE (username='disabled_provider' AND enabled<>0) OR (username<>'disabled_provider' AND enabled<>1)) AS violation_count;
 SELECT 'curator_and_staff_roles' AS check_name, (SELECT (SELECT COUNT(*) FROM exhibition e JOIN sys_user u ON u.id=e.curator_id WHERE u.role<>'CURATOR')+(SELECT COUNT(*) FROM exhibition_member m JOIN sys_user u ON u.id=m.user_id WHERE u.role<>'STAFF')) AS violation_count;
 SELECT 'artwork_exhibit_loan_owners' AS check_name, (SELECT COUNT(*) FROM loan_order l JOIN exhibit e ON e.id=l.exhibit_id JOIN artwork a ON a.id=e.artwork_id JOIN sys_user u ON u.id=l.provider_id WHERE l.provider_id<>e.owner_id OR e.owner_id<>a.owner_id OR u.role<>'PROVIDER') AS violation_count;

@@ -20,10 +20,12 @@ const storage = {
 export const auth = reactive({ token: storage.get(), user: null, restored: false, error: '' });
 const base = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 export class ApiError extends Error {
-  constructor(message, status, code) {
+  constructor(message, status, code, traceId = '', fields = null) {
     super(message);
     this.status = status;
     this.code = code;
+    this.traceId = traceId;
+    this.fields = fields;
   }
 }
 export function clearSession() {
@@ -48,10 +50,10 @@ export function mediaUrl(path) {
 }
 export async function request(
   path,
-  { method = 'GET', body, authenticated = false, signal, requestId } = {}
+  { method = 'GET', body, authenticated = false, signal, requestId, timeoutMs = 15000 } = {}
 ) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   const onAbort = () => controller.abort();
   if (signal) {
     if (signal.aborted) controller.abort();
@@ -75,11 +77,12 @@ export async function request(
         clearSession();
         window.dispatchEvent(new Event('yiri:session-expired'));
       }
+      const traceId = response.headers.get('X-Correlation-Id') || '';
+      const message = result?.message || (response.status === 404 ? '没有找到这项内容。' : '服务暂时不可用，请稍后再试。');
       throw new ApiError(
-        result?.message ||
-          (response.status === 404 ? '没有找到这项内容。' : '服务暂时不可用，请稍后再试。'),
+        message + (response.status >= 500 && traceId ? ' 排查编号：' + traceId : ''),
         response.status,
-        result?.code || 'INVALID_RESPONSE'
+        result?.code || 'INVALID_RESPONSE', traceId, result?.data
       );
     }
     return result.data;

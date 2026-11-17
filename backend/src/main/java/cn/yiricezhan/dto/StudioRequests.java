@@ -33,8 +33,10 @@ public final class StudioRequests {
     public record Art(
             @NotBlank @Size(max = 160) String title,
             @NotBlank @Size(max = 100) String authorName,
-            @NotNull @Pattern(regexp = "ILLUSTRATION|PHOTOGRAPHY") String category,
+            @NotNull @Pattern(regexp = "ILLUSTRATION|PHOTOGRAPHY|PAINTING") String category,
             @Size(max = 3000) String description,
+            @Size(max = 500) @Pattern(regexp = "^(?:https://[^\\s<>]+)?$") String sourceUrl,
+            @Size(max = 500) String sourceCredit,
             @Positive Long promoAttachmentId,
             Boolean publicConsent,
             Boolean enabled,

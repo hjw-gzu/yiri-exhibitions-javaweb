@@ -254,7 +254,7 @@
   font-weight: 600;
 }
 .desk-paper [role='alert'] {
-  border-left: 3px solid #a8543b;
+  border: 1px solid #c58e7b;
   padding: 0.75em;
   background: #f4e5dc;
 }
@@ -282,7 +282,7 @@
 .incident-sheet {
   padding: 1rem;
   background: #f3e4db;
-  border-left: 3px solid #af593c;
+  border: 1px solid #c58e7b;
 }
 .desk-chip {
   padding: 0.4rem 0.7rem;

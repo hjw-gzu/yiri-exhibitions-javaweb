@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-18",
+  "reportPages": 21,
+  "slides": 20,
+  "bodyParagraphsFormatChecked": 52,
+  "headingsChecked": 29,
+  "captionsChecked": 25,
+  "body": "宋体12pt，1.5倍行距，段前段后0",
+  "margins": "A4，上下72pt，左右90pt",
+  "pageNumbers": "I–III then1–17",
+  "codeSourceChecks": [
+    {
+      "caption": "代码 4-1  拦截器加载当前账号身份",
+      "sources": [
+        "backend\\src\\main\\java\\cn\\yiricezhan\\security\\AuthInterceptor.java"
+      ]
+    },
+    {
+      "caption": "代码 4-2  借展单所有者校验",
+      "sources": [
+        "backend\\src\\main\\java\\cn\\yiricezhan\\service\\WorkflowRules.java"
+      ]
+    },
+    {
+      "caption": "代码 4-3  布展请求的嵌套参数校验",
+      "sources": [
+        "backend\\src\\main\\java\\cn\\yiricezhan\\dto\\StudioRequests.java"
+      ]
+    },
+    {
+      "caption": "代码 4-4  有效资源日的唯一约束",
+      "sources": [
+        "database/schema.sql"
+      ]
+    },
+    {
+      "caption": "代码 4-5  状态条件更新与日志写入",
+      "sources": [
+        "backend\\src\\main\\java\\cn\\yiricezhan\\service\\WorkflowRules.java"
+      ]
+    },
+    {
+      "caption": "代码 4-6  归还确认中的多表更新节选",
+      "sources": [
+        "backend\\src\\main\\java\\cn\\yiricezhan\\service\\LoanService.java"
+      ]
+    },
+    {
+      "caption": "代码 4-7  借展列表的关联查询片段",
+      "sources": [
+        "backend\\src\\main\\resources\\mapper\\CatalogMapper.xml"
+      ]
+    },
+    {
+      "caption": "代码 4-8  按可见范围统计借展状态",
+      "sources": [
+        "backend\\src\\main\\resources\\mapper\\CatalogMapper.xml"
+      ]
+    },
+    {
+      "caption": "代码 4-9  后端构建与启动命令",
+      "kind": "verified build paths"
+    }
+  ],
+  "embeddedFonts": [
+    "Source Han Serif SC Heavy",
+    "Microsoft YaHei",
+    "Consolas"
+  ],
+  "nativeTableSlides": [
+    3,
+    4,
+    18
+  ],
+  "facts": {
+    "date": "2026-11-18",
+    "tables": 18,
+    "rows": 2363,
+    "operations": 65,
+    "foreignKeys": 56,
+    "indexes": 87,
+    "javaTests": 46,
+    "httpChecks": 151,
+    "transactionChecks": 15,
+    "seedChecks": 34,
+    "desktopChecks": 22,
+    "mobileChecks": 21,
+    "desktopShowId": "61005",
+    "desktopLoanId": "61021"
+  },
+  "referenceTemplateSha256": "8a48f1cfc9153df95cb19c82239fa873fcd0ba4942b062b38cd98a55b0a379c5",
+  "visualReview": "All21reportpagesand20slideschecked;changedfinalpagesrecheckedseparately",
+  "artifacts": {
+    "课程设计报告.docx": "afac2dedc1d2a01a0a228ed1dd9a92827eff69a69548bb70ce0a8a6ac63e6f32",
+    "课程设计报告.pdf": "9337c70309c8d5d66981315cae37240cb1748dcf29d71b0a18c108121e88d847",
+    "项目演示.pptx": "82d323bd9962a5febf3affb15e9912b567ae53bf36aea5a00734e48f9fe20813",
+    "项目演示.pdf": "cc90367fd2d596db83569ac245b5da31f4432bc5b448977a3204a018c65f3252",
+    "运行演示.mp4": "ce20ae166581ad8da8a8f244be73c6201c3fb5fa7fcb3da6fbb9ce1d015971e9"
+  },
+  "nativePowerPointOpenedAndPdfExported": true,
+  "nativePowerPointPdfPages": 20,
+  "nativeWordPdfPages": 21
+}

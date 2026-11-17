@@ -67,7 +67,7 @@
         <include refid="publicVisible"/>
     </select>
     <select id="publicArtworks" resultType="map">
-        SELECT a.id,a.title,a.author_name AS authorName,a.category,x.width_mm AS widthMm,x.height_mm AS heightMm,(SELECT MIN(f.id)
+        SELECT a.id,a.title,a.author_name AS authorName,a.category,a.source_url AS sourceUrl,a.source_credit AS sourceCredit,x.width_mm AS widthMm,x.height_mm AS heightMm,(SELECT MIN(f.id)
         FROM attachment f
         WHERE f.artwork_id=a.id
         AND f.purpose='ARTWORK_PROMO'
@@ -230,7 +230,10 @@
         </if>
     </sql>
     <select id="exhibitions" resultType="map">
-        SELECT e.id,e.code,e.title,v.name AS venueName,e.entry_date AS entryDate,e.opening_date AS openingDate,e.closing_date AS closingDate,e.return_due_date AS returnDueDate,e.status,e.version,e.layout_version AS layoutVersion
+        SELECT e.id,e.code,e.title,v.name AS venueName,e.entry_date AS entryDate,e.opening_date AS openingDate,e.closing_date AS closingDate,e.return_due_date AS returnDueDate,e.status,e.version,e.layout_version AS layoutVersion,
+        (SELECT MIN(f.id) FROM attachment f WHERE f.exhibition_id=e.id
+         AND f.purpose='EXHIBITION_COVER' AND f.public_authorized=1 AND f.bound_at IS NOT NULL
+         AND e.is_public=1 AND e.status NOT IN ('DRAFT','CANCELLED') AND v.enabled=1) AS coverId
         FROM exhibition e
         JOIN venue v ON v.id=e.venue_id
         WHERE

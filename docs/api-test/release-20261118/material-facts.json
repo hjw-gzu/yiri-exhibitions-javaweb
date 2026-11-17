@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-18",
+  "tables": 18,
+  "rows": 2363,
+  "operations": 65,
+  "foreignKeys": 56,
+  "indexes": 87,
+  "javaTests": 46,
+  "httpChecks": 151,
+  "transactionChecks": 15,
+  "seedChecks": 34,
+  "desktopChecks": 22,
+  "mobileChecks": 21,
+  "desktopShowId": "61005",
+  "desktopLoanId": "61021"
+}

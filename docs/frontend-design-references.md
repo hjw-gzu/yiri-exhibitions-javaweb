@@ -63,3 +63,23 @@
 ## 第二周协作台
 
 目录同时提供展览名称、场地与检索，执行页按角色呈现任务；暖白底、灰绿色工作区、陶土色焦点与原创街景横幅沿用已有视觉风格。[Artsy 展览目录](https://www.artsy.net/shows)
+
+## 2026-11-09 页面修订
+
+本轮使用 Impeccable 的排版、任务界面和润色检查，并参考 Anthropic frontend-design 与 Emil Kowalski 的交互细节说明。沿用米白、灰绿与陶土色的城市展览视觉，工作区采用更清晰的正文、状态和操作层级。
+
+新增顶部城市插画、对应展览封面缩略图、阶段进度、状态分布、可展开的开幕待办、借展状态筛选、表格/清单切换和当前页 CSV 导出。照片在手机上纵向排列并可放大，布展版本冲突可导出草稿并逐项重用。所有筛选和统计继续读取有权限的后端数据。
+
+StockCake 素材按其 [CC0 许可](https://stockcake.com/info/license)存入 `frontend/public/art/city-scenes/`。素材为该平台提供的 AI 生成插画，仅用于城市氛围与缺图示意，实际展览封面仍由受控附件接口返回。逐张来源见该目录 `sources.json`。四张文件合计约 147 KiB，不依赖外部 CDN。
+
+| 素材 | 来源 | 使用位置 |
+|---|---|---|
+| 街角咖啡馆 | [Cozy Café Illustration](https://stockcake.com/i/cozy-caf%C3%A9-illustration_5082788_2115876) | 协作页顶部 |
+| 城市楼群 | [Flat Vector Skyline](https://stockcake.com/i/flat-vector-skyline_5284570_2158763) | 协作页顶部 |
+| 窗前城市 | [Urban Window View](https://stockcake.com/i/urban-window-view_4293257_1907371) | 协作页顶部 |
+| 晨光天际线 | [Pastel Dawn Skyline](https://stockcake.com/i/pastel-dawn-skyline_5340008_2166781) | 无公开封面的插画占位，明确标注 |
+
+检测器执行一次，退出码为 2：两处 Arial 字体提示已经改为继承界面字体；布展画布的测量网格提示保留，因为它实际用于场地平面图。此项有业务用途，不以装饰网格使用。没有二次扫描，也不宣称“零提示”。
+## 2026-11-16 期刊动效细化
+
+本轮依据用户指定的网站进行设计观察，保留原有视觉风格，完成展册翻页、缩略图切换、阅读导航和短时操作反馈。后续加强滚动展开、跨页目录和封面到详情的连续导航。网站可访问情况、参考边界、实现及 61 项浏览器核验见[期刊风格交互记录](frontend-motion-design.md)。没有引用这些网站的运行时脚本或图片服务。

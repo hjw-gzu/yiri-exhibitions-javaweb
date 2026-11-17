@@ -11,6 +11,25 @@ import org.apache.ibatis.annotations.Update;
 import java.util.List;
 
 public interface UserMapper extends BaseMapper<UserEntity> {
+    @org.apache.ibatis.annotations.Insert("""
+        INSERT INTO user_permission_audit(target_user_id,actor_id,before_role,before_enabled,
+          after_role,after_enabled,reason) VALUES(#{targetUserId},#{actorId},#{beforeRole},
+          #{beforeEnabled},#{afterRole},#{afterEnabled},#{reason})
+        """)
+    int insertAudit(cn.yiricezhan.entity.UserPermissionAudit audit);
+
+    @Select("""
+        SELECT CAST(a.id AS CHAR) AS id,CAST(a.target_user_id AS CHAR) AS targetUserId,
+          CAST(a.actor_id AS CHAR) AS actorId,u.display_name AS actorName,
+          a.before_role,a.before_enabled,a.after_role,a.after_enabled,a.reason,a.occurred_at
+        FROM user_permission_audit a JOIN sys_user u ON u.id=a.actor_id
+        WHERE a.target_user_id=#{id} ORDER BY a.id DESC LIMIT #{size} OFFSET #{offset}
+        """)
+    List<cn.yiricezhan.vo.UserAuditView> audits(@Param("id") long id,
+        @Param("size") int size, @Param("offset") long offset);
+
+    @Select("SELECT COUNT(*) FROM user_permission_audit WHERE target_user_id=#{id}")
+    long auditCount(long id);
     @Select("SELECT * FROM sys_user WHERE enabled = 1 AND role = 'ADMIN' ORDER BY id FOR UPDATE")
     List<UserEntity> lockAdmins();
 
