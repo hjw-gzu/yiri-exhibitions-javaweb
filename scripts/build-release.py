@@ -13,7 +13,7 @@ def digest(path):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output-dir',required=True)
-    parser.add_argument('--tag',default='v1.1.0')
+    parser.add_argument('--tag',default='v1.1.1')
     args=parser.parse_args()
     if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?',args.tag):raise SystemExit('Use a concrete version tag.')
     if git('status','--porcelain'):raise SystemExit('Commit the reviewed source and materials before packaging.')
@@ -24,7 +24,7 @@ def main():
     output=dest/('一日策展_完整项目交付_'+args.tag+'.zip')
     bundle=dest/('一日策展-'+args.tag+'.bundle')
     if output.exists() or bundle.exists():raise SystemExit('Keep existing releases; select a new tag/output directory.')
-    tracked=git('ls-files','-z').split('\0')
+    tracked=[name for name in git('ls-files','-z').split('\0') if name]
     files={str(Path(name).as_posix()):ROOT/name for name in tracked if name}
     jar='backend/target/exhibition-backend-1.0.0.jar'
     files[jar]=ROOT/jar

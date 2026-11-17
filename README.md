@@ -9,7 +9,7 @@
 - [32项课程要求核对](docs/逐条验收.md)、[课程内容与源码映射](docs/course-learning-map.md)、[从零完成一次策展](docs/从零完成一次策展.md)。
 - [21页教师模板报告](课程设计报告.docx)、[20页可编辑PPT](项目演示.pptx)、[3分18秒实际操作视频](运行演示.mp4)。
 - [本轮验证与交付记录](docs/release-record-20261118.md)、[接口导出](docs/api-doc/openapi-current.json)、[数据库设计与ER](docs/database-design.md)。
-- 源码公开仓库：[hjw-gzu/yiri-exhibitions-javaweb](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)。发布标签为 `v1.1.0`，完整运行包另含JAR、前端成品、Git bundle和SHA-256清单。
+- 源码公开仓库：[hjw-gzu/yiri-exhibitions-javaweb](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)。发布标签为 `v1.1.1`，完整运行包另含JAR、前端成品、Git bundle和SHA-256清单。
 
 ## 技术与数据
 
