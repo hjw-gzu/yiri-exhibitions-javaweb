@@ -1,0 +1,209 @@
+{
+  "startedAt": "2026-11-19T18:13:13.885Z",
+  "flow": "incident",
+  "checks": [
+    "管理员从页面维护场地与三个真实展位",
+    "策展人创建展览、绑定封面、分配人员并开放征集",
+    "提供者从公开展览进入正确活动并提交实物",
+    "过小展位拒绝，草案未改变",
+    "撤销单步可恢复到已保存方案",
+    "保存后的展签重新读取一致",
+    "冲突草稿可以下载 JSON",
+    "待决冲突不能直接保存",
+    "旧版返回 409 后能逐项重用并保存新方案",
+    "现场成员可以读图但不能保存分配",
+    "开幕缺项关联具体借展和操作入口",
+    "已安装实物锁定，展签不可改",
+    "损伤报告、认领、物主退回和最终复核在页面完成",
+    "入场与归还分别显示实际带身份下载的图片",
+    "单展统计与归还记录一致",
+    "他人单据不可见且没有私有照片",
+    "管理员可检索用户及权限状态",
+    "视口无整页横向溢出 /workspace",
+    "视口无整页横向溢出 /studio",
+    "视口无整页横向溢出 /loans/61022",
+    "视口无整页横向溢出 /loans/61022",
+    "所有角色浏览器无未捕获脚本异常"
+  ],
+  "pageErrors": [],
+  "writes": [
+    {
+      "method": "POST",
+      "path": "/venues",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/venues/61006/slots",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/venues/61006/slots",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/venues/61006/slots",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/61006/members",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/61006/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/artworks",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibits",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/decisions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/61006/layout",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/61006/layout",
+      "status": 409,
+      "code": "VERSION_CONFLICT"
+    },
+    {
+      "method": "PUT",
+      "path": "/exhibitions/61006/layout",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/receipts",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/installations",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/61006/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/61006/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/61006/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/incidents",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/incidents/14/records",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/incidents/14/records",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/incidents/14/reviews",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/incidents/14/records",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/incidents/14/reviews",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/removals",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/exhibitions/61006/transitions",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/return-handovers",
+      "status": 200,
+      "code": "OK"
+    },
+    {
+      "method": "POST",
+      "path": "/loans/61022/return-confirmations",
+      "status": 200,
+      "code": "OK"
+    }
+  ],
+  "showId": "61006",
+  "loanId": "61022",
+  "passed": true,
+  "finishedAt": "2026-11-19T18:13:45.979Z"
+}

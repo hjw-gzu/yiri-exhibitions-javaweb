@@ -31,6 +31,7 @@ const editing = ref(false),
   form = ref({}),
   cover = ref(null);
 const { execute, busy, error, message } = useOperation();
+const { execute: queryStaff, busy: staffLoading, error: staffError } = useOperation();
 const search = ref(''), showStatus = ref(''), loanStatus = ref(''), loanMode = ref('table');
 const showStates = ['DRAFT','COLLECTING','READY','ON_DISPLAY','DISMANTLING','ENDED','CANCELLED'];
 const loanStates = ['SUBMITTED','APPROVED','RECEIVED','INSTALLED','ON_DISPLAY','RETURN_PENDING','RETURNED','EXCEPTION','REJECTED','CANCELLED'];
@@ -65,7 +66,6 @@ async function loadShow() {
   if (!chosen.value) return;
   const id = chosen.value;
   const result = await read('/exhibitions/' + id);
-  show.value = result;
   [loans.value, states.value, operations.value] = await Promise.all([
     readPage('/loans?exhibitionId=' + id, 1).then(data => { loanPage.value = data; return data.records; }),
     read('/statistics/loan-states?exhibitionId=' + id),
@@ -76,6 +76,7 @@ async function loadShow() {
       ready.value = await read('/exhibitions/' + id + '/readiness');
     members.value = (result.staffUserIds || []).map(String);
   }
+  show.value = result;
 }
 async function loadShows(page = 1) {
   showPage.value = await readPage('/exhibitions', page, 10, { keyword: search.value.trim(), status: showStatus.value });
@@ -295,12 +296,14 @@ function perform(path, body, method, label) {
         </RouterLink>
         </template>
         <PageControls :data="loanPage" :busy="busy" label="借展记录分页" @page="n => execute(() => loadLoans(n))" />
-        <details v-if="curator" @toggle="$event.target.open && !staffPage && execute(() => loadStaff())">
+        <details v-if="curator" @toggle="$event.target.open && !staffPage && queryStaff(() => loadStaff())">
           <summary>现场成员 · 已选 {{ members.length }} 人</summary>
-          <form class="desk-search-form" @submit.prevent="execute(() => loadStaff(1))">
+          <form class="desk-search-form" @submit.prevent="queryStaff(() => loadStaff(1))">
             <input v-model="staffKeyword" aria-label="查找现场人员" placeholder="输入姓名查找" maxlength="160" />
-            <button :disabled="busy">查找</button>
+            <button :disabled="staffLoading">查找</button>
           </form>
+          <p v-if="staffLoading" role="status">正在读取现场人员…</p>
+          <p v-if="staffError" role="alert">{{ staffError }} <button type="button" @click="queryStaff(() => loadStaff())">重新读取人员</button></p>
           <form
             class="desk-form"
             @submit.prevent="
@@ -316,7 +319,7 @@ function perform(path, body, method, label) {
               <input type="checkbox" v-model="members" :value="String(s.id)" />
               {{ s.displayName }}
             </label>
-            <PageControls :data="staffPage" :busy="busy" label="现场人员分页" @page="n => execute(() => loadStaff(n))" />
+            <PageControls :data="staffPage" :busy="staffLoading" label="现场人员分页" @page="n => queryStaff(() => loadStaff(n))" />
             <p class="remote-hint">切换页码保留已选成员，保存时更新全部选择。</p>
             <button class="btn small" :disabled="busy">保存成员</button>
           </form>

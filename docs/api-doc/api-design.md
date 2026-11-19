@@ -1,6 +1,6 @@
 # 一日策展接口设计
 
-当前工作副本有 59 个接口，见[当前 OpenAPI](openapi-current.json)。A01—A58 的原冻结文档仍保留在 [v1.0.3 OpenAPI](openapi-1.0.0.json)。本次运行导出及[实测记录](../api-test/final/submission-audit.json)均将注册成功标为 201，探针标出 200 与数据库不可用时的 503。
+当前版本按 HTTP 方法和路径共计 65 项操作，包括 59 项核心业务及 6 项策展助手操作。下文 A01—A58 对应第二周交付，账号调整历史及助手操作见本页末尾。注册成功返回 201，健康探针在数据库可用时返回 200、不可用时返回 503。[当前 OpenAPI](openapi-current.json) · [早期接口导出](openapi-1.0.0.json) · [注册与探针实测](../api-test/final/submission-audit.json)
 
 依据：`../requirements.md`、`../database-design.md`、`../course-requirements-checklist.md`。表名与约束以数据库设计和 `database/schema.sql` 为准；接口使用驼峰 DTO/VO，不直接返回 Entity。
 
@@ -231,7 +231,7 @@ DTO 未列的持久化细节由服务端确定。物况 `NORMAL/MAINTENANCE/RETI
 | A57 | GET `/api/statistics/loan-states` | 按当前 P/C/S/A 业务范围 | exhibitionId?、entryFrom?/entryTo? | LoanStateStatsVO | 按借展 entryDate 过滤后分组当前 status；缺少的状态补零；不得跨账号汇总泄露 |
 | A58 | GET `/api/statistics/operations` | 同 A57 | exhibitionId?、entryFrom?/entryTo? | OperationsStatsVO | 同一借展集合的 total/received/returned/overdue/openIncidents；多张处理记录不得重复计借展 |
 
-总数核对：认证公开 7 + 用户 3 + 作品实物 9 + 场地展位 7 + 展览布局 9 + 借展流转 13 + 异常 5 + 文件统计 5 = **58**。接口按 Method+Path 去重；前端路由、Knife4j 资源和同一路径测试用例不计入数量。
+第二周交付含认证及公开查询 7 项、用户 3 项、作品实物 9 项、场地展位 7 项、展览布局 9 项、借展流转 13 项、异常 5 项、文件及统计 5 项，共 58 项。此后增加账号调整历史 1 项和策展助手 6 项。
 
 ## 4. 关键状态与事务契约
 

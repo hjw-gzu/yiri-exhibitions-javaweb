@@ -83,8 +83,19 @@ public interface WorkflowMapper {
     int publicCall(long id);
 
     @Select(
-            "SELECT id,kind,condition_status,note,confirmed_by,happened_at FROM handover_record"
-                    + " WHERE loan_id=#{id} ORDER BY id")
+            """
+            SELECT h.id, h.kind, h.condition_status, h.note, h.confirmed_by, h.happened_at,
+                   sender.display_name AS from_name, recipient.display_name AS to_name,
+                   recorder.display_name AS recorded_by_name, signer.display_name AS confirmed_by_name,
+                   h.confirmed_at
+            FROM handover_record h
+            JOIN sys_user sender ON sender.id = h.from_user_id
+            JOIN sys_user recipient ON recipient.id = h.to_user_id
+            JOIN sys_user recorder ON recorder.id = h.recorded_by
+            LEFT JOIN sys_user signer ON signer.id = h.confirmed_by
+            WHERE h.loan_id = #{id}
+            ORDER BY h.id
+            """)
     List<HandoverInfo> handovers(long id);
 
     @Select(

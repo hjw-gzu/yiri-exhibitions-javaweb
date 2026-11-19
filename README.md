@@ -8,8 +8,8 @@
 
 - [32项课程要求核对](docs/逐条验收.md)、[课程内容与源码映射](docs/course-learning-map.md)、[从零完成一次策展](docs/从零完成一次策展.md)。
 - [21页教师模板报告](课程设计报告.docx)、[20页可编辑PPT](项目演示.pptx)、[3分18秒实际操作视频](运行演示.mp4)。
-- [本轮验证与交付记录](docs/release-record-20261118.md)、[接口导出](docs/api-doc/openapi-current.json)、[数据库设计与ER](docs/database-design.md)。
-- 源码公开仓库：[hjw-gzu/yiri-exhibitions-javaweb](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)。发布标签为 `v1.1.1`，完整运行包另含JAR、前端成品、Git bundle和SHA-256清单。
+- [逾期归还和交接核验](docs/release-record-20261120.md) · [接口导出](docs/api-doc/openapi-current.json) · [数据库设计与 ER 图](docs/database-design.md)
+- 本次提交版本为 `v1.2.0`。运行包提供 JAR、前端成品、Git 历史和文件校验清单。公开仓库的更新以仓库实际可见的标签为准。[项目源码](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)
 
 ## 技术与数据
 
@@ -49,18 +49,21 @@ npm run build
 
 `dev`开放接口文档，`prod`默认关闭接口文档。`/api/health`检查数据库连接，正常返回200，不可用返回503。可选的 `DEEPSEEK_API_KEY` 只在后端配置；未配置时核心策展流程可正常使用，助手会显示服务状态。[助手配置说明](docs/curator-assistant.md)
 
-## 验证结果
+## 核心流程验证记录
+
+11 月 20 日在独立数据库复测构建、接口、完整策展流程和归还清单，另用前端样例检查缺失图片、旧交接记录等边界情况。[本次版本核验](docs/release-record-20261120.md)
 
 | 检查 | 实际结果 |
 |---|---|
-| Java单元与MySQL集成 | 46项通过，含12项真实数据库集成；0失败、0错误、0跳过 |
+| Java单元与MySQL集成 | 48 项通过，含 14 项真实数据库集成。失败、错误、跳过均为 0 |
 | HTTP业务及权限 | 151项通过 |
 | 并发与故障回滚 | 15项通过 |
 | 空库数据一致性 | 34项通过 |
 | 桌面异常闭环、手机正常闭环 | 22项、21项通过 |
-| 两组页面动效检查 | 61项、32项分别通过 |
+| 归还跟进与交接核对 | 18 项浏览器实测通过，物主签收后超期总数从 17 降至 16。另有 22 项前端边界用例通过 |
+| 历次页面动效检查 | 61项、32项分别通过 |
 
-各组范围存在交叉，分别统计。[后端实测](docs/api-test/backend-fix-20261117.json) · [本轮页面和材料检查](docs/api-test/release-20261118/) · [前端动效实录](docs/evidence/promenade-motion/promenade-motion.mp4)
+各组范围存在交叉，分别统计。[本次后端实测](docs/api-test/release-20261120/backend.json) · [11 月 18 日页面和材料检查](docs/api-test/release-20261118/) · [前端动效实录](docs/evidence/promenade-motion/promenade-motion.mp4)
 
 Dockerfile、Compose、探针与持久卷配置已提供，当前电脑缺少Docker/WSL，容器实机验证尚未完成。国内公网访问需学校或其他获准的中国大陆部署资源；当前本地地址只用于本机，GitHub链接用于源码提交。[部署说明](docs/deployment.md)
 

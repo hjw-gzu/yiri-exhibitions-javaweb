@@ -184,7 +184,12 @@ public final class StudioViews {
             String conditionStatus,
             String note,
             @Schema(type = "string") @JsonFormat(shape = JsonFormat.Shape.STRING) Long confirmedBy,
-            LocalDateTime happenedAt) {}
+            LocalDateTime happenedAt,
+            String fromName,
+            String toName,
+            String recordedByName,
+            String confirmedByName,
+            LocalDateTime confirmedAt) {}
 
     public record Photo(
             @Schema(type = "string") @JsonFormat(shape = JsonFormat.Shape.STRING) long id,

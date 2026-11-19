@@ -1,15 +1,21 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { computed, onBeforeUnmount, onMounted, reactive, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { loanListQuery, loanStatuses, readLoanFilters } from '../loanListQuery';
 import { auth, request, restoreSession, roles, statuses, dateLabel, dateRange } from '../api';
 import AccountDesk from '../components/AccountDesk.vue';
 import AsyncState from '../components/AsyncState.vue';
 import IllustratedAction from '../components/IllustratedAction.vue';
 import ExhibitionCover from '../components/ExhibitionCover.vue';
 const route = useRoute();
-const tab = ref(route.query.tab === 'loans' ? 'loans' : 'overview');
-const loanKeyword = ref('');
-const loanStatus = ref('');
+const router = useRouter();
+const tab = computed(() => {
+  const name = route.query.tab;
+  if (name === 'users') return auth.user?.role === 'ADMIN' ? 'users' : 'overview';
+  return ['loans', 'exhibitions', 'account'].includes(name) ? name : 'overview';
+});
+const filters = computed(() => readLoanFilters(route.query));
+const draft = reactive(readLoanFilters(route.query));
 const role = computed(() => auth.user?.role);
 const entry = computed(() => ({
   CURATOR: ['筹备我的展览', '创建展览、安排成员，逐项核对开幕准备', '/studio?tab=shows'],
@@ -57,18 +63,35 @@ async function load(key, path) {
   modules[key].loading = true;
   modules[key].error = '';
   try {
-    modules[key].data = await request(path, { authenticated: true, signal: controller.signal });
+    const data = await request(path, { authenticated: true, signal: controller.signal });
+    if (controllers.get(key) === controller) {
+      modules[key].data = data;
+      return data;
+    }
   } catch (error) {
     if (error.name !== 'AbortError') modules[key].error = error.message;
   } finally {
     if (controllers.get(key) === controller) modules[key].loading = false;
   }
 }
-function loadLoans(page = 1) {
+async function loadLoans() {
+  const { keyword, status, overdue, page } = filters.value;
   const query = new URLSearchParams({ page, pageSize: 8 });
-  if (loanKeyword.value.trim()) query.set('keyword', loanKeyword.value.trim());
-  if (loanStatus.value) query.set('status', loanStatus.value);
-  return load('loans', '/loans?' + query);
+  if (keyword) query.set('keyword', keyword);
+  if (status) query.set('status', status);
+  if (overdue) query.set('overdue', 'true');
+  const result = await load('loans', '/loans?' + query);
+  if (result && tab.value === 'loans' && page > 1 && result.records.length === 0) {
+    const lastPage = Math.max(1, Math.ceil(result.total / result.pageSize));
+    if (lastPage < page) {
+      await router.replace({ path: '/workspace', query: loanListQuery({ keyword, status, overdue, page: lastPage }) });
+    }
+  }
+}
+function showLoans(selection = {}, page = 1) {
+  const target = { path: '/workspace', query: loanListQuery({ ...selection, page }) };
+  if (router.resolve(target).fullPath === route.fullPath) return loadLoans();
+  return router.push(target);
 }
 function loadExhibitions(page = 1) {
   return load('exhibitions', '/exhibitions?' + new URLSearchParams({ page, pageSize: 6 }));
@@ -78,14 +101,19 @@ async function refresh() {
   if (!auth.user) return;
   await Promise.all([
     loadExhibitions(),
-    loadLoans(),
     load('states', '/statistics/loan-states'),
     load('operations', '/statistics/operations'),
   ]);
 }
-async function switchTab(name) {
-  tab.value = name;
+function switchTab(name) {
+  return router.push({ path: '/workspace', query: name === 'overview' ? {} : { tab: name } });
 }
+watch(() => route.fullPath, () => {
+  if (route.path === '/workspace' && tab.value === 'loans') {
+    Object.assign(draft, filters.value);
+    loadLoans();
+  }
+}, { immediate: true });
 const stateRows = computed(() =>
   (modules.states.data?.states || []).filter((row) => row.count > 0)
 );
@@ -194,8 +222,12 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
                 <strong class="accent-text">
                   {{ modules.operations.data?.openIncidents ?? '—' }}
                 </strong>
-                <small>{{ modules.operations.data?.overdue ?? 0 }} 单已超期未归还</small>
+                <small>仍需处理或物主复核</small>
               </div>
+            </div>
+            <div class="return-followup">
+              <div><h2>归还跟进</h2><p>已接收、超过约定日期且尚未签收的实物</p></div>
+              <RouterLink class="text-link" :to="{ path: '/workspace', query: loanListQuery({ overdue: true }) }">查看超期借展（{{ modules.operations.data?.overdue ?? 0 }}）<span aria-hidden="true"> →</span></RouterLink>
             </div>
           </AsyncState>
           <div class="workspace-columns">
@@ -325,51 +357,50 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
           </p>
         </template>
         <template v-if="tab === 'loans'">
-          <form class="workspace-filters" @submit.prevent="loadLoans(1)">
+          <form class="workspace-filters" @submit.prevent="showLoans(draft)">
             <label class="sr-only" for="loan-keyword">搜索借展</label>
             <input
               id="loan-keyword"
-              v-model="loanKeyword"
+              v-model="draft.keyword"
               placeholder="搜索作品、实物编号或单号"
               maxlength="100"
             />
             <label class="sr-only" for="loan-status">借展状态</label>
-            <select id="loan-status" v-model="loanStatus">
+            <select id="loan-status" v-model="draft.status">
               <option value="">全部状态</option>
               <option
-                v-for="value in [
-                  'SUBMITTED',
-                  'APPROVED',
-                  'RECEIVED',
-                  'INSTALLED',
-                  'ON_DISPLAY',
-                  'RETURN_PENDING',
-                  'RETURNED',
-                  'EXCEPTION',
-                  'REJECTED',
-                  'CANCELLED',
-                ]"
+                v-for="value in loanStatuses"
                 :key="value"
                 :value="value"
               >
                 {{ statuses[value] }}
               </option>
             </select>
+            <label class="sr-only" for="loan-due-filter">归还期限筛选</label>
+            <select id="loan-due-filter" v-model="draft.overdue">
+              <option :value="false">全部期限</option>
+              <option :value="true">仅超期未还</option>
+            </select>
             <button class="btn small" :disabled="modules.loans.loading">查询</button>
           </form>
+          <div v-if="filters.overdue || filters.keyword || filters.status" class="loan-filter-summary">
+            <span v-if="filters.overdue">超期未归还，按归还期限由早到晚排列</span>
+            <span v-else>当前筛选结果</span>
+            <button class="text-link" @click="showLoans()">清除筛选</button>
+          </div>
           <AsyncState
             :loading="modules.loans.loading"
             :error="modules.loans.error"
             :empty="!modules.loans.data?.records?.length"
-            empty-title="暂时没有匹配的借展记录"
-            empty-text="可以更换条件查询，或查看其他展览。"
+            :empty-title="filters.overdue ? '当前条件下没有超期借展' : '暂时没有匹配的借展记录'"
+            :empty-text="filters.overdue ? '已由物主签收的实物会自动移出跟进清单。' : '可以更换条件查询，或查看其他展览。'"
             @retry="loadLoans()"
           >
             <div class="data-table-wrap">
-              <table class="data-table">
+              <table class="data-table workspace-loan-table" aria-label="借展记录">
                 <thead>
                   <tr>
-                    <th>作品与单据</th>
+                    <th scope="col">作品与单据</th>
                     <th>关联展览</th>
                     <th>提供者</th>
                     <th>归还期限</th>
@@ -381,14 +412,14 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
                     <td>
                       <strong>{{ item.artworkTitle }}</strong>
                       <small>{{ item.orderNo }} / {{ item.exhibitCode }}</small>
-                      <RouterLink class="record-detail-link" :to="`/loans/${item.id}`">
+                      <RouterLink class="record-detail-link" :to="{ path: `/loans/${item.id}`, query: loanListQuery(filters) }">
                         查看记录
                         <span aria-hidden="true">↗</span>
                       </RouterLink>
                     </td>
-                    <td>{{ item.exhibitionTitle }}</td>
-                    <td>{{ item.providerName }}</td>
-                    <td>{{ dateLabel(item.returnDueDate) }}</td>
+                    <td data-label="关联展览">{{ item.exhibitionTitle }}</td>
+                    <td data-label="提供者">{{ item.providerName }}<small v-if="filters.overdue">当前保管人 · {{ item.custodianName }}</small></td>
+                    <td data-label="归还期限">{{ dateLabel(item.returnDueDate) }}</td>
                     <td>
                       <span class="status" :data-status="item.status">
                         {{ statuses[item.status] }}
@@ -402,7 +433,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
               <button
                 class="text-button"
                 :disabled="modules.loans.data.page <= 1"
-                @click="loadLoans(modules.loans.data.page - 1)"
+                @click="showLoans(filters, modules.loans.data.page - 1)"
               >
                 ← 上一页
               </button>
@@ -412,7 +443,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
               <button
                 class="text-button"
                 :disabled="modules.loans.data.page * 8 >= modules.loans.data.total"
-                @click="loadLoans(modules.loans.data.page + 1)"
+                @click="showLoans(filters, modules.loans.data.page + 1)"
               >
                 下一页 →
               </button>
@@ -457,3 +488,43 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
     </section>
   </div>
 </template>
+
+<style scoped>
+.return-followup, .loan-filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .7rem 1.5rem;
+}
+.return-followup { border-bottom: 1px solid var(--line); padding: 0 0 1rem; margin-bottom: 1.6rem; }
+.return-followup h2 { margin: 0; font-size: 1.15rem; }
+.return-followup p, .loan-filter-summary { margin: .35rem 0; color: var(--muted); font-size: var(--text-meta); }
+.loan-filter-summary { padding-bottom: .7rem; }
+.workspace-filters { flex-wrap: wrap; }
+.workspace-filters select { max-width: 100%; }
+@media (max-width: 700px) {
+  .workspace-loan-table { display: block; min-width: 0; }
+  .workspace-loan-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .workspace-loan-table tbody { display: block; }
+  .workspace-loan-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(6rem, auto);
+    grid-template-areas: "work status" "show due" "people people";
+    gap: .65rem 1rem;
+    padding: 1rem .75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .workspace-loan-table td { padding: 0; border: 0; white-space: normal; overflow-wrap: anywhere; }
+  .workspace-loan-table td:first-child { grid-area: work; }
+  .workspace-loan-table td:nth-child(2) { grid-area: show; }
+  .workspace-loan-table td:nth-child(3) { grid-area: people; }
+  .workspace-loan-table td:nth-child(4) { grid-area: due; font-variant-numeric: tabular-nums; }
+  .workspace-loan-table td:last-child { grid-area: status; }
+  .workspace-loan-table [data-label]::before {
+    content: attr(data-label); display: block; color: var(--muted); font-size: var(--text-meta);
+  }
+}
+</style>

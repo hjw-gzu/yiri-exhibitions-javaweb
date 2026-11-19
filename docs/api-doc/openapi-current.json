@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:18099",
-      "description": "Generated server url"
+      "url": "/",
+      "description": "当前部署地址"
     }
   ],
   "paths": {
@@ -4972,6 +4972,22 @@
             "type": "string"
           },
           "happenedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fromName": {
+            "type": "string"
+          },
+          "toName": {
+            "type": "string"
+          },
+          "recordedByName": {
+            "type": "string"
+          },
+          "confirmedByName": {
+            "type": "string"
+          },
+          "confirmedAt": {
             "type": "string",
             "format": "date-time"
           }

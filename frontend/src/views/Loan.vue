@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { loanListQuery, readLoanFilters } from '../loanListQuery';
 import { request, statuses, dateLabel } from '../api';
 import AsyncState from '../components/AsyncState.vue';
 import PhotoCompare from '../components/PhotoCompare.vue';
@@ -46,7 +47,7 @@ onBeforeUnmount(() => controller?.abort());
 
 <template>
   <section class="loan-page shell">
-    <RouterLink class="back-link" to="/workspace?tab=loans">← 返回借展记录</RouterLink>
+    <RouterLink class="back-link" :to="{ path: '/workspace', query: loanListQuery(readLoanFilters(route.query)) }">← 返回借展记录</RouterLink>
     <AsyncState
       :loading="loading"
       :error="error"

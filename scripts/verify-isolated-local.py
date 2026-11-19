@@ -52,7 +52,7 @@ env = os.environ.copy()
 env.update(TEMP=TEMP, TMP=TEMP, PYTHONDONTWRITEBYTECODE='1', DB_USERNAME=USER, DB_PASSWORD=PASSWORD,
            JWT_SECRET=base64.b64encode(secrets.token_bytes(48)).decode(), SPRING_PROFILES_ACTIVE='dev', API_DOCS_ENABLED='true',
            DEEPSEEK_API_KEY='', SERVER_ADDRESS='127.0.0.1', SERVER_PORT=str(PORT), JAVA_HOME=str(JAVA_HOME),
-           MAVEN_SKIP_RC='1', MAVEN_OPTS='-Djava.io.tmpdir=' + TEMP)
+           MAVEN_SKIP_RC='1', MAVEN_OPTS=(env.get('MAVEN_OPTS', '') + ' "-Djava.io.tmpdir=' + TEMP + '"').strip())
 process = None
 created_user = False
 try:
@@ -85,8 +85,26 @@ try:
     shutil.copytree(ROOT / 'backend/storage/demo', storage / 'demo')
     env.update(DB_URL=url(CORE), FILE_STORAGE_ROOT=str(storage), API_BASE_URL='http://127.0.0.1:' + str(PORT),
                DEMO_PASSWORD='Cezhan2026!', TEST_DB=CORE, MYSQL_CLIENT=CLIENT, MYSQL_TEST_OPTIONS=OPTIONS)
+    test_env = env.copy()
+    test_env.update(DB_URL=url(INTEGRATION), ASSISTANT_INTEGRATION_TEST='true', MAVEN_BASEDIR=str(ROOT / 'backend'))
+    execute([MAVEN, '-B', '-o', '-s', '../scripts/maven-settings.xml', '-Dmaven.repo.local=' + MAVEN_REPO, 'package'], ROOT / 'backend', test_env, WORK / 'maven-integration.log')
+    suites = []
+    for file in sorted((ROOT / 'backend/target/surefire-reports').glob('TEST-*.xml')):
+        suite = ET.parse(file).getroot()
+        suites.append({key: suite.attrib[key] for key in ['name', 'tests', 'failures', 'errors', 'skipped']})
+    counts = {key: sum(int(suite[key]) for suite in suites) for key in ['tests', 'failures', 'errors', 'skipped']}
+    assert counts['failures'] == counts['errors'] == counts['skipped'] == 0
+    assert counts['tests'] >= 46
+    REPORT['javaTests'] = {'totals': counts, 'suites': suites, 'model': 'controlled test double; no paid calls'}
+    jar = ROOT / 'backend/target/exhibition-backend-1.0.0.jar'
+    jar_hash = hashlib.sha256()
+    with jar.open('rb') as built:
+        for chunk in iter(lambda: built.read(1024 * 1024), b''):
+            jar_hash.update(chunk)
+    REPORT['testedJarSha256'] = jar_hash.hexdigest()
+    phase('Maven packaged the application and passed ' + str(counts['tests']) + ' Java tests.')
     with (WORK / 'backend.log').open('wb') as output:
-        process = subprocess.Popen([str(JAVA), '-Djava.io.tmpdir=' + TEMP, '-Duser.timezone=Asia/Shanghai', '-jar', str(ROOT / 'backend/target/exhibition-backend-1.0.0.jar')], cwd=WORK, env=env, stdout=output, stderr=subprocess.STDOUT, creationflags=FLAGS)
+        process = subprocess.Popen([str(JAVA), '-Djava.io.tmpdir=' + TEMP, '-Duser.timezone=Asia/Shanghai', '-jar', str(jar)], cwd=WORK, env=env, stdout=output, stderr=subprocess.STDOUT, creationflags=FLAGS)
         ready = False
         for attempt in range(100):
             if process.poll() is not None:
@@ -114,18 +132,6 @@ try:
     process.terminate()
     process.wait(timeout=15)
     process = None
-    test_env = env.copy()
-    test_env.update(DB_URL=url(INTEGRATION), ASSISTANT_INTEGRATION_TEST='true', MAVEN_BASEDIR=str(ROOT / 'backend'))
-    execute([MAVEN, '-B', '-o', '-s', '../scripts/maven-settings.xml', '-Dmaven.repo.local=' + MAVEN_REPO, 'package'], ROOT / 'backend', test_env, WORK / 'maven-integration.log')
-    suites = []
-    for file in sorted((ROOT / 'backend/target/surefire-reports').glob('TEST-*.xml')):
-        suite = ET.parse(file).getroot()
-        suites.append({key: suite.attrib[key] for key in ['name', 'tests', 'failures', 'errors', 'skipped']})
-    counts = {key: sum(int(suite[key]) for suite in suites) for key in ['tests', 'failures', 'errors', 'skipped']}
-    assert counts['failures'] == counts['errors'] == counts['skipped'] == 0
-    assert counts['tests'] >= 46
-    REPORT['javaTests'] = {'totals': counts, 'suites': suites, 'model': 'controlled test double; no paid calls'}
-    phase('Maven package and all Java tests passed, including the 12 MySQL integration tests.')
     REPORT['passed'] = True
 except Exception as failure:
     REPORT['passed'] = False

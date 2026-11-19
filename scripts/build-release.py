@@ -13,7 +13,8 @@ def digest(path):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output-dir',required=True)
-    parser.add_argument('--tag',default='v1.1.1')
+    parser.add_argument('--tag',required=True,help='Frozen tag at HEAD, e.g. v1.2.0')
+    parser.add_argument('--backend-verification',type=Path,help='Check the JAR against a successful isolation-test receipt.')
     args=parser.parse_args()
     if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?',args.tag):raise SystemExit('Use a concrete version tag.')
     if git('status','--porcelain'):raise SystemExit('Commit the reviewed source and materials before packaging.')
@@ -35,6 +36,12 @@ def main():
     required=['backend/pom.xml','backend/Dockerfile','frontend/package.json','database/schema.sql','database/seed.sql','docs/requirements.md','docs/database-design.md','docs/business-flow-record.md','docs/contribution-table.md','docs/ai-usage-statement.md','docs/api-doc/openapi-current.json','课程设计报告.docx','项目演示.pptx','运行演示.mp4',jar]
     for name in required:
         if name not in files or not files[name].is_file():raise SystemExit('Missing required release file: '+name)
+    verified_jar_hash = None
+    if args.backend_verification:
+        proof = json.loads(args.backend_verification.read_text(encoding='utf-8-sig'))
+        verified_jar_hash = digest(ROOT/jar)
+        if proof.get('passed') is not True or proof.get('testedJarSha256') != verified_jar_hash:
+            raise SystemExit('The supplied test receipt does not verify the JAR being packaged.')
     assert digest(ROOT/'database/seed.sql')==digest(ROOT/'database/data.sql')
     api=json.loads((ROOT/'docs/api-doc/openapi-current.json').read_text(encoding='utf8'))
     operation_count=sum(method in ['get','post','put','patch','delete'] for item in api['paths'].values() for method in item)
@@ -47,6 +54,8 @@ def main():
     entries={'G01-project/'+name:path for name,path in files.items()}
     entries[bundle.name]=bundle
     manifest={'releaseTag':args.tag,'commit':commit,'createdAt':datetime.datetime.now().astimezone().isoformat(),'sourceFileCount':len(tracked),'runtimeArtifacts':[jar,'frontend/dist/'],'apiOperations':operation_count,'jarBytecode':'Java21','reportPages':21,'pptSlides':20,'videoSeconds':198.02,'scope':'Local runtime verified; Docker runtime and mainland public hosting await environment/resources.'}
+    if verified_jar_hash:
+        manifest['testedJarSha256'] = verified_jar_hash
     metadata=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
     hashes={name:digest(path) for name,path in entries.items()}
     hashes['SUBMISSION.json']=hashlib.sha256(metadata).hexdigest()

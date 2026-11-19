@@ -301,7 +301,9 @@
         <include refid="loanJoins"/>
         WHERE
         <include refid="loanFilter"/>
-        ORDER BY l.created_at DESC,l.id DESC
+        ORDER BY
+        <if test="overdue == true">l.return_due_date ASC,</if>
+        l.created_at DESC,l.id DESC
         LIMIT #{size}
         OFFSET #{offset}
     </select>

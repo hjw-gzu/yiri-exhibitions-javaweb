@@ -45,6 +45,13 @@ const incident = computed(() => props.loan.incidents?.find((i) => i.status !== '
 const pending = computed(() =>
   props.loan.handovers?.find((h) => h.kind === 'RETURN' && !h.confirmedBy)
 );
+const returnReady = computed(() =>
+  props.loan.status === 'RETURN_PENDING' && !props.loan.isInstalled && !incident.value
+);
+const returnNeedsUpdate = computed(() =>
+  pending.value && pending.value.conditionStatus !== props.loan.conditionStatus
+);
+const conditionLabels = { NORMAL: '正常', MAINTENANCE: '维护中', RETIRED: '退役' };
 const role = auth.user.role,
   crew = ['CURATOR', 'STAFF'].includes(role),
   provider = role === 'PROVIDER',
@@ -66,14 +73,9 @@ const actions = computed(() => {
     a.push('REMOVE');
   if (curator && ['COLLECTING', 'READY'].includes(phase) && ['RECEIVED', 'INSTALLED'].includes(s))
     a.push('WITHDRAW');
-  if (
-    s === 'RETURN_PENDING' &&
-    !props.loan.isInstalled &&
-    crew &&
-    (!pending.value || pending.value.conditionStatus !== props.loan.conditionStatus)
-  )
+  if (returnReady.value && crew && (!pending.value || returnNeedsUpdate.value))
     a.push('RETURN_PREPARE');
-  if (s === 'RETURN_PENDING' && provider && pending.value && !props.loan.isInstalled)
+  if (returnReady.value && provider && pending.value && !returnNeedsUpdate.value)
     a.push('RETURN_CONFIRM');
   if (crew && ['RECEIVED', 'INSTALLED', 'ON_DISPLAY', 'RETURN_PENDING'].includes(s))
     a.push('REPORT');
@@ -120,7 +122,7 @@ watch(
   }
 );
 watch(op, () => {
-  condition.value = op.value === 'RETURN_PREPARE' ? props.loan.conditionStatus : 'NORMAL';
+  condition.value = 'NORMAL';
   target.value = '';
   image.value = null;
   note.value = '';
@@ -155,7 +157,7 @@ function submit() {
         'return-handovers',
         {
           expectedVersion: v,
-          conditionStatus: condition.value,
+          conditionStatus: l.conditionStatus,
           conditionNote: why,
           attachmentIds: files,
         },
@@ -241,6 +243,9 @@ onBeforeUnmount(discardPhoto);
 <template>
   <section class="desk-paper record-ops">
     <h2>交接与处理</h2>
+    <p v-if="returnReady && returnNeedsUpdate" class="desk-meta">
+      实物物况已更新，现场人员需重新登记归还交接，物主随后可确认收件。
+    </p>
     <div v-if="incident" class="incident-sheet">
       <strong>异常 · {{ translations[incident.status] }}</strong>
       <p>{{ incident.description }}</p>
@@ -283,7 +288,10 @@ onBeforeUnmount(discardPhoto);
             <option value="RESTORE">恢复展览</option>
           </select>
         </label>
-        <label v-if="['SUBMIT_REVIEW', 'RETURN_PREPARE'].includes(op)">
+        <p v-if="op === 'RETURN_PREPARE'" class="desk-meta">
+          本次登记物况为「{{ conditionLabels[loan.conditionStatus] }}」。如与现场不符，请先报告异常。
+        </p>
+        <label v-if="op === 'SUBMIT_REVIEW'">
           交接物况
           <select v-model="condition">
             <option value="NORMAL">正常</option>
