@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-20T04:25:35.546Z",
+  "checks": [
+    "概览当前状态非零",
+    "统计跳转并携带状态",
+    "筛选框与状态名称一致",
+    "筛选结果总数与概览一致",
+    "表格数量与分页一致",
+    "首屏每条记录状态一致",
+    "进入对应记录且单据状态一致",
+    "返回后筛选、数量与原列表完全一致",
+    "清除后返回全部状态与正确总数",
+    "无页面运行错误"
+  ],
+  "observations": {
+    "caption": "异常处理中",
+    "selected": "EXCEPTION",
+    "filteredCount": 7,
+    "filteredPageRows": 7,
+    "unfilteredCount": 68,
+    "firstRecord": "旧站的时钟"
+  },
+  "pageErrors": []
+}

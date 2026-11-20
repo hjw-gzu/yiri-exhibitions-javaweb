@@ -225,7 +225,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
                 <small>仍需处理或物主复核</small>
               </div>
             </div>
-            <div class="return-followup">
+            <div class="return-followup" :class="{ 'has-overdue': modules.operations.data?.overdue > 0 }">
               <div><h2>归还跟进</h2><p>已接收、超过约定日期且尚未签收的实物</p></div>
               <RouterLink class="text-link" :to="{ path: '/workspace', query: loanListQuery({ overdue: true }) }">查看超期借展（{{ modules.operations.data?.overdue ?? 0 }}）<span aria-hidden="true"> →</span></RouterLink>
             </div>
@@ -279,13 +279,19 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
                 @retry="load('states', '/statistics/loan-states')"
               >
                 <div class="state-distribution">
-                  <div v-for="item in stateRows" :key="item.status">
+                  <RouterLink
+                    v-for="item in stateRows" :key="item.status" class="state-link"
+                    :data-state="item.status"
+                    :to="{ path: '/workspace', query: loanListQuery({ status: item.status }) }"
+                    :aria-label="`查看${statuses[item.status] || item.status}的借展记录，共 ${item.count} 单`"
+                  >
                     <span>{{ statuses[item.status] || item.status }}</span>
-                    <div class="state-bar">
+                    <div class="state-bar" aria-hidden="true">
                       <i :style="{ width: `${(item.count / Math.max(totalLoans, 1)) * 100}%` }"></i>
                     </div>
                     <strong>{{ item.count }}</strong>
-                  </div>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+                  </RouterLink>
                 </div>
               </AsyncState>
             </div>
@@ -497,9 +503,26 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
   flex-wrap: wrap;
   gap: .7rem 1.5rem;
 }
-.return-followup { border-bottom: 1px solid var(--line); padding: 0 0 1rem; margin-bottom: 1.6rem; }
-.return-followup h2 { margin: 0; font-size: 1.15rem; }
+.return-followup { border-left: 3px solid #82917b; padding: .8rem 1.1rem; margin: 0 0 1.8rem; background: #ebeee4; }
+.return-followup.has-overdue { border-color: #a55439; background: #f1e8da; }
+.return-followup h2 { margin: 0; font: 500 1.2rem/1.5 var(--serif); }
 .return-followup p, .loan-filter-summary { margin: .35rem 0; color: var(--muted); font-size: var(--text-meta); }
+.return-followup .text-link { min-height: 44px; padding-block: 0; }
+.state-distribution { padding-block: 0; }
+.state-link {
+  display: grid; grid-template-columns: 6em minmax(12px, 1fr) minmax(2ch, auto) 16px;
+  align-items: center; gap: 10px; min-height: 44px;
+  font-size: var(--text-meta); border-bottom: 1px solid var(--line);
+}
+.state-link > span, .state-link > strong { width: auto; }
+.state-link > strong { font-variant-numeric: tabular-nums; }
+.state-link svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; color: var(--green); }
+.state-link:is(:hover, :focus-visible) { color: var(--green); background: #ebeee5; }
+.state-link[data-state='EXCEPTION'] .state-bar i { background: #a55439; }
+@media (prefers-reduced-motion: no-preference) {
+  .state-link svg { transition: transform 160ms var(--ease-ui); }
+  .state-link:is(:hover, :focus-visible) svg { transform: translateX(2px); }
+}
 .loan-filter-summary { padding-bottom: .7rem; }
 .workspace-filters { flex-wrap: wrap; }
 .workspace-filters select { max-width: 100%; }

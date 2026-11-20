@@ -1,0 +1,176 @@
+{
+  "windows": {
+    "desktop": {
+      "home": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "body": 1440,
+        "assistantInHero": true,
+        "banner": [
+          {
+            "cls": "hero-grid",
+            "tag": "DIV",
+            "rect": "{\"x\":60,\"y\":114,\"width\":1320,\"height\":848,\"top\":114,\"right\":1380,\"bottom\":962,\"left\":60}"
+          },
+          {
+            "cls": "",
+            "tag": "H1",
+            "rect": "{\"x\":60,\"y\":294.625,\"width\":546.546875,\"height\":181.671875,\"top\":294.625,\"right\":606.546875,\"bottom\":476.296875,\"left\":60}"
+          },
+          {
+            "cls": "assistant-entry-doll",
+            "tag": "BUTTON",
+            "rect": "{\"x\":60,\"y\":668.375,\"width\":75,\"height\":102,\"top\":668.375,\"right\":135,\"bottom\":770.375,\"left\":60}"
+          },
+          {
+            "cls": "assistant-entry-action",
+            "tag": "BUTTON",
+            "rect": "{\"x\":397,\"y\":697.375,\"width\":79,\"height\":44,\"top\":697.375,\"right\":476,\"bottom\":741.375,\"left\":397}"
+          },
+          {
+            "cls": "hero-visual exhibition-folio",
+            "tag": "DIV",
+            "rect": "{\"x\":640.546875,\"y\":173.09375,\"width\":739.453125,\"height\":719.796875,\"top\":173.09375,\"right\":1380,\"bottom\":892.890625,\"left\":640.546875}"
+          },
+          {
+            "cls": "folio-stage",
+            "tag": "DIV",
+            "rect": "{\"x\":640.546875,\"y\":173.09375,\"width\":727.453125,\"height\":523.03125,\"top\":173.09375,\"right\":1368,\"bottom\":696.125,\"left\":640.546875}"
+          }
+        ]
+      },
+      "build": "/assets/index-BHWY1eoG.js",
+      "gallery": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "bg": "rgb(38, 62, 54)",
+        "links": 6,
+        "selected": "枝上有声"
+      },
+      "jumps": [
+        [
+          5,
+          "窗外的慢时光",
+          "true"
+        ],
+        [
+          2,
+          "海岸来信",
+          "true"
+        ],
+        [
+          0,
+          "枝上有声",
+          "true"
+        ]
+      ],
+      "cleared": true,
+      "detail": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "works": 5,
+        "title": "枝上有声 · 花鸟里的小世界",
+        "flowerBird": {
+          "花": 535.765625,
+          "鸟": 535.765625
+        }
+      },
+      "worksJump": {
+        "hash": "#exhibition-artworks",
+        "top": 225.828125
+      },
+      "viewer": true,
+      "assistant": {
+        "closed": true,
+        "returnedFocus": true
+      }
+    },
+    "phone": {
+      "home": {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": 390,
+        "assistantInHero": true,
+        "banner": [
+          {
+            "cls": "hero-grid",
+            "tag": "DIV",
+            "rect": "{\"x\":20,\"y\":79,\"width\":350,\"height\":834.3125,\"top\":79,\"right\":370,\"bottom\":913.3125,\"left\":20}"
+          },
+          {
+            "cls": "",
+            "tag": "H1",
+            "rect": "{\"x\":20,\"y\":103,\"width\":252.203125,\"height\":85.359375,\"top\":103,\"right\":272.203125,\"bottom\":188.359375,\"left\":20}"
+          },
+          {
+            "cls": "assistant-entry-doll",
+            "tag": "BUTTON",
+            "rect": "{\"x\":284.203125,\"y\":113.625,\"width\":85.796875,\"height\":81.890625,\"top\":113.625,\"right\":370,\"bottom\":195.515625,\"left\":284.203125}"
+          },
+          {
+            "cls": "assistant-entry-action",
+            "tag": "BUTTON",
+            "rect": "{\"x\":294.09375,\"y\":195.515625,\"width\":66,\"height\":35,\"top\":195.515625,\"right\":360.09375,\"bottom\":230.515625,\"left\":294.09375}"
+          },
+          {
+            "cls": "hero-visual exhibition-folio",
+            "tag": "DIV",
+            "rect": "{\"x\":20,\"y\":325.53125,\"width\":350,\"height\":557.78125,\"top\":325.53125,\"right\":370,\"bottom\":883.3125,\"left\":20}"
+          },
+          {
+            "cls": "folio-stage",
+            "tag": "DIV",
+            "rect": "{\"x\":20,\"y\":325.53125,\"width\":338,\"height\":344,\"top\":325.53125,\"right\":358,\"bottom\":669.53125,\"left\":20}"
+          }
+        ]
+      },
+      "build": "/assets/index-BHWY1eoG.js",
+      "gallery": {
+        "width": 390,
+        "scrollWidth": 390,
+        "bg": "rgb(38, 62, 54)",
+        "links": 6,
+        "selected": "枝上有声"
+      },
+      "jumps": [
+        [
+          5,
+          "窗外的慢时光",
+          "true"
+        ],
+        [
+          2,
+          "海岸来信",
+          "true"
+        ],
+        [
+          0,
+          "枝上有声",
+          "true"
+        ]
+      ],
+      "cleared": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "works": 5,
+        "title": "枝上有声 · 花鸟里的小世界",
+        "flowerBird": {
+          "花": 350.671875,
+          "鸟": 350.671875
+        }
+      },
+      "worksJump": {
+        "hash": "#exhibition-artworks",
+        "top": 198.734375
+      },
+      "viewer": true,
+      "assistant": {
+        "closed": true,
+        "returnedFocus": true
+      }
+    }
+  },
+  "errors": [],
+  "remote": []
+}

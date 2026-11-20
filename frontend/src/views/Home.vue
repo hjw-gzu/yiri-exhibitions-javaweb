@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 import { request, statuses, dateRange } from '../api';
 import ArtImage from '../components/ArtImage.vue';
 import AsyncState from '../components/AsyncState.vue';
@@ -9,9 +9,11 @@ import { useExhibitionTravel } from '../useExhibitionTravel';
 import ExhibitionPromenade from '../components/ExhibitionPromenade.vue';
 import { useArtworkDrift } from '../useArtworkDrift';
 const { scene, visible } = usePrintDesk();
+const assistantMount = inject('assistantMount');
 const { openExhibition, openingId } = useExhibitionTravel();
 const records = ref([]);
 const catalogue = ref(null);
+const searchInput = ref(null);
 useArtworkDrift(catalogue, records);
 const featured = ref([]);
 const total = ref(0);
@@ -47,6 +49,11 @@ function search() {
   appliedKeyword.value = keyword.value.trim();
   load(1);
 }
+function clearSearch() {
+  keyword.value = '';
+  searchInput.value?.focus();
+  search();
+}
 onMounted(() => load());
 onBeforeUnmount(() => controller?.abort());
 </script>
@@ -56,54 +63,42 @@ onBeforeUnmount(() => controller?.abort());
       <div class="hero-copy">
         <h1>
           <span class="hero-line">一场小展览，</span>
-          <span class="hero-line">一些 <em>新相遇。</em></span>
+          <span class="hero-line">一些<em>新相遇。</em></span>
         </h1>
         <p class="hero-text">
           在书店的一面墙，咖啡馆的转角，
           <br />
           让值得被看见的作品，走进城市的日常。
         </p>
-        <RouterLink class="btn" to="/#exhibitions">
-          去看一场展览
-          <span aria-hidden="true">↗</span>
-        </RouterLink>
-        <div class="hero-small">
-          <span class="line"></span>
-          <span>从作品出发，也照顾每件实物的归途。<small>城市微展览，让日常重新被看见。</small></span>
+        <div class="cover-actions">
+          <RouterLink class="btn" to="/#exhibitions">展览目录 <span aria-hidden="true">↗</span></RouterLink>
+          <RouterLink v-if="featured.length > 2" class="text-link" to="/#exhibition-promenade">翻阅长卷 <span aria-hidden="true">↓</span></RouterLink>
         </div>
-        <p class="desk-scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 2v25m-6-6 6 6 6-6" /></svg>向下滚动，展开这本展册</p>
+        <div ref="assistantMount" class="editor-assistant-slot"></div>
       </div>
-      <ExhibitionFolio :exhibitions="featured" />
+      <ExhibitionFolio v-if="loading || featured.length" :exhibitions="featured" />
     </div>
   </section>
   <div id="exhibition-promenade"><ExhibitionPromenade v-if="featured.length > 2" :exhibitions="featured" /></div>
   <section ref="catalogue" class="exhibitions-section shell" id="exhibitions">
     <div class="section-heading">
-      <div>
-        <h2>
-          走进一场展览
-          <span class="small-red-dot">.</span>
-        </h2>
-      </div>
-      <span class="section-aside" v-if="!loading && !error">
-        {{ total }} 场公开展览
-        <br />
-        每个空间，都有自己的故事
+      <h2>展览目录</h2>
+      <span class="section-aside" role="status">
+        <template v-if="!loading && !error">{{ appliedKeyword ? '匹配到' : '共' }} {{ total }} 场展览</template>
       </span>
     </div>
     <div class="catalogue-toolbar">
-      <span class="catalogue-label">
-        展览精选
-
-      </span>
+      <span v-if="!loading && !error && records.length" class="catalogue-label">第 {{ (page - 1) * 6 + 1 }} — {{ (page - 1) * 6 + records.length }} 场</span>
       <form class="search-form" @submit.prevent="search">
         <label class="sr-only" for="exhibition-search">搜索展览主题</label>
         <input
           id="exhibition-search"
+          ref="searchInput"
           v-model="keyword"
           placeholder="搜索你感兴趣的展览主题"
           maxlength="100"
         />
+        <button v-if="appliedKeyword" type="button" class="reset-search" @click="clearSearch">清除</button>
         <button type="submit" aria-label="搜索展览" :disabled="loading">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5" />
@@ -210,3 +205,33 @@ onBeforeUnmount(() => controller?.abort());
     </div>
   </section>
 </template>
+<style scoped>
+.print-desk .hero-copy { min-width: 0; }
+.print-desk .hero-copy h1 {
+  font-size: clamp(50px, 5.15vw, 82px); line-height: 1.16; font-weight: 400;
+}
+.print-desk .hero-line + .hero-line { margin: .13em 0 0 .45em; }
+.print-desk .hero-text { margin: 24px 0 22px; color: var(--muted); line-height: 1.85; }
+.cover-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 26px; }
+.cover-actions .btn { background: #334d40; gap: 1.6em; }
+.cover-actions .text-link { padding-block: 7px; }
+.editor-assistant-slot { max-width: 430px; margin-top: clamp(24px, 4vh, 46px); }
+.exhibitions-section .section-heading { align-items: baseline; }
+.exhibitions-section .section-aside { font-variant-numeric: tabular-nums; }
+.exhibitions-section .catalogue-toolbar { padding-block: 10px; align-items: center; }
+.catalogue-toolbar .search-form { margin-left: auto; max-width: 100%; }
+.reset-search { white-space: nowrap; color: var(--accent); }
+@media (min-width: 720px) and (max-width: 999px), (min-width: 1000px) and (max-height: 649px) {
+  .home-intro .hero-grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 26px; padding-block: 42px; }
+  .print-desk .hero-copy h1 { font-size: clamp(44px, 5vw, 60px); }
+}
+@media (max-width: 719px) {
+  .home-intro .hero-grid { display: grid; grid-template-columns: minmax(0,1fr); padding: 24px 0 30px; gap: 8px; }
+  .print-desk .hero-copy { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 12px; }
+  .print-desk .hero-copy h1 { font-size: clamp(32px, 8.9vw, 52px); }
+  .print-desk .hero-line + .hero-line { margin: .14em 0 0 .18em; }
+  .print-desk .hero-text { grid-column: 1; font-size: 14px; margin: 12px 0 15px; }
+  .editor-assistant-slot { grid-column: 2; grid-row: 1 / 3; margin: 0; align-self: center; }
+  .cover-actions { grid-column: 1 / -1; }
+}
+</style>

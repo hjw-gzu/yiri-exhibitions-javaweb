@@ -1,11 +1,13 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { provide, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { auth, clearSession, roles } from './api';
 import CuratorAssistant from './components/CuratorAssistant.vue';
 const route = useRoute();
 const router = useRouter();
 const mobileOpen = ref(false);
+const assistantMount = ref(null);
+provide('assistantMount', assistantMount);
 watch(
   () => route.path,
   () => {

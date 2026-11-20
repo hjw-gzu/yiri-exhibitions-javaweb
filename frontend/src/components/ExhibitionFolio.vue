@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue';
 import ArtImage from './ArtImage.vue';
-import { mediaUrl } from '../api';
+import { dateRange, mediaUrl } from '../api';
 import { useExhibitionTravel } from '../useExhibitionTravel';
 import { useFolioPlayback } from '../useFolioPlayback';
 
@@ -29,7 +29,7 @@ async function select(next, event, automatic = false) {
   const rail = thumbnails.value;
   const button = rail?.children[index.value];
   if (button && (button.offsetLeft < rail.scrollLeft || button.offsetLeft + button.offsetWidth > rail.scrollLeft + rail.clientWidth)) {
-    rail.scrollTo({ left: button.offsetLeft - rail.offsetLeft - rail.clientWidth / 2 + button.offsetWidth / 2,
+    rail.scrollTo({ left: button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2,
       behavior: instant.value || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 }
@@ -46,19 +46,22 @@ async function select(next, event, automatic = false) {
       </button>
       <div class="folio-sheets">
       <div class="hero-image-wrap">
-        <Transition name="folio-page">
-          <a v-if="selected" :key="selected.id" class="folio-page" :href="`/exhibitions/${selected.id}`" :aria-label="`走进${selected.title}`" :aria-busy="openingId === selected.id || undefined" @click="openExhibition($event, selected)">
+        <Transition v-if="selected" name="folio-page">
+          <a :key="selected.id" class="folio-page" :href="`/exhibitions/${selected.id}`" :aria-label="`走进${selected.title}`" :aria-busy="openingId === selected.id || undefined" @click="openExhibition($event, selected)">
             <ArtImage :path="selected.coverUrl" :alt="`${selected.title}展览封面`" eager />
           </a>
-          <ArtImage v-else class="folio-placeholder" alt="正在整理展览封面" eager />
         </Transition>
-        <div class="image-corner" aria-hidden="true">一日<br />一展</div>
+        <div v-else class="cover-loading" aria-hidden="true"></div>
+        <time v-if="selected?.openingDate" class="cover-date" :datetime="selected.openingDate" :aria-label="selected.openingDate + ' 开幕'">
+          <small>{{ Number(selected.openingDate.slice(5, 7)) }} 月开幕</small>
+          <b>{{ selected.openingDate.slice(8, 10) }}</b>
+        </time>
       </div>
       </div>
     </div>
     <div class="floating-caption" :aria-live="enabled && allowed ? 'off' : 'polite'" aria-atomic="true">
-      <h2>{{ selected?.title || '把日常，挂在墙上。' }}</h2>
-      <p>{{ selected ? `${selected.city} · ${selected.venueName}` : '在小小的空间里，发现新的视角。' }}</p>
+      <h2 v-if="selected">{{ selected.title }}</h2>
+      <p v-if="selected" class="cover-facts"><span>{{ selected.city }} · {{ selected.venueName }}</span><span>{{ dateRange(selected.openingDate, selected.closingDate) }}</span></p>
       <a v-if="selected" :href="`/exhibitions/${selected.id}`" class="circle-link" :aria-label="`查看${selected.title}`" :aria-busy="openingId === selected.id || undefined" @click="openExhibition($event, selected)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
       </a>
@@ -83,7 +86,27 @@ async function select(next, event, automatic = false) {
       </button>
       <span v-else>手动翻阅</span>
       <span class="folio-playback-meter" aria-hidden="true"><i v-if="running" :key="index" /></span>
-      <span class="folio-playback-hint">{{ enabled && allowed ? '停留时，慢慢看' : '按自己的节奏看展' }}</span>
     </div>
   </div>
 </template>
+<style scoped>
+.folio-sheets { background: #fcfaf3; padding: clamp(7px, .8vw, 13px); box-shadow: 0 13px 28px -10px #242f2c4a; }
+.cover-loading { position: absolute; inset: 0; background: #e8e5d9; }
+.cover-date {
+  position: absolute; inset: 0 clamp(12px, 2vw, 28px) auto auto;
+  pointer-events: none; display: grid; justify-items: center; padding: 8px 10px 7px;
+  background: #98412f; color: #fff9ec; font-variant-numeric: tabular-nums;
+}
+.cover-date small { font-size: 12px; }
+.cover-date b { font: 400 clamp(26px, 3vw, 39px)/1.05 Georgia, var(--serif); }
+.exhibition-folio .floating-caption { margin: 0; min-height: 0; padding: 15px 54px 16px 0; background: transparent; }
+.cover-facts { display: flex; flex-wrap: wrap; gap: .25em 1.4em; font-variant-numeric: tabular-nums; }
+.exhibition-folio .folio-controls { margin-top: 7px; }
+.folio-thumbnails { position: relative; }
+.exhibition-folio .folio-playback { margin-top: 0; }
+@media (max-width: 620px) {
+  .exhibition-folio .floating-caption { padding-top: 10px; }
+  .cover-facts { display: grid; }
+  .cover-date { padding: 5px 8px; }
+}
+</style>
