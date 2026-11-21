@@ -1,6 +1,7 @@
 """Package a clean, tagged checkout and already-verified runtime artifacts."""
 from pathlib import Path
 import argparse,datetime,hashlib,json,re,subprocess,zipfile
+from xml.etree import ElementTree
 
 ROOT=Path(__file__).resolve().parents[1]
 def git(*args):
@@ -33,7 +34,7 @@ def main():
     if not (dist/'index.html').is_file():raise SystemExit('Build the Vue frontend before packaging.')
     for p in dist.rglob('*'):
         if p.is_file():files[p.relative_to(ROOT).as_posix()]=p
-    required=['backend/pom.xml','backend/Dockerfile','frontend/package.json','database/schema.sql','database/seed.sql','docs/requirements.md','docs/database-design.md','docs/business-flow-record.md','docs/contribution-table.md','docs/ai-usage-statement.md','docs/api-doc/openapi-current.json','课程设计报告.docx','项目演示.pptx','运行演示.mp4',jar]
+    required=['backend/pom.xml','backend/Dockerfile','frontend/package.json','database/schema.sql','database/seed.sql','docs/requirements.md','docs/database-design.md','docs/business-flow-record.md','docs/contribution-table.md','docs/ai-usage-statement.md','docs/api-doc/openapi-current.json','课程设计报告.docx','课程设计报告.pdf','项目演示.pptx','运行演示.mp4',jar]
     for name in required:
         if name not in files or not files[name].is_file():raise SystemExit('Missing required release file: '+name)
     verified_jar_hash = None
@@ -49,11 +50,16 @@ def main():
     with zipfile.ZipFile(ROOT/jar) as z:
         entry=next(n for n in z.namelist() if n.startswith('BOOT-INF/classes/cn/yiricezhan/') and n.endswith('Application.class'))
         assert int.from_bytes(z.read(entry)[6:8],'big')==65,'Expected Java21 bytecode.'
+    with zipfile.ZipFile(ROOT/'课程设计报告.docx') as report:
+        properties=ElementTree.fromstring(report.read('docProps/app.xml'))
+        report_pages=int(properties.findtext('{*}Pages','0'))
+    with zipfile.ZipFile(ROOT/'项目演示.pptx') as deck:
+        slide_count=sum(bool(re.fullmatch(r'ppt/slides/slide\d+\.xml', name)) for name in deck.namelist())
     subprocess.run(['git','-C',str(ROOT),'bundle','create',str(bundle),'--all'],check=True)
     subprocess.run(['git','-C',str(ROOT),'bundle','verify',str(bundle)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     entries={'G01-project/'+name:path for name,path in files.items()}
     entries[bundle.name]=bundle
-    manifest={'releaseTag':args.tag,'commit':commit,'createdAt':datetime.datetime.now().astimezone().isoformat(),'sourceFileCount':len(tracked),'runtimeArtifacts':[jar,'frontend/dist/'],'apiOperations':operation_count,'jarBytecode':'Java21','reportPages':21,'pptSlides':20,'videoSeconds':198.02,'scope':'Local runtime verified; Docker runtime and mainland public hosting await environment/resources.'}
+    manifest={'releaseTag':args.tag,'commit':commit,'createdAt':datetime.datetime.now().astimezone().isoformat(),'sourceFileCount':len(tracked),'runtimeArtifacts':[jar,'frontend/dist/'],'apiOperations':operation_count,'jarBytecode':'Java21','reportPages':report_pages,'pptSlides':slide_count,'videoSeconds':198.02,'scope':'Local runtime verified; Docker runtime and mainland public hosting await environment/resources.'}
     if verified_jar_hash:
         manifest['testedJarSha256'] = verified_jar_hash
     metadata=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf8')
