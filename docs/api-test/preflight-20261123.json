@@ -1,0 +1,372 @@
+{
+  "zip": {
+    "entries": 555,
+    "hashes": 554,
+    "tag": "v1.2.2"
+  },
+  "database": {
+    "version": "8.0.45",
+    "tables": {
+      "artwork": 50,
+      "assistant_draft": 0,
+      "attachment": 117,
+      "display_slot": 130,
+      "exhibit": 70,
+      "exhibition": 16,
+      "exhibition_member": 16,
+      "handover_record": 38,
+      "incident": 13,
+      "incident_record": 49,
+      "layout_assignment": 33,
+      "loan_order": 70,
+      "processing_record": 223,
+      "resource_reservation": 1078,
+      "state_change_log": 422,
+      "sys_user": 12,
+      "user_permission_audit": 10,
+      "venue": 16
+    },
+    "total": 2363,
+    "foreignKeys": 56,
+    "indexes": 87,
+    "roles": [
+      "ADMIN",
+      "CURATOR",
+      "PROVIDER",
+      "STAFF"
+    ]
+  },
+  "packagedRuntime": {
+    "health": "UP",
+    "knife4j": 200,
+    "operations": 65,
+    "matchingRouteMethods": true
+  },
+  "regression": {
+    "java": {
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "http": 151,
+    "transactions": 15,
+    "transactionsAllPassed": true,
+    "seedChecks": {
+      "principal_tables_at_least_10": 0,
+      "every_schema_table_classified": 0,
+      "assistant_request_history_starts_empty": 0,
+      "user_roles_and_enabled": 0,
+      "curator_and_staff_roles": 0,
+      "artwork_exhibit_loan_owners": 0,
+      "loan_dates_equal_exhibition": 0,
+      "custody_matches_received_and_returned": 0,
+      "installed_slots_have_live_plan": 0,
+      "installation_latest_fact_matches_snapshot": 0,
+      "ended_exhibition_has_no_installed_item": 0,
+      "ready_exhibition_items_ready": 0,
+      "layout_venue_and_size_fit": 0,
+      "slot_positions_within_venue": 0,
+      "unreceived_final_has_no_active_resources": 0,
+      "reservation_date_and_resource_match": 0,
+      "reservation_full_initial_history": 0,
+      "future_reservations_released_on_return_or_removal": 0,
+      "release_preserves_used_calendar_history": 0,
+      "release_dates_after_created": 0,
+      "receive_handover_matches_custody_fact": 0,
+      "return_owner_confirmation_matches_status": 0,
+      "open_incident_matches_exception_loan": 0,
+      "incident_assignee_is_member": 0,
+      "closed_incident_review_is_owner": 0,
+      "proposal_kept_separate_from_condition": 0,
+      "incident_proposal_structured_record_matches": 0,
+      "incident_evidence_is_private": 0,
+      "every_handover_and_incident_has_evidence": 0,
+      "state_log_chain_connected": 0,
+      "state_log_final_matches_current": 0,
+      "all_stateful_objects_have_logs": 0,
+      "version_matches_status_changes": 0,
+      "event_times_not_in_future": 0
+    }
+  },
+  "checkedAt": "2026-11-23T14:48:54.818596+08:00",
+  "softwareBaseline": {
+    "tag": "v1.2.2",
+    "commit": "ba66ed1ff343ff8114e686445d1cee955fc98774",
+    "packagedJarSha256": "5a263c8cf30bbbdd75261248e156c5f58978afc88b99d989b83d74e81a2eaa37",
+    "isolatedRebuildJarSha256": "f3285ec342a707edffcd37c377bc8acd5b14cd553befe94de1f62f55ee2a46c2",
+    "reviewPackageTag": "v1.2.3-rc.1"
+  },
+  "retest": {
+    "javaTests": {
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "httpPass": 151,
+    "httpTotal": 151,
+    "httpExamples": [
+      {
+        "name": "重复提交",
+        "method": "POST",
+        "path": "/loans",
+        "http": 409,
+        "code": "DUPLICATE_SUBMISSION",
+        "passed": true
+      },
+      {
+        "name": "越权审批",
+        "method": "POST",
+        "path": "/loans/61021/decisions",
+        "http": 403,
+        "code": "FORBIDDEN",
+        "passed": true
+      },
+      {
+        "name": "禁止跳过审批接收",
+        "method": "POST",
+        "path": "/loans/61021/receipts",
+        "http": 409,
+        "code": "STATE_CONFLICT",
+        "passed": true
+      },
+      {
+        "name": "越权读取异常",
+        "method": "GET",
+        "path": "/incidents/14",
+        "http": 404,
+        "code": "NOT_FOUND",
+        "passed": true
+      },
+      {
+        "name": "他人附件触发交接写入回滚",
+        "method": "POST",
+        "path": "/loans/61023/receipts",
+        "http": 409,
+        "code": "FILE_BINDING_CONFLICT",
+        "passed": true
+      }
+    ],
+    "transactionChecks": [
+      {
+        "name": "未填申请备注时仍有提交人、操作时间与业务说明",
+        "passed": true
+      },
+      {
+        "name": "不同展览同时占同一展位",
+        "passed": true
+      },
+      {
+        "name": "失败方方案未部分保存",
+        "passed": true
+      },
+      {
+        "name": "布局第二项冲突，旧分配、展签与版本全部恢复",
+        "passed": true
+      },
+      {
+        "name": "第二件借展日志失败后，两单版本恢复",
+        "passed": true
+      },
+      {
+        "name": "展览与两件借展全部回滚",
+        "passed": true
+      },
+      {
+        "name": "回滚后无开展日志",
+        "passed": true
+      },
+      {
+        "name": "物主确认失败后交接、版本、保管关系整体回滚",
+        "passed": true
+      },
+      {
+        "name": "归还确认与异常登记竞争",
+        "passed": true
+      },
+      {
+        "name": "竞争后只有一种终态",
+        "passed": true
+      },
+      {
+        "name": "展览结束仍持有实物，下一场不能接收",
+        "passed": true
+      },
+      {
+        "name": "物主收件后实物归属及物况",
+        "passed": true
+      },
+      {
+        "name": "保留已使用的入场日和撤下日档期",
+        "passed": true
+      },
+      {
+        "name": "未来占用已释放",
+        "passed": true
+      },
+      {
+        "name": "展品状态日志有操作人与备注",
+        "passed": true
+      }
+    ],
+    "runtimeLogPatternMatches": {
+      "shipped-backend.log": {
+        "compactSignedJwt": 0,
+        "bearerCredential": 0,
+        "providerSecretKey": 0,
+        "passwordOrTokenFieldWithValue": 0
+      },
+      "backend.log": {
+        "compactSignedJwt": 0,
+        "bearerCredential": 0,
+        "providerSecretKey": 0,
+        "passwordOrTokenFieldWithValue": 0
+      }
+    },
+    "stages": [
+      "Prepared two seeded databases and a database-scoped disposable account.",
+      "Maven packaged the application and passed 48 Java tests.",
+      "Isolated Java 21 application is healthy; existing preview is untouched.",
+      "Business main flow, exception flow and ownership checks passed: 151",
+      "Database failure injection and concurrent races passed: 15"
+    ]
+  },
+  "archivedPostmanRun": {
+    "source": "docs/api-test/final/newman.json",
+    "date": "2026-11-06T14:29:52.965Z",
+    "stats": {
+      "requests": {
+        "total": 133,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 266,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "failures": 0
+  },
+  "twoNewVideos": {
+    "files": {
+      "一日策展_操作演示.mp4": {
+        "seconds": 122.0,
+        "frames": 3050,
+        "chapters": 12,
+        "bytes": 21934061,
+        "sha256": "b683e798c8308ca29f06208c74517094a0ad7cfb6d4f269dc32c6738fbe4663e",
+        "fastStart": true
+      },
+      "一日策展_项目展示.mp4": {
+        "seconds": 184.0,
+        "frames": 4600,
+        "chapters": 15,
+        "bytes": 39176357,
+        "sha256": "acfcbb352d568b1ffbf5b14bc26356dd9e70b0cca14f352095a4fa15e0a38190",
+        "fastStart": true
+      }
+    },
+    "recordedFlow": {
+      "title": "河岸留影 · 城市纸本展",
+      "work": "桥边的慢车",
+      "piece": "NA-5FUD",
+      "show": "61006",
+      "loan": "61022",
+      "states": [
+        {
+          "status": "SUBMITTED",
+          "text": "待确认"
+        },
+        {
+          "status": "APPROVED",
+          "text": "已批准"
+        },
+        {
+          "status": "RECEIVED",
+          "text": "已接收"
+        },
+        {
+          "status": "INSTALLED",
+          "text": "已布展"
+        },
+        {
+          "status": "ON_DISPLAY",
+          "text": "展出中"
+        },
+        {
+          "status": "EXCEPTION",
+          "text": "异常处理中"
+        },
+        {
+          "status": "RETURN_PENDING",
+          "text": "待归还"
+        },
+        {
+          "status": "RETURNED",
+          "text": "已归还"
+        }
+      ],
+      "ownerRead": 200,
+      "denial": {
+        "http": 404,
+        "code": "NOT_FOUND",
+        "endpoint": "/api/loans/61022",
+        "message": "资源不存在或不可访问"
+      },
+      "returnCount": "1",
+      "completed": true
+    },
+    "successfulWriteEvents": 25
+  },
+  "documents": {
+    "reportPages": 40,
+    "slides": 20,
+    "reportAppendixPages": 1,
+    "baselineFilesMatchGitBlobs": [
+      "课程设计报告.docx",
+      "课程设计报告.pdf",
+      "项目演示.pptx",
+      "项目演示.pdf",
+      "运行演示.mp4"
+    ]
+  },
+  "personalAuthorship": {
+    "checkedThroughTag": "v1.2.2",
+    "commits": 9,
+    "toolAuthored": 9,
+    "studentAuthored": 0,
+    "otherPersonalCommitsReportedByStudent": false
+  },
+  "checkedPaths": [
+    "backend/src/main/java",
+    "backend/pom.xml",
+    "backend/Dockerfile",
+    "frontend/package.json",
+    "database/schema.sql",
+    "database/seed.sql",
+    "docs/requirements.md",
+    "docs/database-design.md",
+    "docs/api-doc/openapi-current.json",
+    "docs/api-test/final/business.postman_collection.json",
+    "docs/api-test/final/newman.json",
+    "docs/business-flow-record.md",
+    "docs/contribution-table.md",
+    "docs/ai-usage-statement.md",
+    "README.md",
+    "课程设计报告.docx",
+    "课程设计报告.pdf",
+    "课程设计报告附件_AI使用说明.pdf",
+    "项目演示.pptx",
+    "项目演示.pdf",
+    "运行演示.mp4",
+    "视频/一日策展_操作演示.mp4",
+    "视频/一日策展_项目展示.mp4"
+  ],
+  "verificationScope": {
+    "dockerRuntime": "未实跑",
+    "mainlandPublicHosting": "未实测",
+    "submissionToSchool": "未执行"
+  }
+}
