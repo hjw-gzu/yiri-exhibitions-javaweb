@@ -1,0 +1,2891 @@
+{
+  "engine": "8.0.45",
+  "schema_sha256": "6d9945d09e6119cf79c61fb4050cd8d1e8df76788205b6cd2e649d4a83f070b0",
+  "date": "2026-11-24",
+  "tables": {
+    "artwork": {
+      "id": {
+        "tbl": "artwork",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "owner_id": {
+        "tbl": "artwork",
+        "name": "owner_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "title": {
+        "tbl": "artwork",
+        "name": "title",
+        "type": "varchar(160)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "author_name": {
+        "tbl": "artwork",
+        "name": "author_name",
+        "type": "varchar(100)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "category": {
+        "tbl": "artwork",
+        "name": "category",
+        "type": "varchar(24)",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "description": {
+        "tbl": "artwork",
+        "name": "description",
+        "type": "varchar(3000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "source_url": {
+        "tbl": "artwork",
+        "name": "source_url",
+        "type": "varchar(500)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "source_credit": {
+        "tbl": "artwork",
+        "name": "source_credit",
+        "type": "varchar(500)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "enabled": {
+        "tbl": "artwork",
+        "name": "enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "artwork",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "artwork",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "artwork",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "assistant_draft": {
+      "id": {
+        "tbl": "assistant_draft",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "creator_id": {
+        "tbl": "assistant_draft",
+        "name": "creator_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "exhibition_id": {
+        "tbl": "assistant_draft",
+        "name": "exhibition_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "kind": {
+        "tbl": "assistant_draft",
+        "name": "kind",
+        "type": "varchar(8)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "request_key": {
+        "tbl": "assistant_draft",
+        "name": "request_key",
+        "type": "char(36)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "instruction": {
+        "tbl": "assistant_draft",
+        "name": "instruction",
+        "type": "varchar(1000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "context_json": {
+        "tbl": "assistant_draft",
+        "name": "context_json",
+        "type": "json",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "content_json": {
+        "tbl": "assistant_draft",
+        "name": "content_json",
+        "type": "json",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "accepted_json": {
+        "tbl": "assistant_draft",
+        "name": "accepted_json",
+        "type": "json",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "status": {
+        "tbl": "assistant_draft",
+        "name": "status",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "error_code": {
+        "tbl": "assistant_draft",
+        "name": "error_code",
+        "type": "varchar(40)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "model": {
+        "tbl": "assistant_draft",
+        "name": "model",
+        "type": "varchar(100)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "assistant_draft",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "assistant_draft",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "attachment": {
+      "id": {
+        "tbl": "attachment",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "uploaded_by": {
+        "tbl": "attachment",
+        "name": "uploaded_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "purpose": {
+        "tbl": "attachment",
+        "name": "purpose",
+        "type": "varchar(24)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "artwork_id": {
+        "tbl": "attachment",
+        "name": "artwork_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "exhibition_id": {
+        "tbl": "attachment",
+        "name": "exhibition_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "loan_id": {
+        "tbl": "attachment",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "handover_id": {
+        "tbl": "attachment",
+        "name": "handover_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "incident_record_id": {
+        "tbl": "attachment",
+        "name": "incident_record_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "original_name": {
+        "tbl": "attachment",
+        "name": "original_name",
+        "type": "varchar(200)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "storage_key": {
+        "tbl": "attachment",
+        "name": "storage_key",
+        "type": "varchar(160)",
+        "keyof": "UNI",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "content_type": {
+        "tbl": "attachment",
+        "name": "content_type",
+        "type": "varchar(40)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "size_bytes": {
+        "tbl": "attachment",
+        "name": "size_bytes",
+        "type": "bigint unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "sha256": {
+        "tbl": "attachment",
+        "name": "sha256",
+        "type": "char(64)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "public_authorized": {
+        "tbl": "attachment",
+        "name": "public_authorized",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "attachment",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "bound_at": {
+        "tbl": "attachment",
+        "name": "bound_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      }
+    },
+    "display_slot": {
+      "id": {
+        "tbl": "display_slot",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "venue_id": {
+        "tbl": "display_slot",
+        "name": "venue_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "code": {
+        "tbl": "display_slot",
+        "name": "code",
+        "type": "varchar(40)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "name": {
+        "tbl": "display_slot",
+        "name": "name",
+        "type": "varchar(80)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "x_mm": {
+        "tbl": "display_slot",
+        "name": "x_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "y_mm": {
+        "tbl": "display_slot",
+        "name": "y_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "max_width_mm": {
+        "tbl": "display_slot",
+        "name": "max_width_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "max_height_mm": {
+        "tbl": "display_slot",
+        "name": "max_height_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "display_method": {
+        "tbl": "display_slot",
+        "name": "display_method",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "enabled": {
+        "tbl": "display_slot",
+        "name": "enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "display_slot",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "display_slot",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "display_slot",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "exhibit": {
+      "id": {
+        "tbl": "exhibit",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "artwork_id": {
+        "tbl": "exhibit",
+        "name": "artwork_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "owner_id": {
+        "tbl": "exhibit",
+        "name": "owner_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "code": {
+        "tbl": "exhibit",
+        "name": "code",
+        "type": "varchar(48)",
+        "keyof": "UNI",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "width_mm": {
+        "tbl": "exhibit",
+        "name": "width_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "height_mm": {
+        "tbl": "exhibit",
+        "name": "height_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "display_method": {
+        "tbl": "exhibit",
+        "name": "display_method",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "condition_status": {
+        "tbl": "exhibit",
+        "name": "condition_status",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "condition_note": {
+        "tbl": "exhibit",
+        "name": "condition_note",
+        "type": "varchar(1000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "custodian_user_id": {
+        "tbl": "exhibit",
+        "name": "custodian_user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "current_loan_id": {
+        "tbl": "exhibit",
+        "name": "current_loan_id",
+        "type": "bigint unsigned",
+        "keyof": "UNI",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "enabled": {
+        "tbl": "exhibit",
+        "name": "enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "exhibit",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "exhibit",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "exhibit",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "exhibition": {
+      "id": {
+        "tbl": "exhibition",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "code": {
+        "tbl": "exhibition",
+        "name": "code",
+        "type": "varchar(48)",
+        "keyof": "UNI",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "curator_id": {
+        "tbl": "exhibition",
+        "name": "curator_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "venue_id": {
+        "tbl": "exhibition",
+        "name": "venue_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "title": {
+        "tbl": "exhibition",
+        "name": "title",
+        "type": "varchar(160)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "introduction": {
+        "tbl": "exhibition",
+        "name": "introduction",
+        "type": "varchar(4000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "entry_date": {
+        "tbl": "exhibition",
+        "name": "entry_date",
+        "type": "date",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "opening_date": {
+        "tbl": "exhibition",
+        "name": "opening_date",
+        "type": "date",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "closing_date": {
+        "tbl": "exhibition",
+        "name": "closing_date",
+        "type": "date",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "return_due_date": {
+        "tbl": "exhibition",
+        "name": "return_due_date",
+        "type": "date",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "status": {
+        "tbl": "exhibition",
+        "name": "status",
+        "type": "varchar(20)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "is_public": {
+        "tbl": "exhibition",
+        "name": "is_public",
+        "type": "tinyint",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "layout_version": {
+        "tbl": "exhibition",
+        "name": "layout_version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "exhibition",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "exhibition",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "exhibition",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "exhibition_member": {
+      "id": {
+        "tbl": "exhibition_member",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "exhibition_id": {
+        "tbl": "exhibition_member",
+        "name": "exhibition_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "user_id": {
+        "tbl": "exhibition_member",
+        "name": "user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "assigned_by": {
+        "tbl": "exhibition_member",
+        "name": "assigned_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "enabled": {
+        "tbl": "exhibition_member",
+        "name": "enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "assigned_at": {
+        "tbl": "exhibition_member",
+        "name": "assigned_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "exhibition_member",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "handover_record": {
+      "id": {
+        "tbl": "handover_record",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "loan_id": {
+        "tbl": "handover_record",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "kind": {
+        "tbl": "handover_record",
+        "name": "kind",
+        "type": "varchar(12)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "from_user_id": {
+        "tbl": "handover_record",
+        "name": "from_user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "to_user_id": {
+        "tbl": "handover_record",
+        "name": "to_user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "recorded_by": {
+        "tbl": "handover_record",
+        "name": "recorded_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "condition_status": {
+        "tbl": "handover_record",
+        "name": "condition_status",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "note": {
+        "tbl": "handover_record",
+        "name": "note",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "happened_at": {
+        "tbl": "handover_record",
+        "name": "happened_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "confirmed_by": {
+        "tbl": "handover_record",
+        "name": "confirmed_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "confirmed_at": {
+        "tbl": "handover_record",
+        "name": "confirmed_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "handover_record",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      }
+    },
+    "incident": {
+      "id": {
+        "tbl": "incident",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "incident_no": {
+        "tbl": "incident",
+        "name": "incident_no",
+        "type": "varchar(48)",
+        "keyof": "UNI",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "loan_id": {
+        "tbl": "incident",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "incident_type": {
+        "tbl": "incident",
+        "name": "incident_type",
+        "type": "varchar(20)",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "description": {
+        "tbl": "incident",
+        "name": "description",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "status": {
+        "tbl": "incident",
+        "name": "status",
+        "type": "varchar(20)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "reported_by": {
+        "tbl": "incident",
+        "name": "reported_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "assigned_to": {
+        "tbl": "incident",
+        "name": "assigned_to",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "resolution_mode": {
+        "tbl": "incident",
+        "name": "resolution_mode",
+        "type": "varchar(12)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "resolution_condition": {
+        "tbl": "incident",
+        "name": "resolution_condition",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "resolution_note": {
+        "tbl": "incident",
+        "name": "resolution_note",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "reviewed_by": {
+        "tbl": "incident",
+        "name": "reviewed_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "closed_at": {
+        "tbl": "incident",
+        "name": "closed_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "incident",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "incident",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "incident",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      },
+      "active_loan_id": {
+        "tbl": "incident",
+        "name": "active_loan_id",
+        "type": "bigint unsigned",
+        "keyof": "UNI",
+        "nullable": "YES",
+        "extra": "STORED GENERATED"
+      }
+    },
+    "incident_record": {
+      "id": {
+        "tbl": "incident_record",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "incident_id": {
+        "tbl": "incident_record",
+        "name": "incident_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "loan_id": {
+        "tbl": "incident_record",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "action": {
+        "tbl": "incident_record",
+        "name": "action",
+        "type": "varchar(20)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "actor_id": {
+        "tbl": "incident_record",
+        "name": "actor_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "note": {
+        "tbl": "incident_record",
+        "name": "note",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "request_id": {
+        "tbl": "incident_record",
+        "name": "request_id",
+        "type": "varchar(64)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "incident_record",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      }
+    },
+    "layout_assignment": {
+      "id": {
+        "tbl": "layout_assignment",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "exhibition_id": {
+        "tbl": "layout_assignment",
+        "name": "exhibition_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "loan_id": {
+        "tbl": "layout_assignment",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "slot_id": {
+        "tbl": "layout_assignment",
+        "name": "slot_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "label_text": {
+        "tbl": "layout_assignment",
+        "name": "label_text",
+        "type": "varchar(1000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "plan_version": {
+        "tbl": "layout_assignment",
+        "name": "plan_version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "assigned_by": {
+        "tbl": "layout_assignment",
+        "name": "assigned_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "assigned_at": {
+        "tbl": "layout_assignment",
+        "name": "assigned_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "released_at": {
+        "tbl": "layout_assignment",
+        "name": "released_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "release_reason": {
+        "tbl": "layout_assignment",
+        "name": "release_reason",
+        "type": "varchar(500)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "active_loan_id": {
+        "tbl": "layout_assignment",
+        "name": "active_loan_id",
+        "type": "bigint unsigned",
+        "keyof": "UNI",
+        "nullable": "YES",
+        "extra": "STORED GENERATED"
+      },
+      "active_slot_id": {
+        "tbl": "layout_assignment",
+        "name": "active_slot_id",
+        "type": "bigint unsigned",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": "STORED GENERATED"
+      }
+    },
+    "loan_order": {
+      "id": {
+        "tbl": "loan_order",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "order_no": {
+        "tbl": "loan_order",
+        "name": "order_no",
+        "type": "varchar(48)",
+        "keyof": "UNI",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "exhibition_id": {
+        "tbl": "loan_order",
+        "name": "exhibition_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "exhibit_id": {
+        "tbl": "loan_order",
+        "name": "exhibit_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "provider_id": {
+        "tbl": "loan_order",
+        "name": "provider_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "entry_date": {
+        "tbl": "loan_order",
+        "name": "entry_date",
+        "type": "date",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "return_due_date": {
+        "tbl": "loan_order",
+        "name": "return_due_date",
+        "type": "date",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "status": {
+        "tbl": "loan_order",
+        "name": "status",
+        "type": "varchar(20)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "suspended_from_status": {
+        "tbl": "loan_order",
+        "name": "suspended_from_status",
+        "type": "varchar(20)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "application_note": {
+        "tbl": "loan_order",
+        "name": "application_note",
+        "type": "varchar(1000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "is_installed": {
+        "tbl": "loan_order",
+        "name": "is_installed",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "installed_slot_id": {
+        "tbl": "loan_order",
+        "name": "installed_slot_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "installed_at": {
+        "tbl": "loan_order",
+        "name": "installed_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "last_removed_at": {
+        "tbl": "loan_order",
+        "name": "last_removed_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "received_at": {
+        "tbl": "loan_order",
+        "name": "received_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "returned_at": {
+        "tbl": "loan_order",
+        "name": "returned_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "loan_order",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "loan_order",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "loan_order",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      },
+      "active_installed_slot_id": {
+        "tbl": "loan_order",
+        "name": "active_installed_slot_id",
+        "type": "bigint unsigned",
+        "keyof": "UNI",
+        "nullable": "YES",
+        "extra": "STORED GENERATED"
+      }
+    },
+    "processing_record": {
+      "id": {
+        "tbl": "processing_record",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "loan_id": {
+        "tbl": "processing_record",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "action": {
+        "tbl": "processing_record",
+        "name": "action",
+        "type": "varchar(24)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "actor_id": {
+        "tbl": "processing_record",
+        "name": "actor_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "slot_id": {
+        "tbl": "processing_record",
+        "name": "slot_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "from_user_id": {
+        "tbl": "processing_record",
+        "name": "from_user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "to_user_id": {
+        "tbl": "processing_record",
+        "name": "to_user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "note": {
+        "tbl": "processing_record",
+        "name": "note",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "request_id": {
+        "tbl": "processing_record",
+        "name": "request_id",
+        "type": "varchar(64)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "happened_at": {
+        "tbl": "processing_record",
+        "name": "happened_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      }
+    },
+    "resource_reservation": {
+      "id": {
+        "tbl": "resource_reservation",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "loan_id": {
+        "tbl": "resource_reservation",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "resource_type": {
+        "tbl": "resource_reservation",
+        "name": "resource_type",
+        "type": "varchar(12)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "exhibit_id": {
+        "tbl": "resource_reservation",
+        "name": "exhibit_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "slot_id": {
+        "tbl": "resource_reservation",
+        "name": "slot_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "reserved_date": {
+        "tbl": "resource_reservation",
+        "name": "reserved_date",
+        "type": "date",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_by": {
+        "tbl": "resource_reservation",
+        "name": "created_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "resource_reservation",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "released_at": {
+        "tbl": "resource_reservation",
+        "name": "released_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "released_by": {
+        "tbl": "resource_reservation",
+        "name": "released_by",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "release_reason": {
+        "tbl": "resource_reservation",
+        "name": "release_reason",
+        "type": "varchar(500)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "active_exhibit_id": {
+        "tbl": "resource_reservation",
+        "name": "active_exhibit_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": "STORED GENERATED"
+      },
+      "active_slot_id": {
+        "tbl": "resource_reservation",
+        "name": "active_slot_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": "STORED GENERATED"
+      }
+    },
+    "state_change_log": {
+      "id": {
+        "tbl": "state_change_log",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "object_type": {
+        "tbl": "state_change_log",
+        "name": "object_type",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "exhibition_id": {
+        "tbl": "state_change_log",
+        "name": "exhibition_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "loan_id": {
+        "tbl": "state_change_log",
+        "name": "loan_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "incident_id": {
+        "tbl": "state_change_log",
+        "name": "incident_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "exhibit_id": {
+        "tbl": "state_change_log",
+        "name": "exhibit_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "from_status": {
+        "tbl": "state_change_log",
+        "name": "from_status",
+        "type": "varchar(24)",
+        "keyof": "",
+        "nullable": "YES",
+        "extra": ""
+      },
+      "to_status": {
+        "tbl": "state_change_log",
+        "name": "to_status",
+        "type": "varchar(24)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "actor_id": {
+        "tbl": "state_change_log",
+        "name": "actor_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "remark": {
+        "tbl": "state_change_log",
+        "name": "remark",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "occurred_at": {
+        "tbl": "state_change_log",
+        "name": "occurred_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      }
+    },
+    "sys_user": {
+      "id": {
+        "tbl": "sys_user",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "username": {
+        "tbl": "sys_user",
+        "name": "username",
+        "type": "varchar(64)",
+        "keyof": "UNI",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "password_hash": {
+        "tbl": "sys_user",
+        "name": "password_hash",
+        "type": "varchar(60)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "display_name": {
+        "tbl": "sys_user",
+        "name": "display_name",
+        "type": "varchar(80)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "role": {
+        "tbl": "sys_user",
+        "name": "role",
+        "type": "varchar(16)",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "enabled": {
+        "tbl": "sys_user",
+        "name": "enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "sys_user",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "sys_user",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "sys_user",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    },
+    "user_permission_audit": {
+      "id": {
+        "tbl": "user_permission_audit",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "target_user_id": {
+        "tbl": "user_permission_audit",
+        "name": "target_user_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "actor_id": {
+        "tbl": "user_permission_audit",
+        "name": "actor_id",
+        "type": "bigint unsigned",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "before_role": {
+        "tbl": "user_permission_audit",
+        "name": "before_role",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "before_enabled": {
+        "tbl": "user_permission_audit",
+        "name": "before_enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "after_role": {
+        "tbl": "user_permission_audit",
+        "name": "after_role",
+        "type": "varchar(16)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "after_enabled": {
+        "tbl": "user_permission_audit",
+        "name": "after_enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "reason": {
+        "tbl": "user_permission_audit",
+        "name": "reason",
+        "type": "varchar(500)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "occurred_at": {
+        "tbl": "user_permission_audit",
+        "name": "occurred_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      }
+    },
+    "venue": {
+      "id": {
+        "tbl": "venue",
+        "name": "id",
+        "type": "bigint unsigned",
+        "keyof": "PRI",
+        "nullable": "NO",
+        "extra": "auto_increment"
+      },
+      "name": {
+        "tbl": "venue",
+        "name": "name",
+        "type": "varchar(120)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "city": {
+        "tbl": "venue",
+        "name": "city",
+        "type": "varchar(60)",
+        "keyof": "MUL",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "address": {
+        "tbl": "venue",
+        "name": "address",
+        "type": "varchar(255)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "description": {
+        "tbl": "venue",
+        "name": "description",
+        "type": "varchar(2000)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "plan_width_mm": {
+        "tbl": "venue",
+        "name": "plan_width_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "plan_height_mm": {
+        "tbl": "venue",
+        "name": "plan_height_mm",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "enabled": {
+        "tbl": "venue",
+        "name": "enabled",
+        "type": "tinyint",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "version": {
+        "tbl": "venue",
+        "name": "version",
+        "type": "int unsigned",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": ""
+      },
+      "created_at": {
+        "tbl": "venue",
+        "name": "created_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED"
+      },
+      "updated_at": {
+        "tbl": "venue",
+        "name": "updated_at",
+        "type": "datetime(3)",
+        "keyof": "",
+        "nullable": "NO",
+        "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP(3)"
+      }
+    }
+  },
+  "fk": {
+    "fk_artwork_owner": {
+      "child": "artwork",
+      "name": "fk_artwork_owner",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "owner_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_assistant_creator": {
+      "child": "assistant_draft",
+      "name": "fk_assistant_creator",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "creator_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_assistant_exhibition": {
+      "child": "assistant_draft",
+      "name": "fk_assistant_exhibition",
+      "parent": "exhibition",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibition_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_attachment_artwork": {
+      "child": "attachment",
+      "name": "fk_attachment_artwork",
+      "parent": "artwork",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "artwork_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_attachment_exhibition": {
+      "child": "attachment",
+      "name": "fk_attachment_exhibition",
+      "parent": "exhibition",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibition_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_attachment_handover": {
+      "child": "attachment",
+      "name": "fk_attachment_handover",
+      "parent": "handover_record",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "handover_id",
+        "loan_id"
+      ],
+      "references": [
+        "id",
+        "loan_id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_attachment_incident_record": {
+      "child": "attachment",
+      "name": "fk_attachment_incident_record",
+      "parent": "incident_record",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "incident_record_id",
+        "loan_id"
+      ],
+      "references": [
+        "id",
+        "loan_id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_attachment_loan": {
+      "child": "attachment",
+      "name": "fk_attachment_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_attachment_uploader": {
+      "child": "attachment",
+      "name": "fk_attachment_uploader",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "uploaded_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_slot_venue": {
+      "child": "display_slot",
+      "name": "fk_slot_venue",
+      "parent": "venue",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "venue_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_exhibit_artwork_owner": {
+      "child": "exhibit",
+      "name": "fk_exhibit_artwork_owner",
+      "parent": "artwork",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "artwork_id",
+        "owner_id"
+      ],
+      "references": [
+        "id",
+        "owner_id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_exhibit_current_loan": {
+      "child": "exhibit",
+      "name": "fk_exhibit_current_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "current_loan_id",
+        "id"
+      ],
+      "references": [
+        "id",
+        "exhibit_id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": true
+    },
+    "fk_exhibit_custodian": {
+      "child": "exhibit",
+      "name": "fk_exhibit_custodian",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "custodian_user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_exhibit_owner": {
+      "child": "exhibit",
+      "name": "fk_exhibit_owner",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "owner_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_exhibition_curator": {
+      "child": "exhibition",
+      "name": "fk_exhibition_curator",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "curator_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_exhibition_venue": {
+      "child": "exhibition",
+      "name": "fk_exhibition_venue",
+      "parent": "venue",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "venue_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_member_assigner": {
+      "child": "exhibition_member",
+      "name": "fk_member_assigner",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "assigned_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_member_exhibition": {
+      "child": "exhibition_member",
+      "name": "fk_member_exhibition",
+      "parent": "exhibition",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibition_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_member_user": {
+      "child": "exhibition_member",
+      "name": "fk_member_user",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_handover_confirmer": {
+      "child": "handover_record",
+      "name": "fk_handover_confirmer",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "confirmed_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_handover_from": {
+      "child": "handover_record",
+      "name": "fk_handover_from",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "from_user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_handover_loan": {
+      "child": "handover_record",
+      "name": "fk_handover_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_handover_recorder": {
+      "child": "handover_record",
+      "name": "fk_handover_recorder",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "recorded_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_handover_to": {
+      "child": "handover_record",
+      "name": "fk_handover_to",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "to_user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_incident_assignee": {
+      "child": "incident",
+      "name": "fk_incident_assignee",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "assigned_to"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_incident_loan": {
+      "child": "incident",
+      "name": "fk_incident_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_incident_reporter": {
+      "child": "incident",
+      "name": "fk_incident_reporter",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "reported_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_incident_reviewer": {
+      "child": "incident",
+      "name": "fk_incident_reviewer",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "reviewed_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_incident_record_actor": {
+      "child": "incident_record",
+      "name": "fk_incident_record_actor",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "actor_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_incident_record_parent": {
+      "child": "incident_record",
+      "name": "fk_incident_record_parent",
+      "parent": "incident",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "incident_id",
+        "loan_id"
+      ],
+      "references": [
+        "id",
+        "loan_id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_layout_actor": {
+      "child": "layout_assignment",
+      "name": "fk_layout_actor",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "assigned_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_layout_exhibition": {
+      "child": "layout_assignment",
+      "name": "fk_layout_exhibition",
+      "parent": "exhibition",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibition_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_layout_loan_exhibition": {
+      "child": "layout_assignment",
+      "name": "fk_layout_loan_exhibition",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id",
+        "exhibition_id"
+      ],
+      "references": [
+        "id",
+        "exhibition_id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_layout_slot": {
+      "child": "layout_assignment",
+      "name": "fk_layout_slot",
+      "parent": "display_slot",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "slot_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_loan_exhibit_owner": {
+      "child": "loan_order",
+      "name": "fk_loan_exhibit_owner",
+      "parent": "exhibit",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibit_id",
+        "provider_id"
+      ],
+      "references": [
+        "id",
+        "owner_id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_loan_exhibition": {
+      "child": "loan_order",
+      "name": "fk_loan_exhibition",
+      "parent": "exhibition",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibition_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_loan_installed_slot": {
+      "child": "loan_order",
+      "name": "fk_loan_installed_slot",
+      "parent": "display_slot",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "installed_slot_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_loan_provider": {
+      "child": "loan_order",
+      "name": "fk_loan_provider",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "provider_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_processing_actor": {
+      "child": "processing_record",
+      "name": "fk_processing_actor",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "actor_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_processing_from": {
+      "child": "processing_record",
+      "name": "fk_processing_from",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "from_user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_processing_loan": {
+      "child": "processing_record",
+      "name": "fk_processing_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_processing_slot": {
+      "child": "processing_record",
+      "name": "fk_processing_slot",
+      "parent": "display_slot",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "slot_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_processing_to": {
+      "child": "processing_record",
+      "name": "fk_processing_to",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "to_user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_reservation_creator": {
+      "child": "resource_reservation",
+      "name": "fk_reservation_creator",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "created_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_reservation_exhibit": {
+      "child": "resource_reservation",
+      "name": "fk_reservation_exhibit",
+      "parent": "exhibit",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibit_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_reservation_loan": {
+      "child": "resource_reservation",
+      "name": "fk_reservation_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_reservation_loan_exhibit": {
+      "child": "resource_reservation",
+      "name": "fk_reservation_loan_exhibit",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id",
+        "exhibit_id"
+      ],
+      "references": [
+        "id",
+        "exhibit_id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_reservation_releaser": {
+      "child": "resource_reservation",
+      "name": "fk_reservation_releaser",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "released_by"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_reservation_slot": {
+      "child": "resource_reservation",
+      "name": "fk_reservation_slot",
+      "parent": "display_slot",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "slot_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_state_actor": {
+      "child": "state_change_log",
+      "name": "fk_state_actor",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "actor_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_state_exhibit": {
+      "child": "state_change_log",
+      "name": "fk_state_exhibit",
+      "parent": "exhibit",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibit_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_state_exhibition": {
+      "child": "state_change_log",
+      "name": "fk_state_exhibition",
+      "parent": "exhibition",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "exhibition_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_state_incident": {
+      "child": "state_change_log",
+      "name": "fk_state_incident",
+      "parent": "incident",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "incident_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_state_loan": {
+      "child": "state_change_log",
+      "name": "fk_state_loan",
+      "parent": "loan_order",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "loan_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": true,
+      "uniqueChild": false
+    },
+    "fk_user_audit_actor": {
+      "child": "user_permission_audit",
+      "name": "fk_user_audit_actor",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "actor_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    },
+    "fk_user_audit_target": {
+      "child": "user_permission_audit",
+      "name": "fk_user_audit_target",
+      "parent": "sys_user",
+      "on_delete": "NO ACTION",
+      "on_update": "NO ACTION",
+      "columns": [
+        "target_user_id"
+      ],
+      "references": [
+        "id"
+      ],
+      "optionalParent": false,
+      "uniqueChild": false
+    }
+  },
+  "unique": {
+    "artwork": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_artwork_id_owner": [
+        "id",
+        "owner_id"
+      ]
+    },
+    "assistant_draft": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_assistant_request": [
+        "creator_id",
+        "request_key"
+      ]
+    },
+    "attachment": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_attachment_storage": [
+        "storage_key"
+      ]
+    },
+    "display_slot": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_slot_venue_code": [
+        "venue_id",
+        "code"
+      ]
+    },
+    "exhibit": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_exhibit_code": [
+        "code"
+      ],
+      "uk_exhibit_current_loan": [
+        "current_loan_id"
+      ],
+      "uk_exhibit_id_owner": [
+        "id",
+        "owner_id"
+      ]
+    },
+    "exhibition": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_exhibition_code": [
+        "code"
+      ]
+    },
+    "exhibition_member": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_member_exhibition_user": [
+        "exhibition_id",
+        "user_id"
+      ]
+    },
+    "handover_record": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_handover_id_loan": [
+        "id",
+        "loan_id"
+      ],
+      "uk_handover_loan_kind": [
+        "loan_id",
+        "kind"
+      ]
+    },
+    "incident": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_incident_active_loan": [
+        "active_loan_id"
+      ],
+      "uk_incident_id_loan": [
+        "id",
+        "loan_id"
+      ],
+      "uk_incident_no": [
+        "incident_no"
+      ]
+    },
+    "incident_record": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_incident_record_id_loan": [
+        "id",
+        "loan_id"
+      ],
+      "uk_incident_record_request": [
+        "actor_id",
+        "request_id"
+      ]
+    },
+    "layout_assignment": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_layout_active_loan": [
+        "active_loan_id"
+      ],
+      "uk_layout_exhibition_slot": [
+        "exhibition_id",
+        "active_slot_id"
+      ]
+    },
+    "loan_order": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_loan_exhibition_exhibit": [
+        "exhibition_id",
+        "exhibit_id"
+      ],
+      "uk_loan_id_exhibit": [
+        "id",
+        "exhibit_id"
+      ],
+      "uk_loan_id_exhibition": [
+        "id",
+        "exhibition_id"
+      ],
+      "uk_loan_installed_slot": [
+        "active_installed_slot_id"
+      ],
+      "uk_loan_order_no": [
+        "order_no"
+      ]
+    },
+    "processing_record": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_processing_request": [
+        "actor_id",
+        "request_id"
+      ]
+    },
+    "resource_reservation": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_reservation_exhibit_day": [
+        "active_exhibit_id",
+        "reserved_date"
+      ],
+      "uk_reservation_slot_day": [
+        "active_slot_id",
+        "reserved_date"
+      ]
+    },
+    "state_change_log": {
+      "PRIMARY": [
+        "id"
+      ]
+    },
+    "sys_user": {
+      "PRIMARY": [
+        "id"
+      ],
+      "uk_user_username": [
+        "username"
+      ]
+    },
+    "user_permission_audit": {
+      "PRIMARY": [
+        "id"
+      ]
+    },
+    "venue": {
+      "PRIMARY": [
+        "id"
+      ]
+    }
+  }
+}

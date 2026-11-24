@@ -24,9 +24,9 @@ MySQL 8.0.16 起才实际执行本脚本使用的 CHECK 约束；在更早版本
 
 ## 2. 关系总图
 
-[当前独立 ER 图](er-diagram.svg)和下方 Mermaid 模型均展示 18 张表，包含权限审计与助理请求关系。独立图可用 `python scripts/update-er-diagram.py` 离线重建。
+[可编辑物理 E-R 模型](一日策展数据库与业务模型.drawio)使用 diagrams.net 制作。该模型以 MySQL 8.0.45 空库执行 `schema.sql` 后读取的信息模式为依据，包含 18 张实体属性图、4 张正文物理关系图和 56 条外键的逐条核对页。[建库元数据](api-test/report-schema-model-20261124.json)记录外键列、引用列、可空性及唯一键。
 
-图中展示主关系；具体操作者外键、复合归属外键和索引以 DDL 及下表为准。
+[SVG 概念关系图](er-diagram.svg)与下方 Mermaid 模型展示业务主线。复合外键可在可编辑模型中按约束名查找。
 
 ```mermaid
 erDiagram
