@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-11-24T11:21:58+08:00",
+  "engine": "MySQL 8.0.45",
+  "database": "isolated new database; schema.sql followed by seed.sql",
+  "sourceSha256": {
+    "schema.sql": "6d9945d09e6119cf79c61fb4050cd8d1e8df76788205b6cd2e649d4a83f070b0",
+    "seed.sql": "b208662cbdc1197c068435264a9b8fc5fe5b8dc9742635325cba0da3346317d8"
+  },
+  "checks": {
+    "catalog": {
+      "sql": "SELECT e.title AS exhibition, COUNT(DISTINCT a.id) AS works,\n       COUNT(DISTINCT x.id) AS copies, COUNT(l.id) AS loans\nFROM exhibition e JOIN loan_order l ON l.exhibition_id = e.id\nJOIN exhibit x ON x.id = l.exhibit_id\nJOIN artwork a ON a.id = x.artwork_id\nWHERE e.id IN (60001, 60002, 61001, 61002, 61003, 61004)\nGROUP BY e.id, e.title ORDER BY e.id;",
+      "rows": [
+        {
+          "exhibition": "窗外的慢时光 · 风景绘画研习",
+          "works": "5",
+          "copies": "5",
+          "loans": "5"
+        },
+        {
+          "exhibition": "山水可游 · 笔墨里的行旅",
+          "works": "5",
+          "copies": "5",
+          "loans": "5"
+        },
+        {
+          "exhibition": "花与器 · 把春天留在桌上",
+          "works": "5",
+          "copies": "5",
+          "loans": "5"
+        },
+        {
+          "exhibition": "海岸来信 · 风从水面经过",
+          "works": "5",
+          "copies": "5",
+          "loans": "5"
+        },
+        {
+          "exhibition": "纸上天气 · 广重的雨雪与夜色",
+          "works": "5",
+          "copies": "5",
+          "loans": "5"
+        },
+        {
+          "exhibition": "枝上有声 · 花鸟里的小世界",
+          "works": "5",
+          "copies": "5",
+          "loans": "5"
+        }
+      ]
+    },
+    "days": {
+      "sql": "SELECT resource_type, COUNT(DISTINCT reserved_date) AS days,\n       MIN(reserved_date) AS first_day, MAX(reserved_date) AS last_day,\n       COUNT(*) AS active_rows\nFROM resource_reservation\nWHERE loan_id = 60001 AND released_at IS NULL\nGROUP BY resource_type ORDER BY resource_type;",
+      "rows": [
+        {
+          "resource_type": "EXHIBIT",
+          "days": "11",
+          "first_day": "2026-12-06",
+          "last_day": "2026-12-16",
+          "active_rows": "11"
+        }
+      ]
+    },
+    "custody": {
+      "sql": "SELECT l.status, COUNT(DISTINCT l.id) AS loans,\n       COUNT(DISTINCT h.loan_id) AS handed_out,\n       COUNT(DISTINCT CASE WHEN h.confirmed_by = l.provider_id\n         AND h.confirmed_at IS NOT NULL THEN l.id END) AS signed\nFROM loan_order l\nLEFT JOIN handover_record h ON h.loan_id = l.id AND h.kind = 'RETURN'\nWHERE l.status IN ('RETURN_PENDING', 'RETURNED')\nGROUP BY l.status ORDER BY l.status;",
+      "rows": [
+        {
+          "status": "RETURNED",
+          "loans": "10",
+          "handed_out": "10",
+          "signed": "10"
+        },
+        {
+          "status": "RETURN_PENDING",
+          "loans": "4",
+          "handed_out": "1",
+          "signed": "0"
+        }
+      ]
+    },
+    "images": {
+      "sql": "SELECT purpose, COUNT(*) AS files,\n       SUM(public_authorized = 1) AS authorized,\n       SUM(public_authorized = 0) AS restricted\nFROM attachment GROUP BY purpose ORDER BY purpose;",
+      "rows": [
+        {
+          "purpose": "ARTWORK_PROMO",
+          "files": "50",
+          "authorized": "50",
+          "restricted": "0"
+        },
+        {
+          "purpose": "EXHIBITION_COVER",
+          "files": "16",
+          "authorized": "16",
+          "restricted": "0"
+        },
+        {
+          "purpose": "HANDOVER",
+          "files": "38",
+          "authorized": "0",
+          "restricted": "38"
+        },
+        {
+          "purpose": "INCIDENT",
+          "files": "13",
+          "authorized": "0",
+          "restricted": "13"
+        }
+      ]
+    },
+    "history": {
+      "sql": "WITH recent AS (\n  SELECT loan_id, to_status,\n    ROW_NUMBER() OVER (PARTITION BY loan_id\n      ORDER BY occurred_at DESC, id DESC) AS rn\n  FROM state_change_log WHERE object_type = 'LOAN'\n)\nSELECT COUNT(*) AS loans, COUNT(r.loan_id) AS with_log,\n  SUM(l.status = r.to_status) AS same_state\nFROM loan_order l LEFT JOIN recent r\n  ON r.loan_id = l.id AND r.rn = 1;",
+      "rows": [
+        {
+          "loans": "70",
+          "with_log": "70",
+          "same_state": "70"
+        }
+      ]
+    }
+  }
+}
