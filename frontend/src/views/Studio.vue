@@ -31,9 +31,8 @@ const inventoryTitle = computed(() => (role.value === 'ADMIN' ? '合作场地' :
         </p>
       </div>
       <div class="studio-scenes" aria-hidden="true">
-        <img src="/art/city-scenes/cafe.jpg" alt="" width="376" height="672" />
-        <img src="/art/city-scenes/skyline.jpg" alt="" width="512" height="512" />
-        <img src="/art/city-scenes/window.jpg" alt="" width="376" height="672" />
+        <img src="/art/editorial/landscape.webp" alt="" width="720" height="655" />
+        <img src="/art/editorial/plum-and-bamboo.webp" alt="" width="440" height="674" />
       </div>
     </header>
     <nav class="desk-tabs" aria-label="协作分区">

@@ -81,14 +81,13 @@ onBeforeUnmount(() => controller?.abort());
   </section>
   <div id="exhibition-promenade"><ExhibitionPromenade v-if="featured.length > 2" :exhibitions="featured" /></div>
   <section ref="catalogue" class="exhibitions-section shell" id="exhibitions">
-    <div class="section-heading">
-      <h2>展览目录</h2>
-      <span class="section-aside" role="status">
-        <template v-if="!loading && !error">{{ appliedKeyword ? '匹配到' : '共' }} {{ total }} 场展览</template>
-      </span>
-    </div>
     <div class="catalogue-toolbar">
-      <span v-if="!loading && !error && records.length" class="catalogue-label">第 {{ (page - 1) * 6 + 1 }} — {{ (page - 1) * 6 + records.length }} 场</span>
+      <div class="catalogue-title">
+        <h2>展览目录</h2>
+        <span class="section-aside" role="status">
+          <template v-if="!loading && !error">{{ appliedKeyword ? '匹配到' : '共' }} {{ total }} 场展览</template>
+        </span>
+      </div>
       <form class="search-form" @submit.prevent="search">
         <label class="sr-only" for="exhibition-search">搜索展览主题</label>
         <input
@@ -115,7 +114,7 @@ onBeforeUnmount(() => controller?.abort());
       empty-text="试着换个关键词，或稍后回来看看新展览。"
       @retry="load()"
     >
-      <TransitionGroup name="catalogue" tag="div" class="exhibition-grid" :class="{ 'catalogue-curated': !appliedKeyword && records.length === 6 }" appear>
+      <TransitionGroup name="catalogue" tag="div" class="exhibition-grid" appear>
         <a
           v-for="(item, index) in records"
           :key="item.id"
@@ -130,8 +129,6 @@ onBeforeUnmount(() => controller?.abort());
               :alt="`${item.title}展览封面`"
               :variant="index % 2 ? 'window' : 'city'"
             />
-
-            <span class="card-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg></span>
           </div>
           <div class="card-overline">
             <span class="status" :data-status="item.status">
@@ -147,7 +144,7 @@ onBeforeUnmount(() => controller?.abort());
           </p>
           <div class="card-bottom">
             <span>{{ dateRange(item.openingDate, item.closingDate) }}</span>
-            <span>查看展览 ↗</span>
+            <span class="catalogue-link">查看展览 <span aria-hidden="true">↗</span></span>
           </div>
         </a>
       </TransitionGroup>
@@ -218,8 +215,6 @@ onBeforeUnmount(() => controller?.abort());
 .editor-assistant-slot { max-width: 430px; margin-top: clamp(24px, 4vh, 46px); }
 .exhibitions-section .section-heading { align-items: baseline; }
 .exhibitions-section .section-aside { font-variant-numeric: tabular-nums; }
-.exhibitions-section .catalogue-toolbar { padding-block: 10px; align-items: center; }
-.catalogue-toolbar .search-form { margin-left: auto; max-width: 100%; }
 .reset-search { white-space: nowrap; color: var(--accent); }
 @media (min-width: 720px) and (max-width: 999px), (min-width: 1000px) and (max-height: 649px) {
   .home-intro .hero-grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 26px; padding-block: 42px; }
