@@ -6,23 +6,25 @@ import CuratorAssistant from './components/CuratorAssistant.vue';
 const route = useRoute();
 const router = useRouter();
 const mobileOpen = ref(false);
+const menuToggle = ref(null);
 const assistantMount = ref(null);
 provide('assistantMount', assistantMount);
-watch(
-  () => route.path,
-  () => {
-    mobileOpen.value = false;
-  }
-);
+function closeMenu(returnFocus = false) {
+  if (!mobileOpen.value) return;
+  mobileOpen.value = false;
+  if (returnFocus) menuToggle.value?.focus();
+}
+watch(() => route.fullPath, () => closeMenu());
 function logout() {
+  closeMenu();
   clearSession();
   router.push('/');
 }
 </script>
 <template>
   <a class="skip-link" href="#main">跳到主要内容</a>
-  <header class="header">
-    <RouterLink class="brand" to="/" aria-label="一日策展首页">
+  <header class="header" @keydown.esc="closeMenu(true)">
+    <RouterLink class="brand" to="/" aria-label="一日策展首页" @click="closeMenu()">
       <span class="brand-seal" aria-hidden="true">
         一
         <br />
@@ -34,49 +36,52 @@ function logout() {
       </span>
     </RouterLink>
     <button
+      ref="menuToggle"
       class="mobile-menu"
       :aria-expanded="mobileOpen"
-      aria-controls="main-nav"
+      aria-controls="header-utilities"
       @click="mobileOpen = !mobileOpen"
     >
       {{ mobileOpen ? '关闭' : '菜单' }}
       <span aria-hidden="true">{{ mobileOpen ? '×' : '☰' }}</span>
     </button>
-    <nav id="main-nav" :class="{ open: mobileOpen }" aria-label="主导航">
-      <RouterLink
-        to="/"
-        :class="{ active: route.path === '/' || route.path.startsWith('/exhibitions/') }"
-      >
-        发现展览
-      </RouterLink>
-      <RouterLink to="/guide" :class="{ active: route.path === '/guide' }">策展指南</RouterLink>
-      <RouterLink
-        to="/workspace"
-        :class="{ active: route.path === '/workspace' || route.path.startsWith('/loans/') }"
-      >
-        策展工作台
-        <span aria-hidden="true">↗</span>
-      </RouterLink>
-    </nav>
-    <div class="header-account" v-if="auth.user">
-      <RouterLink class="account-link" to="/workspace">
-        <span class="avatar">{{ auth.user.displayName?.slice(0, 1) }}</span>
-        <span>
-          {{ auth.user.displayName }}
-          <small>{{ roles[auth.user.role] }}</small>
-        </span>
-      </RouterLink>
-      <button class="quiet-button" @click="logout">退出</button>
-    </div>
-    <div v-else class="header-account">
-      <RouterLink class="login-link" to="/login">登录</RouterLink>
-      <RouterLink class="btn small" to="/register">
-        加入一日
-        <span aria-hidden="true">↗</span>
-      </RouterLink>
+    <div id="header-utilities" class="header-utilities" :class="{ open: mobileOpen }">
+      <nav id="main-nav" aria-label="主导航">
+        <RouterLink
+          to="/" @click="closeMenu()"
+          :class="{ active: route.path === '/' || route.path.startsWith('/exhibitions/') }"
+        >
+          发现展览
+        </RouterLink>
+        <RouterLink to="/guide" @click="closeMenu()" :class="{ active: route.path === '/guide' }">策展指南</RouterLink>
+        <RouterLink
+          to="/workspace" @click="closeMenu()"
+          :class="{ active: route.path === '/workspace' || route.path.startsWith('/loans/') || route.path.startsWith('/studio') }"
+        >
+          策展工作台
+          <span aria-hidden="true">↗</span>
+        </RouterLink>
+      </nav>
+      <div class="header-account" v-if="auth.user">
+        <RouterLink class="account-link" to="/workspace" @click="closeMenu()">
+          <span class="avatar">{{ auth.user.displayName?.slice(0, 1) }}</span>
+          <span>
+            {{ auth.user.displayName }}
+            <small>{{ roles[auth.user.role] }}</small>
+          </span>
+        </RouterLink>
+        <button class="quiet-button" @click="logout">退出</button>
+      </div>
+      <div v-else class="header-account">
+        <RouterLink class="login-link" to="/login" @click="closeMenu()">登录</RouterLink>
+        <RouterLink class="btn small" to="/register" @click="closeMenu()">
+          加入一日
+          <span aria-hidden="true">↗</span>
+        </RouterLink>
+      </div>
     </div>
   </header>
-  <main id="main"><CuratorAssistant /><RouterView /></main>
+  <main id="main"><RouterView /><CuratorAssistant /></main>
   <footer class="footer">
     <div class="footer-top">
       <RouterLink class="footer-brand" to="/">

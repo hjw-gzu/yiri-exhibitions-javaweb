@@ -1,0 +1,40 @@
+{
+  "publisher": "Cleveland Museum of Art",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://www.clevelandart.org/open-access",
+  "usage": "UI decoration on the guide, collaboration desk, workspace and loan record.",
+  "items": [
+    {
+      "file": "bamboo-album.webp",
+      "accession": "1984.45.2.9",
+      "title": "十竹齋書畫譜：蘭譜封面",
+      "creator": "胡正言",
+      "page": "https://www.clevelandart.org/art/1984.45.2.9",
+      "image": "https://openaccess-cdn.clevelandart.org/1984.45.2.9/1984.45.2.9_web.jpg"
+    },
+    {
+      "file": "flowers-and-birds.webp",
+      "accession": "1970.70",
+      "title": "Flowers and Birds",
+      "creator": "錢選風格",
+      "page": "https://www.clevelandart.org/art/1970.70",
+      "image": "https://openaccess-cdn.clevelandart.org/1970.70/1970.70_web.jpg"
+    },
+    {
+      "file": "landscape.webp",
+      "accession": "1975.64.1",
+      "title": "Album of Landscapes: Leaf 1",
+      "creator": "王概",
+      "page": "https://www.clevelandart.org/art/1975.64.1",
+      "image": "https://openaccess-cdn.clevelandart.org/1975.64.1/1975.64.1_web.jpg"
+    },
+    {
+      "file": "plum-and-bamboo.webp",
+      "accession": "1972.117.2.1",
+      "title": "Plum Blossoms and Bamboo",
+      "creator": "田能村竹田",
+      "page": "https://www.clevelandart.org/art/1972.117.2.1",
+      "image": "https://openaccess-cdn.clevelandart.org/1972.117.2.1/1972.117.2.1_web.jpg"
+    }
+  ]
+}

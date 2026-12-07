@@ -10,7 +10,9 @@ import '../assistant.css';
 const route = useRoute();
 const assistantMount = inject('assistantMount');
 const coverEntry = computed(() => route.path === '/');
-const publicEntry = computed(() => coverEntry.value || route.path.startsWith('/exhibitions/'));
+const detailEntry = computed(() => route.path.startsWith('/exhibitions/'));
+const workspaceEntry = computed(() => route.path === '/workspace');
+const embeddedEntry = computed(() => coverEntry.value || workspaceEntry.value);
 const dialog = ref(null), launcher = ref(null), opened = ref(false);
 const busy = ref(false), loading = ref(false), adopting = ref(false), error = ref(''), notice = ref('');
 const service = ref(null), context = ref(null), history = ref(null), draft = ref(null);
@@ -132,22 +134,30 @@ onBeforeUnmount(() => controller?.abort());
 </script>
 
 <template>
-  <Teleport :to="assistantMount || 'body'" :disabled="!assistantMount || !coverEntry">
-  <section class="assistant-entry shell" :class="{ 'cover-assistant': coverEntry, 'detail-assistant': publicEntry && !coverEntry }" aria-labelledby="assistant-entry-title">
-    <button class="assistant-entry-doll" aria-label="和立体小一打个招呼" @click="open">
-      <CuratorDoll v-if="!opened" :paused="!moving" />
-    </button>
-    <div class="assistant-entry-copy">
-      <h2 id="assistant-entry-title">{{ publicEntry ? '策展助理 · 小一' : '小一，陪你把展览想清楚。' }}</h2>
-      <p v-if="publicEntry">构思展览、起草展签</p>
-      <p v-else>从策展思路，到展览介绍和作品展签，<br class="assistant-entry-break" />一起把想法写下来。</p>
-      <button class="assistant-entry-motion" :aria-pressed="!moving" @click="moving = !moving">{{ moving ? '暂停小一的动作' : '开启动作' }}</button>
+  <Teleport :to="assistantMount || 'body'" :disabled="!assistantMount || !embeddedEntry">
+    <div v-if="!route.meta.guestOnly && !coverEntry && !detailEntry && (!workspaceEntry || assistantMount)"
+      :class="workspaceEntry ? 'assistant-inline' : 'assistant-footer shell'">
+      <button ref="launcher" type="button" class="btn outline small assistant-launch" @click="open">
+        小一策展助理 <span aria-hidden="true">↗</span>
+      </button>
     </div>
-    <button ref="launcher" class="assistant-entry-action" aria-label="打开小一策展助理" @click="open">
-      <span>{{ publicEntry ? '找小一' : '和小一一起策展' }}</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
-    </button>
-  </section>
+    <section v-else-if="(coverEntry && assistantMount) || detailEntry" class="assistant-entry shell"
+      :class="{ 'cover-assistant': coverEntry, 'detail-assistant': detailEntry }" aria-label="小一策展助理">
+      <button class="assistant-entry-doll" aria-label="和立体小一打个招呼" @click="open">
+        <CuratorDoll v-if="!opened" :paused="!moving" />
+      </button>
+      <div class="assistant-entry-copy">
+        <h2>策展助理 · 小一</h2>
+        <p>构思展览、起草展签</p>
+        <button class="assistant-entry-motion" :aria-pressed="!moving" @click="moving = !moving">{{ moving ? '暂停动作' : '开启动作' }}</button>
+      </div>
+      <button ref="launcher" class="assistant-entry-action" aria-label="打开小一策展助理" aria-haspopup="dialog" @click="open">
+        <span>找小一</span>
+        <span class="assistant-entry-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+        </span>
+      </button>
+    </section>
   </Teleport>
   <dialog ref="dialog" class="assistant-panel" aria-labelledby="assistant-title" @cancel.prevent="close" @close="opened = false">
     <div class="assistant-top">
@@ -229,8 +239,11 @@ onBeforeUnmount(() => controller?.abort());
   padding: 0 14px 0 0; align-items: center; border-block: 1px solid #b9c2ad;
 }
 .assistant-entry.cover-assistant { width: 100%; margin: 0; }
-.cover-assistant .assistant-entry-doll, .detail-assistant .assistant-entry-doll {
-  grid-row: auto; width: 75px; height: 102px;
+.cover-assistant .assistant-entry-doll {
+  grid-row: auto;
+  width: auto;
+  height: clamp(138px, 10.6vw, 164px);
+  aspect-ratio: 0.86;
 }
 .cover-assistant .assistant-entry-copy, .detail-assistant .assistant-entry-copy { align-self: center; }
 .cover-assistant h2, .detail-assistant h2 { font-size: 18px; line-height: 1.4; margin: 0; }
@@ -239,18 +252,24 @@ onBeforeUnmount(() => controller?.abort());
   margin: 0; padding: 3px 0; min-height: 28px; border: 0; font-size: 12px; text-decoration: underline; text-underline-offset: 3px;
 }
 .cover-assistant .assistant-entry-action, .detail-assistant .assistant-entry-action {
-  grid-column: auto; justify-self: end; align-self: center; margin: 0; padding: 6px 0 6px 8px;
-  color: #344a39; background: transparent; border: 0; min-height: 44px; gap: 5px; font-size: 14px;
+  grid-column: auto; justify-self: end; align-self: center; margin: 0;
 }
-.assistant-entry.detail-assistant { margin-block: 12px; }
-.detail-assistant .assistant-entry-doll { width: 62px; height: 85px; }
+.assistant-entry.detail-assistant { margin-block: 24px 40px; }
+.detail-assistant .assistant-entry-doll { grid-row: auto; width: 62px; height: 85px; }
+@media (720px <= width < 1000px) {
+  .assistant-entry.cover-assistant { grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+  .cover-assistant .assistant-entry-doll { grid-row: span 2; height: 132px; }
+  .cover-assistant .assistant-entry-copy { align-self: end; }
+  .cover-assistant .assistant-entry-action { justify-self: start; align-self: start; }
+}
 @media (max-width: 719px) {
   .assistant-entry.cover-assistant { position: relative; width: clamp(80px,22vw,112px); display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; background: transparent; }
-  .cover-assistant .assistant-entry-doll { width: 100%; height: clamp(80px,21vw,106px); }
+  .cover-assistant .assistant-entry-doll { width: 100%; height: clamp(100px, 26.5vw, 138px); }
   .cover-assistant h2, .cover-assistant p { display: none; }
-  .cover-assistant .assistant-entry-action { order: 1; min-height: 35px; padding: 2px; font-size: 14px; }
+  .cover-assistant .assistant-entry-action { order: 1; gap: 4px; padding-inline: 8px 6px; }
+  .cover-assistant .assistant-entry-arrow { width: 18px; height: 18px; }
   .cover-assistant .assistant-entry-copy { order: 2; }
-  .cover-assistant .assistant-entry-motion { min-height: 26px; }
-  .cover-assistant .assistant-entry-action svg { width: 15px; }
+  .cover-assistant .assistant-entry-motion { min-height: 32px; }
+  .cover-assistant .assistant-entry-action svg { width: 14px; height: 14px; }
 }
 </style>

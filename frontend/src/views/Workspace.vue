@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, watch } from 'vue';
+import { computed, inject, onBeforeUnmount, onMounted, reactive, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { loanListQuery, loanStatuses, readLoanFilters } from '../loanListQuery';
 import { auth, request, restoreSession, roles, statuses, dateLabel, dateRange } from '../api';
@@ -8,6 +8,7 @@ import AsyncState from '../components/AsyncState.vue';
 import IllustratedAction from '../components/IllustratedAction.vue';
 import ExhibitionCover from '../components/ExhibitionCover.vue';
 const route = useRoute();
+const assistantMount = inject('assistantMount');
 const router = useRouter();
 const tab = computed(() => {
   const name = route.query.tab;
@@ -133,34 +134,34 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
       </div>
       <nav aria-label="工作台导航">
         <RouterLink class="desk-entry" to="/studio">展览协作 ↗</RouterLink>
-        <button :class="{ selected: tab === 'overview' }" @click="switchTab('overview')">
+        <button :class="{ selected: tab === 'overview' }" :aria-current="tab === 'overview' ? 'page' : undefined" @click="switchTab('overview')">
           <span aria-hidden="true">◫</span>
           工作概览
         </button>
-        <button :class="{ selected: tab === 'exhibitions' }" @click="switchTab('exhibitions')">
+        <button :class="{ selected: tab === 'exhibitions' }" :aria-current="tab === 'exhibitions' ? 'page' : undefined" @click="switchTab('exhibitions')">
           <span aria-hidden="true">▱</span>
           {{ role === 'PROVIDER' ? '征集与参展' : '展览清单' }}
         </button>
-        <button :class="{ selected: tab === 'loans' }" @click="switchTab('loans')">
+        <button :class="{ selected: tab === 'loans' }" :aria-current="tab === 'loans' ? 'page' : undefined" @click="switchTab('loans')">
           <span aria-hidden="true">↔</span>
           借展记录
         </button>
         <button
           v-if="role === 'ADMIN'"
-          :class="{ selected: tab === 'users' }"
+          :class="{ selected: tab === 'users' }" :aria-current="tab === 'users' ? 'page' : undefined"
           @click="switchTab('users')"
         >
           <span aria-hidden="true">◎</span>
           账号权限
         </button>
-        <button :class="{ selected: tab === 'account' }" @click="switchTab('account')">
+        <button :class="{ selected: tab === 'account' }" :aria-current="tab === 'account' ? 'page' : undefined" @click="switchTab('account')">
           <span aria-hidden="true">◌</span>
           我的身份
         </button>
       </nav>
     </aside>
     <section class="workspace-content">
-      <div class="workspace-heading">
+      <div class="workspace-heading" :class="{ 'workspace-heading-overview': tab === 'overview' }">
         <div>
           <h1>
             {{
@@ -176,14 +177,17 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
           </h1>
           <p>{{ tab === 'overview' ? roleCopy[1] : roleCopy[2] }}</p>
         </div>
-        <button
-          v-if="tab === 'overview'"
-          class="btn outline small"
-          @click="refresh"
-          :disabled="modules.exhibitions.loading"
-        >
-          刷新数据 ↻
-        </button>
+        <div v-if="auth.user" class="workspace-heading-actions">
+          <div ref="assistantMount"></div>
+          <button
+            v-if="tab === 'overview'"
+            class="btn outline small"
+            @click="refresh"
+            :disabled="modules.exhibitions.loading"
+          >
+            刷新数据 ↻
+          </button>
+        </div>
       </div>
       <div v-if="!auth.user" class="async-state error-state" role="alert">
         <h3>暂时无法读取你的身份</h3>
@@ -193,8 +197,8 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
       <template v-else>
         <template v-if="tab === 'overview'">
           <div class="workspace-actions">
-            <IllustratedAction :to="entry[2]" image="/art/city-scenes/cafe.jpg" :label="entry[0]" :description="entry[1]" />
-            <IllustratedAction to="/guide" image="/art/city-scenes/window.jpg" label="完成一次策展" description="七步操作指南，从资料录入到物主签收" />
+            <IllustratedAction :to="entry[2]" image="/art/editorial/landscape.webp" :label="entry[0]" :description="entry[1]" />
+            <IllustratedAction to="/guide" image="/art/editorial/flowers-and-birds.webp" label="完成一次策展" description="七步操作指南，从资料录入到物主签收" />
           </div>
           <AsyncState
             :loading="modules.operations.loading"
@@ -364,29 +368,29 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
         </template>
         <template v-if="tab === 'loans'">
           <form class="workspace-filters" @submit.prevent="showLoans(draft)">
-            <label class="sr-only" for="loan-keyword">搜索借展</label>
-            <input
-              id="loan-keyword"
-              v-model="draft.keyword"
-              placeholder="搜索作品、实物编号或单号"
-              maxlength="100"
-            />
-            <label class="sr-only" for="loan-status">借展状态</label>
-            <select id="loan-status" v-model="draft.status">
-              <option value="">全部状态</option>
-              <option
-                v-for="value in loanStatuses"
-                :key="value"
-                :value="value"
-              >
-                {{ statuses[value] }}
-              </option>
-            </select>
-            <label class="sr-only" for="loan-due-filter">归还期限筛选</label>
-            <select id="loan-due-filter" v-model="draft.overdue">
-              <option :value="false">全部期限</option>
-              <option :value="true">仅超期未还</option>
-            </select>
+            <div class="loan-search">
+              <label for="loan-keyword">搜索借展</label>
+              <input
+                id="loan-keyword"
+                v-model="draft.keyword"
+                placeholder="作品、实物编号或单号"
+                maxlength="100"
+              />
+            </div>
+            <div>
+              <label for="loan-status">借展状态</label>
+              <select id="loan-status" v-model="draft.status">
+                <option value="">全部状态</option>
+                <option v-for="value in loanStatuses" :key="value" :value="value">{{ statuses[value] }}</option>
+              </select>
+            </div>
+            <div>
+              <label for="loan-due-filter">归还期限筛选</label>
+              <select id="loan-due-filter" v-model="draft.overdue">
+                <option :value="false">全部期限</option>
+                <option :value="true">仅超期未还</option>
+              </select>
+            </div>
             <button class="btn small" :disabled="modules.loans.loading">查询</button>
           </form>
           <div v-if="filters.overdue || filters.keyword || filters.status" class="loan-filter-summary">
@@ -524,8 +528,6 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
   .state-link:is(:hover, :focus-visible) svg { transform: translateX(2px); }
 }
 .loan-filter-summary { padding-bottom: .7rem; }
-.workspace-filters { flex-wrap: wrap; }
-.workspace-filters select { max-width: 100%; }
 @media (max-width: 700px) {
   .workspace-loan-table { display: block; min-width: 0; }
   .workspace-loan-table thead {

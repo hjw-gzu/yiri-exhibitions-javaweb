@@ -1,16 +1,16 @@
 # 一日策展
 
-软工2401班 · 黄静雯 · Java Web 后端开发技术个人课程设计。
+Java Web 后端开发技术个人课程设计。
 
 面向书店、画廊和社区文化空间的微展览协作平台。作品资料与实体展品分别建模，通过四个角色完成征集、审批、二维布展、入场接收、安装、开幕、异常复核和物主签收。小一策展助手支持根据已批准作品生成介绍和展签，经人工编辑确认后保存。
 
 ## 验收入口
 
-- [32项课程要求核对](docs/逐条验收.md)、[课程内容与源码映射](docs/course-learning-map.md)、[从零完成一次策展](docs/从零完成一次策展.md)。
-- [40 页教师模板报告（Word）](课程设计报告.docx)、[报告 PDF](课程设计报告.pdf)、[报告随附的 AI 使用说明](docs/ai-usage-statement.md)。
-- [20 页动态演示 PPT](项目演示.pptx)、[3 分 18 秒实际操作视频](运行演示.mp4)。
-- [逾期归还和交接核验](docs/release-record-20261120.md) · [接口导出](docs/api-doc/openapi-current.json) · [数据库设计与 ER 图](docs/database-design.md)
-- 课程提交版本为 `v1.2.2`，包含系统源码、40 页报告和封面微调后的演示文稿。运行包提供 JAR、前端成品、Git 历史和文件校验清单。[界面实测与截图](docs/visual-release-v121.md) · [公开源码仓库](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)
+- [课程内容与源码映射](docs/course-learning-map.md)及[从零完成一次策展](docs/从零完成一次策展.md)。
+- [OpenAPI 接口导出](docs/api-doc/openapi-current.json)、[数据库设计与 E-R 图](docs/database-design.md)及[AI 辅助使用说明](docs/ai-usage-statement.md)。
+- [逾期归还和交接核验](docs/release-record-20261120.md)及[界面实测](docs/visual-release-v121.md)。
+
+源码版本使用 Git 标签 **v1.2.3-source-20261207**。同一源码对应的课程交付包使用 Git 标签 **v1.2.3-final-20261207-r3**，随包提供报告 Word/PDF、25 页演示文稿和 4 分 30 秒的 Apifox 操作演示。
 
 ## 技术与数据
 
@@ -22,7 +22,7 @@
 
 ## 本机访问
 
-静雯当前电脑双击根目录 `启动一日策展.cmd`，启动成功后打开[页面](http://127.0.0.1:18096/)和[Knife4j](http://127.0.0.1:18098/doc.html)。使用期间保留启动窗口；结束时双击 `停止一日策展.cmd`。[本机启动说明](docs/local-demo-launcher.md)解释现有数据库和配置的保存位置。
+在 Windows 上双击根目录 `启动一日策展.cmd`，启动成功后打开[页面](http://127.0.0.1:18096/)和[Knife4j](http://127.0.0.1:18098/doc.html)。使用期间保留启动窗口；结束时双击 `停止一日策展.cmd`。[本机启动说明](docs/local-demo-launcher.md)解释现有数据库和配置的保存位置。
 
 演示账号：`demo_provider`、`demo_curator`、`demo_staff`、`demo_admin`，本地演示口令均为 `Cezhan2026!`。账号分别对应提供者、策展人、工作人员和管理员。
 

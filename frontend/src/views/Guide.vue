@@ -17,7 +17,10 @@ const steps = [
     <RouterLink class="back-link" to="/workspace">返回我的工作台</RouterLink>
     <header class="guide-heading">
       <div><h1>完成一次策展</h1><p>从空间、作品到安心归还，按顺序完成这七步。</p><p class="guide-intro">这里的表单会写入真实数据库，图片会保存为文件。搬运、安装和检查在现场完成，再由对应人员如实登记。</p></div>
-      <img src="/art/city-scenes/window.jpg" alt="城市窗景插画" width="376" height="672" />
+      <div class="guide-plates" aria-hidden="true">
+        <img class="guide-plate-binding" src="/art/editorial/bamboo-album.webp" alt="" width="430" height="655" />
+        <img class="guide-plate-birds" src="/art/editorial/flowers-and-birds.webp" alt="" width="690" height="694" />
+      </div>
     </header>
     <section class="guide-preparation" aria-labelledby="prepare-title">
       <h2 id="prepare-title">开始前，准备这些资料</h2>
@@ -34,6 +37,6 @@ const steps = [
       <h2>如果出现损伤或缺件</h2><p>现场人员报告异常并上传照片，认领处理后提交处置方案。物主可以认可，也可以说明原因退回；处理人修订后再次提交。异常结案后，再按实际物况完成归还。管理员不能代替物主签收。</p>
       <p>操作入口随角色和当前状态变化。看到冲突提示时，先重新读取记录；不要反复提交同一个动作。</p>
     </section>
-    <IllustratedAction to="/workspace" image="/art/city-scenes/cafe.jpg" label="从我的工作台开始" description="按当前身份处理展览、作品与借展单" />
+    <IllustratedAction to="/workspace" image="/art/editorial/landscape.webp" label="从我的工作台开始" description="按当前身份处理展览、作品与借展单" />
   </div>
 </template>

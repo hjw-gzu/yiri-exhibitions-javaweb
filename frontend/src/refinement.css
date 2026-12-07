@@ -30,7 +30,6 @@ button:not(:disabled):active { filter: brightness(0.92); }
 .search-form { width: min(380px, 100%); }
 .search-form button { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
 .status { font-size: var(--text-meta); line-height: 1.5; }
-.studio-title { padding: 18px 0 !important; background: none; margin: 0; }
 .studio-title::before { content: none; }
 .studio-stamp { display: none; }
 .studio-title h1, .plan-title h1, .workspace-heading h1, .loan-heading h1 {
@@ -111,12 +110,10 @@ button:not(:disabled):active { filter: brightness(0.92); }
   .intro-line { font-size: .875rem; }
   .section-heading { align-items: flex-start; }
   .section-heading h2 { font-size: 1.75rem; }
-  .catalogue-toolbar { align-items: stretch; gap: 12px; }
   .card-bottom { font-size: .875rem; }
   .comparison-pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .photo-comparison .section-rule { align-items: flex-start; flex-wrap: wrap; gap: 4px; }
   .studio-title h1, .plan-title h1, .workspace-heading h1, .loan-heading h1 { font-size: 1.5rem; }
-  .studio-title { padding-block: 12px !important; }
   .studio .show-heading h2 { font-size: 1.375rem; }
   .plan-title { gap: 12px; }
   .plan-period { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -137,13 +134,9 @@ button:not(:disabled):active { filter: brightness(0.92); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-/* Local city illustrations provide a recognisable setting without obscuring controls. */
-.studio-title { min-height: 148px; padding-block: 0 !important; gap: 24px; border-bottom-width: 1px; }
+.studio-title { min-height: 148px; padding-block: 0; gap: 24px; margin: 0; border-bottom-width: 1px; }
 .studio-title > div:first-child { padding-block: 20px; }
 .studio-title p { margin-top: 12px; font-size: var(--text-meta); }
-.studio-scenes { display: grid; grid-template-columns: .8fr 1.2fr .8fr; gap: 10px; width: min(47%, 480px); height: 148px; overflow: hidden; }
-.studio-scenes img { width: 100%; height: 148px; object-fit: cover; object-position: center 42%; }
-.studio-scenes img:nth-child(2) { object-position: center; }
 .studio .show-heading { padding: 0; border-top: 0; background: #e9ece2; gap: 0; align-items: stretch; }
 .show-heading-copy { flex: 1; padding: 22px 24px; min-width: 0; }
 .show-heading-copy h2 { margin-block: 12px 6px; }
@@ -161,14 +154,10 @@ button:not(:disabled):active { filter: brightness(0.92); }
 .studio .exhibition-index-row[aria-current='true'] + .exhibition-index-row { border-top: 0; }
 .about-steps p, .loan-date-pair span { color: var(--muted); }
 @media (max-width: 900px) {
-  .studio-scenes { width: 50%; }
   .studio .desk-index { max-height: 22rem; }
 }
 @media (max-width: 620px) {
   .studio-title { min-height: 112px; }
-  .studio-scenes { height: 112px; width: 42%; grid-template-columns: 1fr; }
-  .studio-scenes img { height: 112px; }
-  .studio-scenes img:not(:nth-child(2)) { display: none; }
   .studio-title > div:first-child { padding-block: 12px; }
   .studio .show-heading { display: flex; flex-direction: column-reverse; }
   .show-heading > .desk-cover { width: 100%; height: 170px; }
@@ -265,7 +254,6 @@ button:not(:disabled):active { filter: brightness(0.92); }
 .guide-heading h1 { font-size: 2.625rem; font-family: var(--serif); margin: 0 0 16px; }
 .guide-heading p { line-height: 1.9; }
 .guide-heading .guide-intro { color: var(--muted); margin-top: 20px; max-width: 44ch; }
-.guide-heading > img { width: 220px; height: 240px; object-fit: cover; object-position: 50% 55%; }
 .guide-preparation { padding-block: 28px; border-bottom: 1px solid var(--line); max-width: 80ch; }
 .guide-preparation h2, .guide-exception h2 { font: 600 1.25rem/1.5 'Microsoft YaHei', sans-serif; margin: 0 0 12px; }
 .guide-preparation p, .guide-exception p { line-height: 1.9; margin-block: 12px; }
@@ -290,7 +278,6 @@ button:not(:disabled):active { filter: brightness(0.92); }
   .compact-exhibitions .status { grid-column: 2; justify-self: start; margin-left: 0; }
   .guide-heading { grid-template-columns: 1fr; gap: 24px; }
   .guide-heading h1 { font-size: 2rem; }
-  .guide-heading > img { width: 100%; height: 170px; object-position: 50% 45%; }
   .guide-steps li { grid-template-columns: 32px minmax(0,1fr); gap: 14px; }
   .guide-step-number { width: 30px; height: 34px; }
   .artwork-viewer { padding: 16px; }

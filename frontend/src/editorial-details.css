@@ -1,0 +1,156 @@
+.guide-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 43%);
+  gap: clamp(20px, 4vw, 56px);
+  padding: clamp(20px, 3vw, 38px);
+  background: linear-gradient(107deg, #f2eadc 14%, #f7f5ef 71%);
+  border: 1px solid #ddd0bd;
+  border-radius: 14px 14px 4px 4px;
+}
+.guide-plates {
+  position: relative;
+  isolation: isolate;
+  height: clamp(184px, 21vw, 232px);
+  margin-inline: auto;
+  width: min(100%, 380px);
+}
+.guide-plates::before {
+  content: '';
+  position: absolute;
+  inset: 22% 8% 7% 5%;
+  border: 1px dashed #a6876a;
+  border-radius: 50%;
+  rotate: -14deg;
+  opacity: .55;
+}
+.guide-plates img {
+  position: absolute;
+  object-fit: cover;
+  border: 5px solid var(--surface);
+  outline: 1px solid #baad99;
+  box-shadow: 2px 6px 12px #3f30291f;
+}
+.guide-plate-binding { width: 41%; height: 90%; left: 11%; top: 3%; object-position: 46% 60%; rotate: -10deg; }
+.guide-plate-birds { width: 61%; height: 87%; right: 5%; top: 9%; object-position: 62% 50%; rotate: 6deg; }
+
+.guide-preparation, .guide-exception {
+  max-width: none;
+  margin-block: 24px 12px;
+  padding: 22px clamp(18px, 3.2vw, 34px);
+  border: 1px solid #d3d8c9;
+  border-inline-start: 3px solid #708268;
+  border-radius: 0 10px 10px 0;
+  background: #ebeee3;
+}
+.guide-preparation p, .guide-exception p { max-width: 82ch; }
+.guide-exception { background: #f2e8de; border-color: #ddd0bd; border-inline-start-color: var(--accent); margin-block: 30px 22px; }
+.guide-steps { max-width: none; }
+.guide-steps li { position: relative; padding-inline: clamp(3px, 2vw, 24px); }
+.guide-steps li::before {
+  content: '';
+  position: absolute;
+  inset-block: 68px -30px;
+  inset-inline-start: calc(clamp(3px, 2vw, 24px) + 20px);
+  border-inline-start: 1px dashed #b0b69e;
+}
+.guide-steps li:last-child::before { content: none; }
+.guide-steps li:nth-child(even) { background: #efede4; }
+.guide-step-number {
+  position: relative;
+  border-radius: 50%;
+  background: #f4eddd;
+  border-color: #bab196;
+  color: #634938;
+}
+.guide-steps li > div { max-width: 84ch; }
+
+.studio-title {
+  padding-inline-start: clamp(16px, 2.7vw, 34px);
+  background: linear-gradient(95deg, #e8eddf 28%, #f0ede0 78%);
+  border-radius: 12px 12px 0 0;
+}
+.studio-scenes {
+  position: relative;
+  width: min(51%, 530px);
+  height: 148px;
+  overflow: hidden;
+}
+.studio-scenes img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+}
+.studio-scenes img:first-child {
+  width: 90%;
+  object-position: 52% 66%;
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 78%, transparent);
+}
+.studio-scenes img:last-child {
+  right: 6%;
+  top: -10%;
+  width: 27%;
+  height: 125%;
+  object-position: 58% 60%;
+  border: 4px solid #f5efe2;
+  box-shadow: 1px 2px 10px #473d3226;
+  rotate: 8deg;
+}
+
+.workspace-heading {
+  position: relative;
+  isolation: isolate;
+  padding: 18px clamp(14px, 2.1vw, 26px);
+  border: 1px solid #ded4c2;
+  border-radius: 10px;
+  background: #efe9dc;
+}
+.workspace-heading-overview { border-color: #d2d9c7; background: #e8eddf; }
+.workspace-heading::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 14% 0 37%;
+  background: url('/art/editorial/plum-and-bamboo.webp') 65% 54% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 45%, #000 63%, transparent);
+  mix-blend-mode: multiply;
+  opacity: .3;
+  pointer-events: none;
+}
+.workspace-actions .illustrated-action { border-radius: 10px; }
+.workspace-actions .illustrated-action img { border-radius: 9px 0 0 9px; }
+.workspace-actions .illustrated-action:nth-child(2) { background: #f0e8d9; border-color: #d7cbb6; }
+.workspace-actions .illustrated-action:nth-child(2):hover { background: #eae0cf; border-color: #aa9270; }
+
+.loan-exhibition {
+  position: relative;
+  isolation: isolate;
+  padding-inline-end: clamp(20px, 18%, 152px);
+  border-radius: 6px;
+}
+.loan-exhibition::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 46%;
+  border-radius: inherit;
+  background: url('/art/editorial/plum-and-bamboo.webp') 70% 59% / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 84%);
+  mix-blend-mode: multiply;
+  opacity: .45;
+  pointer-events: none;
+}
+.loan-exhibition .loan-date-pair { border-top-style: dashed; }
+
+@media (max-width: 620px) {
+  .guide-heading { grid-template-columns: 1fr; gap: 14px; }
+  .guide-plates { height: 130px; width: min(100%, 250px); }
+  .guide-preparation, .guide-exception { padding-block: 15px; }
+  .guide-step-number { width: 32px; height: 32px; }
+  .guide-steps li::before { inset-inline-start: calc(clamp(3px, 2vw, 24px) + 16px); inset-block-start: 60px; }
+  .studio-scenes { width: 43%; height: 112px; }
+  .studio-scenes img:first-child { width: 100%; mask-image: linear-gradient(90deg, transparent, #000 55%); }
+  .studio-scenes img:last-child { display: none; }
+  .workspace-heading::before { inset-inline: 30% 0; opacity: .16; }
+  .loan-exhibition { padding-inline-end: 16px; }
+  .loan-exhibition::before { opacity: .23; }
+}

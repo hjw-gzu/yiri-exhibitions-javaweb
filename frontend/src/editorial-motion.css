@@ -28,7 +28,7 @@ input, textarea { caret-color: var(--accent); }
 .exhibition-folio .floating-caption { width: 100%; margin: 20px 0 0; padding: 14px 56px 20px 0; min-height: 100px; border: 0; border-bottom: 1px solid var(--line); }
 .exhibition-folio .floating-caption h2 { font-size: clamp(21px,1.8vw,27px); font-weight: 400; line-height: 1.5; margin: 0 0 7px; text-wrap: balance; }
 .exhibition-folio .circle-link { top: 18px; right: 0; width: 42px; height: 42px; }
-.circle-link svg, .folio-arrows svg, .card-open svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.circle-link svg, .folio-arrows svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.3; }
 .folio-controls { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
 .folio-thumbnails { display: flex; gap: 7px; flex: 1; min-width: 0; overflow: auto; padding-block: 4px; scrollbar-width: thin; scrollbar-color: #bac3ac transparent; }
 .folio-thumbnails button { flex: 0 0 50px; height: 46px; padding: 3px; border: 1px solid transparent; background: transparent; opacity: .6; transition: opacity 160ms ease, border-color 160ms ease; }
@@ -51,7 +51,6 @@ input, textarea { caret-color: var(--accent); }
 .exhibition-card:hover .exhibition-image img { transform: scale(1.045); }
 .exhibition-card h3 { line-height: 1.55; text-wrap: balance; transition: color 160ms ease; }
 .exhibition-card:hover h3 { color: var(--accent); }
-.card-open { display: grid; place-items: center; transition: color 160ms ease, background-color 160ms ease; }
 .catalogue-enter-active { transition: opacity 180ms ease, transform 220ms var(--ease-paper); }
 .catalogue-enter-from { opacity: .6; transform: translateY(5px); }
 .catalogue-move { transition: transform 220ms var(--ease-paper); }
@@ -154,12 +153,6 @@ input, textarea { caret-color: var(--accent); }
 
 /* The catalogue reads as an exhibition spread, with one lead image. Search
    results retain their compact, predictable grid. */
-.catalogue-curated { gap: 46px 30px; }
-.catalogue-curated .exhibition-card:first-child { display: flex; flex-direction: column; grid-column: span 2; grid-row: span 2; }
-.catalogue-curated .exhibition-card:first-child .exhibition-image { height: auto; min-height: 360px; flex: 1; }
-.catalogue-curated .exhibition-card:first-child h3 { font-size: clamp(28px,2.5vw,38px); margin-block: 2px 8px; }
-.catalogue-curated .exhibition-card:first-child .card-overline { margin-top: 22px; }
-.catalogue-curated .exhibition-card:first-child .card-bottom { margin-top: 22px; }
 .exhibition-card[aria-busy=true], .folio-page[aria-busy=true], .circle-link[aria-busy=true] { cursor: progress; }
 .detail-title h1 { scroll-margin-top: 128px; }
 .detail-page:focus, .detail-title h1:focus { outline: none; }
@@ -174,18 +167,6 @@ input, textarea { caret-color: var(--accent); }
 ::view-transition-new(root) { animation: cover-in 240ms ease both; }
 @keyframes cover-out { to { opacity: 0; } }
 @keyframes cover-in { from { opacity: 0; } }
-@media (min-width: 621px) and (max-width: 900px) {
-  .catalogue-curated .exhibition-card:first-child { grid-row: auto; }
-  .catalogue-curated .exhibition-card:first-child .exhibition-image { height: 410px; flex: none; }
-  .catalogue-curated .exhibition-card:last-child { grid-column: span 2; }
-  .catalogue-curated .exhibition-card:last-child .exhibition-image { height: 340px; }
-}
-@media (max-width: 620px) {
-  .catalogue-curated { gap: 38px; }
-  .catalogue-curated .exhibition-card:first-child { grid-column: auto; grid-row: auto; }
-  .catalogue-curated .exhibition-card:first-child .exhibition-image { min-height: 0; height: 350px; flex: none; }
-  .catalogue-curated .exhibition-card:first-child h3 { font-size: 28px; }
-}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(exhibition-cover), ::view-transition-old(exhibition-cover), ::view-transition-new(exhibition-cover),
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }

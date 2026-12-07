@@ -17,6 +17,8 @@ import './style.css';
 import './refinement.css';
 import './editorial-motion.css';
 import './promenade-motion.css';
+import './browse-and-desk.css';
+import './editorial-details.css';
 import { installMotion } from './motion';
 
 export const router = createRouter({
