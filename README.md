@@ -16,7 +16,7 @@
 - [144 页教师模板报告（Word）](课程设计报告.docx)、[报告 PDF](课程设计报告.pdf)、[报告随附的 AI 使用说明](docs/ai-usage-statement.md)。
 - [25 页动态演示 PPT](项目演示.pptx)、[4 分 30 秒实际操作视频](运行演示.mp4)。
 - [逾期归还和交接核验](docs/release-record-20261120.md) · [接口导出](docs/api-doc/openapi-current.json) · [数据库设计与 ER 图](docs/database-design.md)
-- 交付包附当前 Git bundle 和 SHA-256 清单。[核对交付版本](最终验收指南.md)。[公开源码基线](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)
+- 交付包附 SHA-256 清单；Git 历史与本人署名提交见公开仓库标签 `v1.2.4-final-20261213`。[核对交付版本](最终验收指南.md)。[公开源码](https://github.com/hjw-gzu/yiri-exhibitions-javaweb)
 
 ## 技术与数据
 
