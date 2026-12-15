@@ -1,0 +1,607 @@
+{
+  "recordedAt": "2026-12-15T13:45:35+08:00",
+  "jarSha256": "2daf7425e1971e963e2c0b2d907c8795e2f16e4f5e771e398770a9a7aaead659",
+  "scope": "本机独立示例库，前端与 JAR 沿用课程提交版本。编号仅在本轮有效。",
+  "advanced": {
+    "role": {
+      "id": "11",
+      "targetUserId": "13",
+      "actorId": "4",
+      "actorName": "演示管理员",
+      "beforeRole": "PROVIDER",
+      "beforeEnabled": true,
+      "afterRole": "STAFF",
+      "afterEnabled": true,
+      "reason": "负责周末书店展的清点与安装",
+      "occurredAt": "2026-12-15T13:41:07.48"
+    },
+    "venue": {
+      "id": "61005",
+      "name": "云岸书房",
+      "city": "贵阳",
+      "address": "河畔路一楼",
+      "description": "",
+      "planWidthMm": 8000,
+      "planHeightMm": 6000,
+      "enabled": true,
+      "version": 0
+    },
+    "slot": {
+      "id": "61021",
+      "venueId": "61005",
+      "code": "W01",
+      "name": "窗边展墙",
+      "xMm": 1200,
+      "yMm": 800,
+      "maxWidthMm": 1000,
+      "maxHeightMm": 900,
+      "displayMethod": "WALL",
+      "enabled": true,
+      "version": 0
+    },
+    "AI": {
+      "note": "本机 Qwen2.5-0.5B-Instruct 实时推理。通过回环 HTTPS 适配器提取已批准作品的文字资料、约束输出 JSON 结构与引用编号。标题、正文和理由由模型现场生成，Java 将单件展签题名固定为馆藏题名。没有调用付费服务。客户端、JAR 和 MySQL 实际写入，已重新读取校对后的采用稿。",
+      "upstream": [
+        {
+          "kind": "PLAN",
+          "at": "2026-12-15T13:38:44.381841+08:00",
+          "model": "Qwen2.5-0.5B-Instruct",
+          "prompt": "写一段书店小展的开场白，谈谈五束瓶花与我们的日常。注明展出的是复制件。",
+          "generatedBodySha256": "3baf5bdef30efd147bf43d7e99da7bfdcc54999fb0efa7ce7e3a619b43eec2b9",
+          "sourceIdsInThisRun": [
+            "61021",
+            "61022",
+            "61023",
+            "61024",
+            "61025"
+          ],
+          "draftId": "1",
+          "accepted": true,
+          "usage": {
+            "completion_tokens": 200,
+            "prompt_tokens": 706,
+            "total_tokens": 906,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "originalTitle": "瓶中花束：五束瓶花与我们的日常",
+          "titleAfterServerValidation": "瓶中花束：五束瓶花与我们的日常",
+          "review": "删除未经证实的展览地点与措辞，按馆藏档案校正。"
+        },
+        {
+          "kind": "LABEL",
+          "at": "2026-12-15T13:39:31.846714+08:00",
+          "model": "Qwen2.5-0.5B-Instruct",
+          "prompt": "为雷东的《花瓶中的鲜花》撰写一段简短展签，保留作者和馆藏出处。",
+          "generatedBodySha256": "2a70b69fe4ef8e45c4be7a82de3010a563dc41fb7975ab85a3a2d35886328713",
+          "sourceIdsInThisRun": [
+            "61021"
+          ],
+          "draftId": "2",
+          "accepted": true,
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 373,
+            "total_tokens": 483,
+            "prompt_tokens_details": {
+              "cached_tokens": 154
+            }
+          },
+          "originalTitle": "雷东的《花瓶中的鲜花》",
+          "titleAfterServerValidation": "花瓶中的鲜花",
+          "review": "删除未经证实的展览地点与措辞，按馆藏档案校正。"
+        }
+      ],
+      "showId": "61005",
+      "title": "花与器 · 书店里的瓶花小景",
+      "introduction": "周末，来书店看一桌花。五件馆藏复制展件，带你从十七世纪走到二十世纪初。",
+      "displayLabel": {
+        "id": "39",
+        "loanId": "61021",
+        "slotId": "61001",
+        "labelText": "奥迪隆·雷东《花瓶中的鲜花》，约1905年，油画。原作藏于克利夫兰艺术博物馆，馆藏号1935.233。本展使用馆藏图像制作的复制件。"
+      },
+      "layoutVersion": [
+        1,
+        2
+      ],
+      "otherLabelsKept": 4
+    },
+    "roleHistoryVerified": true,
+    "confirmedLabelInPlan": true,
+    "historyRows": 1
+  },
+  "backend": {
+    "http": [
+      {
+        "name": "/auth/me",
+        "method": "GET",
+        "path": "/auth/me",
+        "http": 401,
+        "code": "AUTH_REQUIRED",
+        "passed": true
+      },
+      {
+        "name": "/venues",
+        "method": "POST",
+        "path": "/venues",
+        "http": 403,
+        "code": "FORBIDDEN",
+        "passed": true
+      },
+      {
+        "name": "/loans/8",
+        "method": "GET",
+        "path": "/loans/8",
+        "http": 200,
+        "code": "OK",
+        "passed": true
+      },
+      {
+        "name": "/loans/8",
+        "method": "GET",
+        "path": "/loans/8",
+        "http": 404,
+        "code": "NOT_FOUND",
+        "passed": true
+      }
+    ],
+    "roles": [
+      "未登录",
+      "作品提供者",
+      "物主",
+      "另一位提供者"
+    ],
+    "concurrency": {
+      "shows": [
+        "61006",
+        "61007"
+      ],
+      "loans": [
+        "61026",
+        "61027",
+        "61028"
+      ],
+      "slot": "61022",
+      "competition": [
+        {
+          "http": 200,
+          "code": "OK"
+        },
+        {
+          "http": 409,
+          "code": "RESOURCE_CONFLICT"
+        }
+      ],
+      "layouts": [
+        1,
+        0
+      ]
+    },
+    "preparation": [
+      {
+        "name": "未填申请备注时仍有提交人、操作时间与业务说明",
+        "actual": 3,
+        "expected": 3,
+        "passed": true
+      },
+      {
+        "name": "不同展览同时占同一展位",
+        "actual": [
+          200,
+          409
+        ],
+        "expected": [
+          200,
+          409
+        ],
+        "passed": true
+      },
+      {
+        "name": "失败方方案未部分保存",
+        "actual": [
+          0,
+          1
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "passed": true
+      },
+      {
+        "name": "布局第二项冲突，旧分配、展签与版本全部恢复",
+        "actual": {
+          "layoutVersion": 2,
+          "items": [
+            {
+              "id": "41",
+              "loanId": "61026",
+              "slotId": "61023",
+              "labelText": "折页练习 / 铅笔与纸"
+            },
+            {
+              "id": "42",
+              "loanId": "61027",
+              "slotId": "61024",
+              "labelText": "折页练习 / 铅笔与纸"
+            }
+          ],
+          "venue": {
+            "id": "61006",
+            "name": "折页展厅",
+            "city": "杭州",
+            "address": "季风巷",
+            "description": "",
+            "planWidthMm": 9000,
+            "planHeightMm": 6000,
+            "enabled": true,
+            "version": 0
+          },
+          "objects": [
+            {
+              "loanId": "61026",
+              "orderNo": "LN-c323441995d14203bcfcfe09abb1fa10",
+              "title": "折页练习",
+              "code": "TX10414e1b1d0",
+              "status": "APPROVED",
+              "conditionStatus": "NORMAL",
+              "widthMm": 250,
+              "heightMm": 330,
+              "displayMethod": "WALL",
+              "installed": false,
+              "inCustody": false,
+              "assigned": true,
+              "fitted": true,
+              "labeled": true,
+              "exhibitBooked": true,
+              "slotBooked": true,
+              "incidentOpen": false
+            },
+            {
+              "loanId": "61027",
+              "orderNo": "LN-e08867e2423b4084abbd6db3ed591260",
+              "title": "折页练习",
+              "code": "TX10414e1b1d1",
+              "status": "APPROVED",
+              "conditionStatus": "NORMAL",
+              "widthMm": 250,
+              "heightMm": 330,
+              "displayMethod": "WALL",
+              "installed": false,
+              "inCustody": false,
+              "assigned": true,
+              "fitted": true,
+              "labeled": true,
+              "exhibitBooked": true,
+              "slotBooked": true,
+              "incidentOpen": false
+            }
+          ],
+          "history": [
+            {
+              "id": "40",
+              "title": "折页练习",
+              "slotCode": "S0",
+              "labelText": "折页练习 / 铅笔与纸",
+              "planVersion": 1,
+              "assignedAt": "2026-12-15T13:44:04.19",
+              "releasedAt": "2026-12-15T13:44:11.248",
+              "releaseReason": "策展方案调整"
+            }
+          ]
+        },
+        "expected": {
+          "layoutVersion": 2,
+          "items": [
+            {
+              "id": "41",
+              "loanId": "61026",
+              "slotId": "61023",
+              "labelText": "折页练习 / 铅笔与纸"
+            },
+            {
+              "id": "42",
+              "loanId": "61027",
+              "slotId": "61024",
+              "labelText": "折页练习 / 铅笔与纸"
+            }
+          ],
+          "venue": {
+            "id": "61006",
+            "name": "折页展厅",
+            "city": "杭州",
+            "address": "季风巷",
+            "description": "",
+            "planWidthMm": 9000,
+            "planHeightMm": 6000,
+            "enabled": true,
+            "version": 0
+          },
+          "objects": [
+            {
+              "loanId": "61026",
+              "orderNo": "LN-c323441995d14203bcfcfe09abb1fa10",
+              "title": "折页练习",
+              "code": "TX10414e1b1d0",
+              "status": "APPROVED",
+              "conditionStatus": "NORMAL",
+              "widthMm": 250,
+              "heightMm": 330,
+              "displayMethod": "WALL",
+              "installed": false,
+              "inCustody": false,
+              "assigned": true,
+              "fitted": true,
+              "labeled": true,
+              "exhibitBooked": true,
+              "slotBooked": true,
+              "incidentOpen": false
+            },
+            {
+              "loanId": "61027",
+              "orderNo": "LN-e08867e2423b4084abbd6db3ed591260",
+              "title": "折页练习",
+              "code": "TX10414e1b1d1",
+              "status": "APPROVED",
+              "conditionStatus": "NORMAL",
+              "widthMm": 250,
+              "heightMm": 330,
+              "displayMethod": "WALL",
+              "installed": false,
+              "inCustody": false,
+              "assigned": true,
+              "fitted": true,
+              "labeled": true,
+              "exhibitBooked": true,
+              "slotBooked": true,
+              "incidentOpen": false
+            }
+          ],
+          "history": [
+            {
+              "id": "40",
+              "title": "折页练习",
+              "slotCode": "S0",
+              "labelText": "折页练习 / 铅笔与纸",
+              "planVersion": 1,
+              "assignedAt": "2026-12-15T13:44:04.19",
+              "releasedAt": "2026-12-15T13:44:11.248",
+              "releaseReason": "策展方案调整"
+            }
+          ]
+        },
+        "passed": true
+      }
+    ],
+    "queries": {
+      "exhibition": "SELECT id, status, version FROM exhibition WHERE id = 61006",
+      "loans": "SELECT id, status, version FROM loan_order WHERE exhibition_id = 61006 ORDER BY id",
+      "logcount": "SELECT COUNT(*) FROM state_change_log WHERE loan_id IN (61026,61027) AND to_status = 'ON_DISPLAY'"
+    },
+    "opening": {
+      "fault": "在独立数据库中仅针对测试借展单 61027 开展时的状态日志模拟插入失败。检查数据库后撤除故障并重试。",
+      "before": {
+        "show": [
+          "61006",
+          "READY",
+          "3"
+        ],
+        "loans": [
+          [
+            "61026",
+            "INSTALLED",
+            "3"
+          ],
+          [
+            "61027",
+            "INSTALLED",
+            "3"
+          ]
+        ],
+        "logs": 0
+      },
+      "reject-result": {
+        "date": "2026-12-15T05:44:27.500Z",
+        "method": "POST",
+        "action": "START",
+        "path": "/api/exhibitions/61006/transitions",
+        "http": 500,
+        "code": "SYSTEM_ERROR",
+        "message": "服务暂不可用，请稍后重试"
+      },
+      "rolled-back": {
+        "show": [
+          "61006",
+          "READY",
+          "3"
+        ],
+        "loans": [
+          [
+            "61026",
+            "INSTALLED",
+            "3"
+          ],
+          [
+            "61027",
+            "INSTALLED",
+            "3"
+          ]
+        ],
+        "logs": 0
+      },
+      "success-result": {
+        "date": "2026-12-15T05:44:53.641Z",
+        "method": "POST",
+        "action": "START",
+        "path": "/api/exhibitions/61006/transitions",
+        "http": 200,
+        "code": "OK",
+        "message": "操作成功"
+      },
+      "after": {
+        "show": [
+          "61006",
+          "ON_DISPLAY",
+          "4"
+        ],
+        "loans": [
+          [
+            "61026",
+            "ON_DISPLAY",
+            "4"
+          ],
+          [
+            "61027",
+            "ON_DISPLAY",
+            "4"
+          ]
+        ],
+        "logs": 2
+      }
+    },
+    "interactiveChecks": [
+      {
+        "t": "2026-12-15T13:43:55.805+08:00",
+        "step": "acl",
+        "result": [
+          {
+            "name": "/auth/me",
+            "method": "GET",
+            "path": "/auth/me",
+            "http": 401,
+            "code": "AUTH_REQUIRED",
+            "passed": true
+          },
+          {
+            "name": "/venues",
+            "method": "POST",
+            "path": "/venues",
+            "http": 403,
+            "code": "FORBIDDEN",
+            "passed": true
+          },
+          {
+            "name": "/loans/8",
+            "method": "GET",
+            "path": "/loans/8",
+            "http": 200,
+            "code": "OK",
+            "passed": true
+          },
+          {
+            "name": "/loans/8",
+            "method": "GET",
+            "path": "/loans/8",
+            "http": 404,
+            "code": "NOT_FOUND",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "t": "2026-12-15T13:44:04.659+08:00",
+        "step": "race",
+        "result": {
+          "shows": [
+            "61006",
+            "61007"
+          ],
+          "loans": [
+            "61026",
+            "61027",
+            "61028"
+          ],
+          "slot": "61022",
+          "competition": [
+            {
+              "http": 200,
+              "code": "OK"
+            },
+            {
+              "http": 409,
+              "code": "RESOURCE_CONFLICT"
+            }
+          ],
+          "layouts": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "t": "2026-12-15T13:44:16.137+08:00",
+        "step": "before",
+        "result": {
+          "show": [
+            "61006",
+            "READY",
+            "3"
+          ],
+          "loans": [
+            [
+              "61026",
+              "INSTALLED",
+              "3"
+            ],
+            [
+              "61027",
+              "INSTALLED",
+              "3"
+            ]
+          ],
+          "logs": 0
+        }
+      },
+      {
+        "t": "2026-12-15T13:44:42.187+08:00",
+        "step": "rollback",
+        "result": {
+          "show": [
+            "61006",
+            "READY",
+            "3"
+          ],
+          "loans": [
+            [
+              "61026",
+              "INSTALLED",
+              "3"
+            ],
+            [
+              "61027",
+              "INSTALLED",
+              "3"
+            ]
+          ],
+          "logs": 0
+        }
+      },
+      {
+        "t": "2026-12-15T13:45:03.594+08:00",
+        "step": "after",
+        "result": {
+          "show": [
+            "61006",
+            "ON_DISPLAY",
+            "4"
+          ],
+          "loans": [
+            [
+              "61026",
+              "ON_DISPLAY",
+              "4"
+            ],
+            [
+              "61027",
+              "ON_DISPLAY",
+              "4"
+            ]
+          ],
+          "logs": 2
+        }
+      }
+    ]
+  }
+}

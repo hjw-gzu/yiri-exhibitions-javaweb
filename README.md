@@ -4,6 +4,8 @@
 
 ## 2026 年 12 月 15 日源码版
 
+本版策展助理显示后端实际配置的模型。新增了两组[真实操作与数据库复查记录](docs/api-test/20261215/补充演示复核.md)。课程包中的主片沿用此前录制的业务流程。
+
 本次更新范围为源码、接口文档、回归测试与运行说明。仓库原有课程附件保留历史版本。最新视频、报告、演示文稿和 AI 说明随个人课程压缩包单独交付。技术复现请使用本页与本次复测目录。
 
 [接口契约](docs/api-doc/openapi-current.json) · [删除约束](docs/api-doc/api-design.md) · [本次自动化检查与 Postman 集合](docs/api-test/20261215/README.md) · [建库](database/schema.sql) · [初始数据](database/data.sql)

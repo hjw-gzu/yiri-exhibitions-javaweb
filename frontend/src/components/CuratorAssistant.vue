@@ -17,6 +17,11 @@ const dialog = ref(null), launcher = ref(null), opened = ref(false);
 const busy = ref(false), loading = ref(false), adopting = ref(false), error = ref(''), notice = ref('');
 const service = ref(null), context = ref(null), history = ref(null), draft = ref(null);
 const exhibitionId = ref(''), kind = ref('PLAN'), chosen = ref([]), instruction = ref('');
+// 运行配置可以指向不同模型，调用前明确显示实际提供者。
+const modelName = computed(() => {
+  const model = service.value?.model?.trim();
+  return model === 'deepseek-v4-pro' ? 'DeepSeek V4 Pro' : model || '已配置的模型服务';
+});
 const title = ref(''), body = ref(''), section = ref('compose'), moving = ref(true);
 const dollView = ref(null);
 const curator = computed(() => auth.user?.role === 'CURATOR');
@@ -174,8 +179,8 @@ onBeforeUnmount(() => controller?.abort());
         <RouterLink to="/guide" @click="close">先看看策展指南</RouterLink>
       </div>
       <template v-else>
-        <p class="assistant-connection" v-if="service && !service.configured">小一的工作台已准备好，等待连接 DeepSeek。配置完成后即可生成文案。</p>
-        <p class="assistant-model" v-else-if="service">DeepSeek V4 Pro · 每人最近 24 小时最多 {{ service.dailyLimit }} 次</p>
+        <p class="assistant-connection" v-if="service && !service.configured">小一的工作台已准备好，等待连接模型服务。配置完成后即可生成文案。</p>
+        <p class="assistant-model" v-else-if="service">{{ modelName }} · 每人最近 24 小时最多 {{ service.dailyLimit }} 次</p>
         <fieldset class="assistant-selection" :disabled="busyAny">
           <RemoteSelect v-model="exhibitionId" path="/exhibitions" label="要筹备的展览" />
         </fieldset>
@@ -199,7 +204,7 @@ onBeforeUnmount(() => controller?.abort());
               </div>
               <label class="assistant-field">说说你的策展想法<textarea v-model="instruction" required maxlength="1000" rows="4" placeholder="例如：面向第一次看展的邻里，以窗外风景为线索，写得温柔、易读，适合周末慢慢逛。" /></label>
             </fieldset>
-            <p class="assistant-hint">生成时会将所选作品文字资料、展览信息与这段想法发送给 DeepSeek。生成文案需你核对后采用。</p>
+            <p class="assistant-hint">生成时会将所选作品文字资料、展览信息与这段想法发送给 {{ modelName }}。生成文案需你核对后采用。</p>
             <button class="btn" :disabled="!service?.configured || !chosen.length || !instruction.trim() || busyAny">{{ busy ? '小一正在准备…' : '请小一起草' }}</button>
             <p v-if="busy" class="assistant-progress" role="status">正在整理资料与文案。你可以收起面板，稍后在这里查看结果。</p>
           </form>
