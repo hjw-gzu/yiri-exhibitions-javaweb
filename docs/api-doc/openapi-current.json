@@ -2267,6 +2267,53 @@
           }
         ]
       },
+      "delete": {
+        "tags": [
+          "studio-controller"
+        ],
+        "summary": "删除本人的未关联作品",
+        "description": "必须提供当前版本。关联实物或附件时保留作品并返回 409。",
+        "operationId": "deleteArt",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          },
+          {
+            "name": "expectedVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
       "patch": {
         "tags": [
           "studio-controller"
@@ -5660,6 +5707,18 @@
           "data": {
             "$ref": "#/components/schemas/PageArt"
           }
+        }
+      },
+      "ResultVoid": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {}
         }
       }
     },

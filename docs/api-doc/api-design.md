@@ -1,10 +1,25 @@
 # 一日策展接口设计
 
-当前版本按 HTTP 方法和路径共计 65 项操作，包括 59 项核心业务及 6 项策展助手操作。下文 A01—A58 对应第二周交付，账号调整历史及助手操作见本页末尾。注册成功返回 201，健康探针在数据库可用时返回 200、不可用时返回 503。[当前 OpenAPI](openapi-current.json) · [早期接口导出](openapi-1.0.0.json) · [注册与探针实测](../api-test/final/submission-audit.json)
+当前版本按 HTTP 方法和路径共计 66 项操作，包括 60 项核心业务及 6 项策展助手操作。下文 A01—A58 对应第二周交付，账号调整历史及助手操作见本页末尾。注册成功返回 201，健康探针在数据库可用时返回 200、不可用时返回 503。[当前 OpenAPI](openapi-current.json) · [早期接口导出](openapi-1.0.0.json) · [注册与探针实测](../api-test/final/submission-audit.json)
 
 依据：`../requirements.md`、`../database-design.md`、`../course-requirements-checklist.md`。表名与约束以数据库设计和 `database/schema.sql` 为准；接口使用驼峰 DTO/VO，不直接返回 Entity。
 
 第一周导出与验证分开归档：接口集合 `../api-test/week1.postman_collection.json`，实测报告 `../api-test/week1-api-test-result.md`，Newman 原始结果 `../api-test/week1-newman-result.json`；执行结论只以已生成的报告内容为准。
+
+## 作品登记与删除
+
+在作品提供者的“我的作品”页面，新建调用 POST /api/artworks，列表用 GET /api/artworks?keyword=水岸&enabled=true&page=1&pageSize=10，详情和编辑分别使用 GET 与 PATCH /api/artworks/{id}。编辑后以响应中的 version 作为下次写入的 expectedVersion。
+
+新增 DELETE /api/artworks/{id}?expectedVersion=1。路径编号须为正，版本号为非负整数，均为必填项。请求携带提供者的 Bearer 令牌，无请求体。服务在事务中锁定作品行并核对物主，删除语句按编号、物主、版本匹配，同时排除有实物或图片的作品。保留既有实物、附件和借展历史。已关联作品可在没有有效借展时选择停用。
+
+| 状态 | 结果 |
+|---|---|
+| 200 | 删除一行，返回 {"code":"OK","message":"操作成功","data":null} |
+| 400 / 401 | 缺少合法版本号或未登录 |
+| 403 / 404 | 角色无权操作，或作品不存在、属于其他物主 |
+| 409 | VERSION_CONFLICT 表示版本过期，BUSINESS_GUARD_FAILED 表示作品已存在关联 |
+
+[本轮请求集合与结果](../api-test/20261215/README.md)
 
 ## 1. 公共契约
 
@@ -294,4 +309,4 @@ A29 返回展览和权限内成员 ID；A38 保留原字段并增加 handovers�
 
 ## 小一策展助理（2026-11-09）
 
-新增 6 个 JWT/CURATOR 接口，完整契约与错误码见[策展助理设计](../curator-assistant.md)。当前 OpenAPI 导出为 65 个操作。请求样例见 `../api-test/assistant.postman_collection.json`。
+新增 6 个 JWT/CURATOR 接口，完整契约与错误码见[策展助理设计](../curator-assistant.md)。当前 OpenAPI 导出为 66 个操作。请求样例见 `../api-test/assistant.postman_collection.json`。

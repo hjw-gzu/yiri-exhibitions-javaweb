@@ -2,7 +2,7 @@
 
 > 最终交付请先阅读 [项目入口](../README.md) 和 [验收记录](../docs/final-acceptance.md)。下方保留工程技术说明及阶段实现记录。
 
-正式工程实现 58 项 REST 操作，字段以 [实际 OpenAPI](../docs/api-doc/openapi-week2.json) 为准。业务写入规则与回滚验证见 [第二周验收](../docs/week2-completion-record.md)。以下保留第一周基础接口索引供回归阅读。
+本版提供 66 项 REST 操作，字段以 [实际 OpenAPI](../docs/api-doc/openapi-current.json) 为准。业务写入规则与回滚验证见 [第二周验收](../docs/week2-completion-record.md)。以下保留第一周基础接口索引供回归阅读。
 
 ## 环境与构建
 

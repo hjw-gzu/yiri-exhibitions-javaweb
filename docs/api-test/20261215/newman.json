@@ -1,0 +1,91 @@
+{
+  "runner": "Newman 6.2.3",
+  "requests": [
+    {
+      "name": "空登录的字段错误",
+      "http": 400,
+      "checks": 3
+    },
+    {
+      "name": "物主登录",
+      "http": 200,
+      "checks": 2
+    },
+    {
+      "name": "另一位提供者登录",
+      "http": 200,
+      "checks": 2
+    },
+    {
+      "name": "现场人员登录",
+      "http": 200,
+      "checks": 2
+    },
+    {
+      "name": "物主读取单据",
+      "http": 200,
+      "checks": 2
+    },
+    {
+      "name": "同角色读取他人单据",
+      "http": 404,
+      "checks": 3
+    },
+    {
+      "name": "新增独立作品",
+      "http": 200,
+      "checks": 2
+    },
+    {
+      "name": "按标题查询",
+      "http": 200,
+      "checks": 3
+    },
+    {
+      "name": "未提交版本",
+      "http": 400,
+      "checks": 2
+    },
+    {
+      "name": "本人修改名称",
+      "http": 200,
+      "checks": 3
+    },
+    {
+      "name": "旧页面不能删新版",
+      "http": 409,
+      "checks": 2
+    },
+    {
+      "name": "不同角色无权删除",
+      "http": 403,
+      "checks": 2
+    },
+    {
+      "name": "同角色非物主",
+      "http": 404,
+      "checks": 2
+    },
+    {
+      "name": "本人删除未关联作品",
+      "http": 200,
+      "checks": 2
+    },
+    {
+      "name": "删除后回查",
+      "http": 404,
+      "checks": 2
+    },
+    {
+      "name": "重复删除",
+      "http": 404,
+      "checks": 2
+    }
+  ],
+  "assertions": {
+    "total": 36,
+    "pending": 0,
+    "failed": 0
+  },
+  "failures": []
+}

@@ -1,0 +1,284 @@
+{
+  "date": "2026-12-15",
+  "scope": "本机独立库，Vue 成品和交付 JAR，演示账号。编号由本轮生成。",
+  "workflow": {
+    "title": "河岸留影 · 城市纸本展",
+    "venue": "南岸书房 · LE6N",
+    "work": "桥边的慢车",
+    "piece": "NA-LE6N",
+    "events": [
+      {
+        "path": "/venues",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/venues/61005/slots",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/venues/61005/slots",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/venues/61005/slots",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/members",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/transitions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/artworks",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibits",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/decisions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/layout",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/receipts",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/installations",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/transitions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/transitions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/transitions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/incidents",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/incidents/14/records",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/incidents/14/records",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/incidents/14/reviews",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/removals",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/exhibitions/61005/transitions",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/return-handovers",
+        "http": 200,
+        "code": "OK"
+      },
+      {
+        "path": "/loans/61021/return-confirmations",
+        "http": 200,
+        "code": "OK"
+      }
+    ],
+    "states": [
+      {
+        "status": "SUBMITTED",
+        "text": "待确认"
+      },
+      {
+        "status": "APPROVED",
+        "text": "已批准"
+      },
+      {
+        "status": "RECEIVED",
+        "text": "已接收"
+      },
+      {
+        "status": "INSTALLED",
+        "text": "已布展"
+      },
+      {
+        "status": "ON_DISPLAY",
+        "text": "展出中"
+      },
+      {
+        "status": "EXCEPTION",
+        "text": "异常处理中"
+      },
+      {
+        "status": "RETURN_PENDING",
+        "text": "待归还"
+      },
+      {
+        "status": "RETURNED",
+        "text": "已归还"
+      }
+    ],
+    "show": "61005",
+    "loan": "61021",
+    "stale": {
+      "http": 409,
+      "code": "VERSION_CONFLICT",
+      "message": "记录已经更新，请刷新后再操作",
+      "diff": "草案与服务器方案\n\n当前保存版本 1。以下列出分配或展签有差异的实物。\n\n桥边的慢车：草案 A01「河岸习作」 / 服务器 B02「桥边的慢车 · 纸本」\n\n下载草稿副本\n载入最新方案并逐项重用修改\n放弃本地草案，载入服务器版本"
+    },
+    "incident": "14",
+    "foreignLabel": "你好，江禾。",
+    "denial": {
+      "http": 404,
+      "code": "NOT_FOUND",
+      "endpoint": "/api/loans/61021",
+      "message": "资源不存在或不可访问"
+    },
+    "ownerRead": 200,
+    "returnCount": "1",
+    "completed": true
+  },
+  "inventoryAndPagination": [
+    {
+      "path": "/api/artworks",
+      "http": 200,
+      "method": "POST",
+      "code": "OK",
+      "message": "操作成功",
+      "id": "61022",
+      "version": 0,
+      "title": "水岸初稿"
+    },
+    {
+      "path": "/api/artworks?page=1&pageSize=10&keyword=%E6%B0%B4%E5%B2%B8",
+      "http": 200,
+      "method": "GET",
+      "code": "OK",
+      "message": "操作成功",
+      "total": 1,
+      "records": [
+        "61022"
+      ]
+    },
+    {
+      "path": "/api/artworks/61022",
+      "http": 200,
+      "method": "PATCH",
+      "code": "OK",
+      "message": "操作成功",
+      "id": "61022",
+      "version": 1,
+      "title": "水岸晨光"
+    },
+    {
+      "path": "/api/artworks/61022?expectedVersion=1",
+      "http": 200,
+      "method": "DELETE",
+      "code": "OK",
+      "message": "操作成功"
+    },
+    {
+      "path": "/api/artworks?page=1&pageSize=10&keyword=%E6%A1%A5%E8%BE%B9%E7%9A%84%E6%85%A2%E8%BD%A6",
+      "http": 200,
+      "method": "GET",
+      "code": "OK",
+      "message": "操作成功",
+      "total": 1,
+      "records": [
+        "61021"
+      ]
+    },
+    {
+      "path": "/api/artworks/61021?expectedVersion=0",
+      "http": 409,
+      "method": "DELETE",
+      "code": "BUSINESS_GUARD_FAILED",
+      "message": "作品已关联实物或图片，不能删除。可在编辑中取消启用。"
+    },
+    {
+      "path": "/api/loans?page=1&pageSize=8&keyword=CMA&status=APPROVED",
+      "http": 200,
+      "method": "GET",
+      "code": "OK",
+      "message": "操作成功",
+      "total": 30,
+      "records": [
+        "61020",
+        "61019",
+        "61018",
+        "61017",
+        "61016",
+        "61015",
+        "61014",
+        "61013"
+      ]
+    },
+    {
+      "path": "/api/loans?page=2&pageSize=8&keyword=CMA&status=APPROVED",
+      "http": 200,
+      "method": "GET",
+      "code": "OK",
+      "message": "操作成功",
+      "total": 30,
+      "records": [
+        "61012",
+        "61011",
+        "61010",
+        "61009",
+        "61008",
+        "61007",
+        "61006",
+        "61005"
+      ]
+    }
+  ]
+}

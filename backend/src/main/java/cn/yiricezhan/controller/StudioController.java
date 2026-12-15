@@ -63,6 +63,15 @@ public class StudioController {
         return Result.ok(s.saveArt(id, d));
     }
 
+    @DeleteMapping("/artworks/{id}")
+    @Operation(summary = "删除本人的未关联作品", description = "必须提供当前版本。关联实物或附件时保留作品并返回 409。")
+    @Roles({PROVIDER})
+    public Result<Void> deleteArt(
+            @PathVariable @Positive long id, @RequestParam @PositiveOrZero int expectedVersion) {
+        s.deleteArt(id, expectedVersion);
+        return Result.ok(null);
+    }
+
     @GetMapping("/exhibits")
     @Operation(summary = "实物档案")
     public Result<Page<Piece>> pieces(

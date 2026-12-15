@@ -10,6 +10,14 @@ import java.util.List;
 
 @Mapper
 public interface StudioMapper {
+    @Delete("""
+            DELETE FROM artwork
+            WHERE id = #{id} AND owner_id = #{owner} AND version = #{version}
+              AND NOT EXISTS (SELECT 1 FROM exhibit WHERE artwork_id = #{id})
+              AND NOT EXISTS (SELECT 1 FROM attachment WHERE artwork_id = #{id})
+            """)
+    int deleteUnusedArt(@Param("id") long id, @Param("owner") long owner, @Param("version") int version);
+
     @Select("""
         SELECT MIN(f.id) FROM attachment f
         JOIN exhibition e ON e.id=f.exhibition_id JOIN venue v ON v.id=e.venue_id

@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-15T11:52:53+08:00",
+  "mysql": "8.0.45",
+  "java": "openjdk version \"21.0.13.0.2\" 2026-10-22 LTS",
+  "testedReleaseJarSha256": "2daf7425e1971e963e2c0b2d907c8795e2f16e4f5e771e398770a9a7aaead659",
+  "records": {
+    "devHealth": {
+      "path": "/api/health",
+      "status": 200,
+      "response": {
+        "code": "OK",
+        "message": "操作成功",
+        "data": {
+          "status": "UP"
+        }
+      }
+    },
+    "devDocs": {
+      "path": "/doc.html",
+      "status": 200,
+      "response": null
+    },
+    "missingIdentity": {
+      "path": "/api/loans",
+      "status": 401,
+      "response": {
+        "code": "AUTH_REQUIRED",
+        "message": "请先登录",
+        "data": null
+      }
+    },
+    "invalidInput": {
+      "path": "/api/public/exhibitions?page=0",
+      "status": 400,
+      "response": {
+        "code": "VALIDATION_ERROR",
+        "message": "分页或日期范围不合法",
+        "data": null
+      }
+    },
+    "prodHealth": {
+      "path": "/api/health",
+      "status": 200,
+      "response": {
+        "code": "OK",
+        "message": "操作成功",
+        "data": {
+          "status": "UP"
+        }
+      }
+    },
+    "prodDocs": {
+      "path": "/doc.html",
+      "status": 404,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "资源不存在或不可访问",
+        "data": null
+      }
+    },
+    "prodOpenApi": {
+      "path": "/v3/api-docs",
+      "status": 404,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "资源不存在或不可访问",
+        "data": null
+      }
+    },
+    "databaseDown": {
+      "path": "/api/health",
+      "status": 503,
+      "response": {
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "数据库暂不可用",
+        "data": {
+          "status": "DOWN"
+        }
+      }
+    }
+  },
+  "openApi": {
+    "operations": 66,
+    "matchesExport": true
+  },
+  "package": {
+    "offlinePackage": true,
+    "results": {
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "verifiedLines": [
+      "[INFO] Compiling 51 source files with javac [debug parameters release 21] to target\\classes",
+      "[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\\test-classes",
+      "[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0",
+      "[INFO] --- spring-boot:3.5.16:repackage (repackage) @ exhibition-backend ---",
+      "[INFO] BUILD SUCCESS"
+    ]
+  }
+}

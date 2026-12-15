@@ -1,0 +1,551 @@
+{
+  "info": {
+    "name": "一日策展 · 作品维护与归属校验",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "仅在本地隔离演示库运行。按集合顺序执行。创建一条随机命名的测试作品，最后仅删除本次生成的作品。"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "demo_password",
+      "value": "Cezhan2026!"
+    }
+  ],
+  "item": [
+    {
+      "name": "空登录的字段错误",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR',()=>pm.expect(js.code).to.eql('VALIDATION_ERROR'));",
+              "pm.test('字段明细',()=>pm.expect(js.data).to.have.keys('username','password'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "物主登录",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_provider\", \"password\": \"{{demo_password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));",
+              "pm.collectionVariables.set('owner',js.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "另一位提供者登录",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"other_provider\", \"password\": \"{{demo_password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));",
+              "pm.collectionVariables.set('peer',js.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "现场人员登录",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/auth/login",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"demo_staff\", \"password\": \"{{demo_password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));",
+              "pm.collectionVariables.set('staff',js.data.accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "物主读取单据",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/loans/8",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "同角色读取他人单据",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/loans/8",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{peer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 NOT_FOUND',()=>pm.expect(js.code).to.eql('NOT_FOUND'));",
+              "pm.test('不返回内容',()=>pm.expect(js.data).to.eql(null));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "新增独立作品",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/artworks",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"水岸练习{{run}}\", \"category\": \"ILLUSTRATION\", \"authorName\": \"林照\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('run',pm.variables.replaceIn('{{$guid}}').slice(0,8));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));",
+              "pm.collectionVariables.set('artId',js.data.id);",
+              "pm.collectionVariables.set('initial',js.data.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "按标题查询",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/artworks?keyword={{run}}&enabled=true&page=1&pageSize=10",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));",
+              "pm.test('仅命中新增作品',()=>pm.expect(js.data.records.map(x=>x.id)).to.eql([pm.collectionVariables.get('artId')]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "未提交版本",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/artworks/{{artId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 VALIDATION_ERROR',()=>pm.expect(js.code).to.eql('VALIDATION_ERROR'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "本人修改名称",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/artworks/{{artId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"水岸定稿{{run}}\", \"category\": \"ILLUSTRATION\", \"authorName\": \"林照\", \"expectedVersion\": 0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));",
+              "pm.test('版本递增',()=>pm.expect(js.data.version).to.eql(1));",
+              "pm.collectionVariables.set('rev',js.data.version);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "旧页面不能删新版",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/artworks/{{artId}}?expectedVersion={{initial}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 VERSION_CONFLICT',()=>pm.expect(js.code).to.eql('VERSION_CONFLICT'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "不同角色无权删除",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/artworks/{{artId}}?expectedVersion={{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 FORBIDDEN',()=>pm.expect(js.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "同角色非物主",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/artworks/{{artId}}?expectedVersion={{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{peer}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 NOT_FOUND',()=>pm.expect(js.code).to.eql('NOT_FOUND'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "本人删除未关联作品",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/artworks/{{artId}}?expectedVersion={{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 OK',()=>pm.expect(js.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "删除后回查",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/artworks/{{artId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 NOT_FOUND',()=>pm.expect(js.code).to.eql('NOT_FOUND'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "重复删除",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/artworks/{{artId}}?expectedVersion={{rev}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{owner}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "const js=pm.response.json();",
+              "pm.test('业务码 NOT_FOUND',()=>pm.expect(js.code).to.eql('NOT_FOUND'));",
+              "['owner','peer','staff','rev','initial','artId','run'].forEach(k=>pm.collectionVariables.unset(k));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

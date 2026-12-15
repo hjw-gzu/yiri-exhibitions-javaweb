@@ -27,6 +27,35 @@ async function loadParents(page = 1) {
   parentPage.value = await readPage(admin.value ? '/venues' : '/artworks', page, 10, { keyword: keyword.value.trim() });
   parents.value = parentPage.value.records;
 }
+// 搜索、切页或删除后同步右侧选中项，避免在空结果上继续编辑旧作品。
+async function showPage(page) {
+  await loadParents(page);
+  const row = parents.value[0];
+  mode.value = '';
+  selectedParent.value = row || null;
+  selected.value = row?.id || '';
+  await loadChildren();
+}
+const deleting = ref(null);
+function askDelete() {
+  mode.value = '';
+  error.value = '';
+  message.value = '';
+  deleting.value.showModal();
+}
+function removeArt() {
+  const { id, version, title } = parent.value;
+  deleting.value.close();
+  execute(async () => {
+    await change('/artworks/' + id + '?expectedVersion=' + version, undefined, 'DELETE');
+    const page = parentPage.value?.page || 1;
+    selectedParent.value = null;
+    selected.value = '';
+    children.value = [];
+    await showPage(parents.value.length === 1 && page > 1 ? page - 1 : page);
+    message.value = '已删除《' + title + '》';
+  });
+}
 async function refresh() {
   await loadParents(parentPage.value?.page || 1);
   if (!selected.value) selected.value = parents.value[0]?.id || '';
@@ -118,7 +147,13 @@ function persist() {
         body,
         editing ? 'PATCH' : 'POST'
       );
-      if (mode.value === 'parent') selected.value = saved.id;
+      if (mode.value === 'parent') {
+        selected.value = saved.id;
+        if (!editing || !(saved.title || saved.name).includes(keyword.value.trim())) {
+          keyword.value = '';
+          parentPage.value = null;
+        }
+      }
     }
     mode.value = '';
     await refresh();
@@ -133,7 +168,7 @@ function persist() {
         <h2>{{ admin ? '场地目录' : '我的作品' }}</h2>
       </div>
       <IllustratedAction compact label="＋ 新增" :description="admin ? '登记空间与场地尺寸' : '录入作品并上传图片'" :image="admin ? '/art/city-scenes/cafe.jpg' : '/art/city-scenes/window.jpg'" :disabled="busy" @click="begin('parent')" />
-      <form class="desk-search-form" @submit.prevent="execute(() => loadParents(1))">
+      <form class="desk-search-form" @submit.prevent="execute(() => showPage(1))">
         <input v-model="keyword" :aria-label="admin ? '查找场地' : '查找作品'" placeholder="输入名称查找" maxlength="160" />
         <button :disabled="busy">查找</button>
       </form>
@@ -152,13 +187,29 @@ function persist() {
         <span>↗</span>
       </button>
       <p v-if="!parents.length && !busy">{{ keyword ? '没有匹配记录，请修改关键词。' : '暂无记录，可在此新增。' }}</p>
-      <PageControls :data="parentPage" :busy="busy" label="目录分页" @page="n => execute(() => loadParents(n))" />
+      <PageControls :data="parentPage" :busy="busy" label="目录分页" @page="n => execute(() => showPage(n))" />
     </aside>
     <section class="desk-paper">
       <div v-if="parent" class="desk-heading">
         <h2>{{ parent.name || parent.title }}</h2>
-        <button @click="begin('parent', parent)">编辑</button>
+        <div class="inventory-actions">
+          <button :disabled="busy" @click="begin('parent', parent)">编辑</button>
+          <button v-if="!admin" class="remove-link" :disabled="busy" @click="askDelete">删除作品</button>
+        </div>
       </div>
+      <dialog ref="deleting" class="delete-art" aria-labelledby="delete-heading">
+        <h3 id="delete-heading">删除《{{ parent?.title }}》？</h3>
+        <p>删除后无法恢复。已关联实物或图片的作品会保留。</p>
+        <div class="desk-buttons">
+          <button autofocus class="btn small" @click="deleting.close()">取消</button>
+          <button class="remove-link" :disabled="busy" @click="removeArt">确认删除</button>
+        </div>
+      </dialog>
+      <p role="status" v-if="message" class="save-notice">{{ message }}</p>
+      <p role="alert" v-if="error" class="remove-link">
+        {{ error }}
+        <button @click="execute(refresh)">刷新</button>
+      </p>
       <p v-if="parent" class="desk-meta">
         {{ parent.address || parent.authorName }} · {{ parent.description || '暂无简介' }}
       </p>
@@ -323,11 +374,19 @@ function persist() {
           <button type="button" @click="mode = ''">收起</button>
         </div>
       </form>
-      <p role="alert" v-if="error">
-        {{ error }}
-        <button @click="execute(refresh)">刷新</button>
-      </p>
-      <p role="status" v-if="message">{{ message }}</p>
+
     </section>
   </div>
 </template>
+
+<style scoped>
+.inventory-actions { display:flex; gap:1rem; flex-shrink:0; flex-wrap:wrap; }
+.delete-art { margin:auto; width:min(440px, 90vw); padding:30px; background:#fffaf1;
+  color:#233d32; border:0; border-radius:14px; box-shadow:0 15px 55px #101a1540; }
+.delete-art::backdrop { background:#17272173; }
+.delete-art h3 { font-size:1.35rem; overflow-wrap:anywhere; }
+.delete-art p { line-height:1.65; margin:1.1rem 0 1.5rem; }
+.delete-art .desk-buttons { display:flex; align-items:center; gap:22px; justify-content:flex-end; }
+.remove-link, .inventory-actions .remove-link { color:#9e3e27; }
+.save-notice { color:#265b3c; overflow-wrap:anywhere; padding-block:6px; }
+</style>

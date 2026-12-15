@@ -89,6 +89,16 @@ public class StudioService {
         return db.getArt(id);
     }
 
+    /** 与登记实物共用作品行锁。历史资料有引用时只允许停用，禁止级联删除。 */
+    public void deleteArt(long id, int expectedVersion) {
+        roles(PROVIDER);
+        Art current = exists(db.lockArt(id));
+        if (current.ownerId() != user()) throw cn.yiricezhan.common.BusinessException.missing();
+        version(expectedVersion, current.version());
+        guard(data.deleteUnusedArt(id, user(), expectedVersion) == 1,
+                "作品已关联实物或图片，不能删除。可在编辑中取消启用。");
+    }
+
     public Page<Piece> pieces(
             Long id, Long art, String condition, LocalDate from, LocalDate to, int page, int size) {
         cn.yiricezhan.validation.QueryValues.check(condition, "conditionStatus", "NORMAL", "MAINTENANCE", "RETIRED");
