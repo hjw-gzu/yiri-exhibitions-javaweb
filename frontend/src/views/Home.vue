@@ -61,15 +61,27 @@ onBeforeUnmount(() => controller?.abort());
   <section ref="scene" class="home-intro shell print-desk" :class="{ 'scene-visible': visible }">
     <div class="hero-grid">
       <div class="hero-copy">
+        <div class="edition">
+          <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+            <path d="M11 0v22M0 11h22M3 3l16 16M3 19 19 3" fill="none" stroke="currentColor" stroke-width="3.6"/>
+          </svg>
+          城市微展览协同平台
+        </div>
         <h1>
-          <span class="hero-line">一场小展览，</span>
-          <span class="hero-line">一些<em>新相遇。</em></span>
+          <span class="hero-line">一场小展览，<svg class="shine" viewBox="0 0 92 82" aria-hidden="true">
+          <path d="M36 3Q39 33 68 37Q39 42 36 74Q31 42 4 37Q32 33 36 3Z" fill="var(--sky)" stroke="black" stroke-width="3.6" stroke-linejoin="round"/>
+          <path d="M77 38Q78 53 91 55Q78 58 77 72Q74 58 63 55Q74 53 77 38Z" fill="#0a0a0a" />
+          </svg></span>
+          <span class="hero-line">一些<em>新相遇<svg viewBox="0 0 256 23" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q125 -3 252 9Q156 8 69 21" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg></em>。</span>
         </h1>
         <p class="hero-text">
           在书店的一面墙，咖啡馆的转角，
           <br />
           让值得被看见的作品，走进城市的日常。
         </p>
+        <svg class="ink-arrow" viewBox="0 0 154 94" aria-hidden="true">
+          <path d="M4 73C41 91 98 32 62 29C34 26 56 112 144 12M110 21L145 10 141 44" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/>
+        </svg>
         <div class="cover-actions">
           <RouterLink class="btn" to="/#exhibitions">展览目录 <span aria-hidden="true">↗</span></RouterLink>
           <RouterLink v-if="featured.length > 2" class="text-link" to="/#exhibition-promenade">翻阅长卷 <span aria-hidden="true">↓</span></RouterLink>
@@ -119,7 +131,7 @@ onBeforeUnmount(() => controller?.abort());
           v-for="(item, index) in records"
           :key="item.id"
           :href="`/exhibitions/${item.id}`"
-          class="exhibition-card"
+          class="exhibition-card" v-reveal="index % 3"
           :aria-busy="openingId === item.id || undefined"
           @click="openExhibition($event, item)"
         >

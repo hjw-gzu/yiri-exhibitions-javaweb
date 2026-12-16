@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-16",
+  "notes": "运行演示和报告分别使用两笔借展单。并发与回滚验证使用独立测试库。",
+  "loans": {
+    "operation": {
+      "show": "61005",
+      "loan": "61021",
+      "piece": "NA-LFP5",
+      "states": [
+        {
+          "status": "SUBMITTED",
+          "text": "待确认"
+        },
+        {
+          "status": "APPROVED",
+          "text": "已批准"
+        },
+        {
+          "status": "RECEIVED",
+          "text": "已接收"
+        },
+        {
+          "status": "INSTALLED",
+          "text": "已布展"
+        },
+        {
+          "status": "ON_DISPLAY",
+          "text": "展出中"
+        },
+        {
+          "status": "EXCEPTION",
+          "text": "异常处理中"
+        },
+        {
+          "status": "RETURN_PENDING",
+          "text": "待归还"
+        },
+        {
+          "status": "RETURNED",
+          "text": "已归还"
+        }
+      ],
+      "incident": "14",
+      "ownerRead": 200,
+      "returnCount": "1",
+      "completed": true,
+      "foreignRead": 404,
+      "staleUpdate": 409
+    },
+    "proof": {
+      "show": "61006",
+      "loan": "61022",
+      "piece": "NA-VZWE",
+      "states": [
+        {
+          "status": "SUBMITTED",
+          "text": "待确认"
+        },
+        {
+          "status": "APPROVED",
+          "text": "已批准"
+        },
+        {
+          "status": "RECEIVED",
+          "text": "已接收"
+        },
+        {
+          "status": "INSTALLED",
+          "text": "已布展"
+        },
+        {
+          "status": "ON_DISPLAY",
+          "text": "展出中"
+        },
+        {
+          "status": "EXCEPTION",
+          "text": "异常处理中"
+        },
+        {
+          "status": "RETURN_PENDING",
+          "text": "待归还"
+        },
+        {
+          "status": "RETURNED",
+          "text": "已归还"
+        }
+      ],
+      "incident": "15",
+      "ownerRead": 200,
+      "returnCount": "1",
+      "completed": true,
+      "foreignRead": 404,
+      "staleUpdate": 409
+    }
+  },
+  "technicalDemo": {
+    "race": {
+      "shows": [
+        "61006",
+        "61007"
+      ],
+      "loans": [
+        "61026",
+        "61027",
+        "61028"
+      ],
+      "slot": "61021",
+      "competition": [
+        {
+          "http": 200,
+          "code": "OK"
+        },
+        {
+          "http": 409,
+          "code": "RESOURCE_CONFLICT"
+        }
+      ],
+      "layouts": [
+        1,
+        0
+      ]
+    },
+    "before": {
+      "show": [
+        "61006",
+        "READY",
+        "3"
+      ],
+      "loans": [
+        [
+          "61026",
+          "INSTALLED",
+          "3"
+        ],
+        [
+          "61027",
+          "INSTALLED",
+          "3"
+        ]
+      ],
+      "logs": 0
+    },
+    "rolled-back": {
+      "show": [
+        "61006",
+        "READY",
+        "3"
+      ],
+      "loans": [
+        [
+          "61026",
+          "INSTALLED",
+          "3"
+        ],
+        [
+          "61027",
+          "INSTALLED",
+          "3"
+        ]
+      ],
+      "logs": 0
+    },
+    "after": {
+      "show": [
+        "61006",
+        "ON_DISPLAY",
+        "4"
+      ],
+      "loans": [
+        [
+          "61026",
+          "ON_DISPLAY",
+          "4"
+        ],
+        [
+          "61027",
+          "ON_DISPLAY",
+          "4"
+        ]
+      ],
+      "logs": 2
+    },
+    "reject-result": {
+      "date": "2026-12-16T10:16:12.405Z",
+      "method": "POST",
+      "action": "START",
+      "path": "/api/exhibitions/61006/transitions",
+      "http": 500,
+      "code": "SYSTEM_ERROR",
+      "message": "服务暂不可用，请稍后重试"
+    },
+    "success-result": {
+      "date": "2026-12-16T10:17:54.568Z",
+      "method": "POST",
+      "action": "START",
+      "path": "/api/exhibitions/61006/transitions",
+      "http": 200,
+      "code": "OK",
+      "message": "操作成功"
+    }
+  },
+  "viewports": {
+    "320": [
+      "art",
+      "cards",
+      "guide",
+      "home",
+      "loan",
+      "login",
+      "plan",
+      "studio",
+      "work"
+    ],
+    "375": [
+      "art",
+      "cards",
+      "guide",
+      "home",
+      "loan",
+      "login",
+      "plan",
+      "studio",
+      "work"
+    ],
+    "768": [
+      "art",
+      "cards",
+      "guide",
+      "home",
+      "loan",
+      "login",
+      "plan",
+      "studio",
+      "work"
+    ],
+    "1280": [
+      "art",
+      "cards",
+      "guide",
+      "home",
+      "loan",
+      "login",
+      "plan",
+      "studio",
+      "work"
+    ],
+    "1440": [
+      "art",
+      "cards",
+      "guide",
+      "home",
+      "loan",
+      "login",
+      "plan",
+      "studio",
+      "work"
+    ]
+  },
+  "pageWidthMatchesViewport": true,
+  "dialogBounds": [
+    {
+      "width": 375,
+      "name": "artDialog",
+      "left": 20,
+      "right": 355
+    },
+    {
+      "width": 375,
+      "name": "assistantPanel",
+      "left": 0,
+      "right": 375
+    },
+    {
+      "width": 375,
+      "name": "loanFilter",
+      "left": 20,
+      "right": 355
+    },
+    {
+      "width": 375,
+      "name": "loanTable",
+      "left": 20,
+      "right": 355
+    },
+    {
+      "width": 1280,
+      "name": "artDialog",
+      "left": 90,
+      "right": 1190
+    },
+    {
+      "width": 1280,
+      "name": "assistantPanel",
+      "left": 708,
+      "right": 1268
+    },
+    {
+      "width": 1280,
+      "name": "loanFilter",
+      "left": 310,
+      "right": 1220
+    },
+    {
+      "width": 1280,
+      "name": "loanTable",
+      "left": 312,
+      "right": 1218
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(240px, 43%);
   gap: clamp(20px, 4vw, 56px);
   padding: clamp(20px, 3vw, 38px);
-  background: linear-gradient(107deg, #f2eadc 14%, #f7f5ef 71%);
+  background: var(--sky-soft);
   border: 1px solid #ddd0bd;
   border-radius: 14px 14px 4px 4px;
 }
@@ -27,7 +27,7 @@
   object-fit: cover;
   border: 5px solid var(--surface);
   outline: 1px solid #baad99;
-  box-shadow: 2px 6px 12px #3f30291f;
+  box-shadow: none;
 }
 .guide-plate-binding { width: 41%; height: 90%; left: 11%; top: 3%; object-position: 46% 60%; rotate: -10deg; }
 .guide-plate-birds { width: 61%; height: 87%; right: 5%; top: 9%; object-position: 62% 50%; rotate: 6deg; }
@@ -65,7 +65,7 @@
 
 .studio-title {
   padding-inline-start: clamp(16px, 2.7vw, 34px);
-  background: linear-gradient(95deg, #e8eddf 28%, #f0ede0 78%);
+  background: var(--sky-soft);
   border-radius: 12px 12px 0 0;
 }
 .studio-scenes {
@@ -82,7 +82,7 @@
 .studio-scenes img:first-child {
   width: 90%;
   object-position: 52% 66%;
-  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 78%, transparent);
+  mask-image: none;
 }
 .studio-scenes img:last-child {
   right: 6%;
@@ -91,7 +91,7 @@
   height: 125%;
   object-position: 58% 60%;
   border: 4px solid #f5efe2;
-  box-shadow: 1px 2px 10px #473d3226;
+  box-shadow: none;
   rotate: 8deg;
 }
 
@@ -110,7 +110,7 @@
   z-index: -1;
   inset: 0 14% 0 37%;
   background: url('/art/editorial/plum-and-bamboo.webp') 65% 54% / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent, #000 45%, #000 63%, transparent);
+  mask-image: none;
   mix-blend-mode: multiply;
   opacity: .3;
   pointer-events: none;
@@ -134,7 +134,7 @@
   width: 46%;
   border-radius: inherit;
   background: url('/art/editorial/plum-and-bamboo.webp') 70% 59% / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent, #000 84%);
+  mask-image: none;
   mix-blend-mode: multiply;
   opacity: .45;
   pointer-events: none;
@@ -148,7 +148,7 @@
   .guide-step-number { width: 32px; height: 32px; }
   .guide-steps li::before { inset-inline-start: calc(clamp(3px, 2vw, 24px) + 16px); inset-block-start: 60px; }
   .studio-scenes { width: 43%; height: 112px; }
-  .studio-scenes img:first-child { width: 100%; mask-image: linear-gradient(90deg, transparent, #000 55%); }
+  .studio-scenes img:first-child { width: 100%; mask-image: none; }
   .studio-scenes img:last-child { display: none; }
   .workspace-heading::before { inset-inline: 30% 0; opacity: .16; }
   .loan-exhibition { padding-inline-end: 16px; }

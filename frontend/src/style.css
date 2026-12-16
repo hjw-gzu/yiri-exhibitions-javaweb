@@ -930,7 +930,7 @@ select {
 }
 .work-image .art-image img {
   object-fit: contain;
-  filter: drop-shadow(0 8px 8px #1a251816);
+  filter: none;
 }
 .work-label {
   display: flex;
@@ -1004,7 +1004,7 @@ select {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #1b2b2410, #1b2b2480);
+  background: var(--sky-soft);
 }
 .auth-art-overlay {
   position: absolute;
@@ -1314,18 +1314,18 @@ select {
   width: 93px;
   height: 123px;
   border: 8px solid #f7f5eb;
-  box-shadow: 0 5px 8px #3445280d;
+  box-shadow: none;
 }
 .graphic-frame.one {
   left: 5px;
   top: 20px;
-  background: linear-gradient(90deg, #acb99f 45%, #85967a 45%, #85967a 52%, #c4cfaf 52%);
+  background: var(--sky-soft);
   transform: rotate(-10deg);
 }
 .graphic-frame.two {
   right: 6px;
   bottom: 20px;
-  background: linear-gradient(0deg, #b55d41 25%, #dab596 25%, #dab596 60%, #899878 60%);
+  background: var(--sky-soft);
   transform: rotate(9deg);
 }
 .highlight-graphic i {

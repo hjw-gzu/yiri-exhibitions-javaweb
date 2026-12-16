@@ -75,9 +75,7 @@
   content: '';
   position: absolute;
   inset: 0 0 0 42%;
-  background:
-    linear-gradient(90deg, #ebece3, rgba(235, 236, 227, 0.12)),
-    url('/art/city.svg') center 50% / cover;
+  background: url('/art/city.svg') center 50% / cover;
   z-index: -1;
 }
 .studio .desk-line:hover {

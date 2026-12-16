@@ -87,7 +87,7 @@ onBeforeUnmount(() => controller?.abort());
             <article
               v-for="(work, index) in exhibition.artworks"
               :key="`${work.id}-${index}`"
-              class="work-card"
+              class="work-card" v-reveal
               :class="{ 'opening-plate': !index && exhibition.artworks.length % 2 === 1 }"
             >
               <div class="work-image">

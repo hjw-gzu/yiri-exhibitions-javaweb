@@ -41,7 +41,7 @@
   padding: clamp(12px,1.35vw,20px) clamp(12px,1.35vw,20px) 17px;
   color: var(--ink); background: #f2eedf;
   border: 1px solid #dedacc;
-  box-shadow: inset 0 0 0 3px #f9f6eb, 1px 3px 4px #0b1e1738, 4px 12px 22px #0b1e174d;
+  box-shadow: none;
   transform: rotate(var(--frame-turn,0deg)); transform-origin: 50% 80%;
   transition: transform 220ms var(--ease-paper);
 }

@@ -382,7 +382,7 @@ function persist() {
 <style scoped>
 .inventory-actions { display:flex; gap:1rem; flex-shrink:0; flex-wrap:wrap; }
 .delete-art { margin:auto; width:min(440px, 90vw); padding:30px; background:#fffaf1;
-  color:#233d32; border:0; border-radius:14px; box-shadow:0 15px 55px #101a1540; }
+  color:#233d32; border:0; border-radius:14px; box-shadow: none; }
 .delete-art::backdrop { background:#17272173; }
 .delete-art h3 { font-size:1.35rem; overflow-wrap:anywhere; }
 .delete-art p { line-height:1.65; margin:1.1rem 0 1.5rem; }

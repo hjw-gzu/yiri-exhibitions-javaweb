@@ -93,9 +93,7 @@
 .drawing {
   padding: clamp(0.8rem, 3vw, 2.2rem);
   background-color: #ecefe5;
-  background-image:
-    linear-gradient(#d3d9cb 1px, transparent 1px),
-    linear-gradient(90deg, #d3d9cb 1px, transparent 1px);
+  background-image:var(--plan-grid);
   background-size: 18px 18px;
 }
 .drawing-room {
@@ -105,7 +103,7 @@
   max-height: 28rem;
   border: 3px double #667564;
   background: #fafbf5cc;
-  box-shadow: 4px 5px 0 #d3d8c9;
+  box-shadow: none;
 }
 .drawing-inset {
   position: absolute;
@@ -153,7 +151,7 @@
 }
 .plan-page .map-mark.blocked,
 .map-key .blocked:before {
-  background: repeating-linear-gradient(135deg, #e0d3cc 0 3px, #efe6e0 3px 7px);
+  background: var(--sky-soft);
 }
 .plan-page .map-mark.focused {
   outline: 3px solid #ae573e;

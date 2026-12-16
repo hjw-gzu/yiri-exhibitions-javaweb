@@ -42,7 +42,7 @@ const breakdown = computed(() => (props.states?.states || []).filter((s) => s.co
       <ul class="show-breakdown">
         <li v-for="s in breakdown" :key="s.status">
           <span>{{ statuses[s.status] || s.status }}</span>
-          <meter :value="s.count" :max="states.total"></meter>
+          <meter v-reveal :value="s.count" :max="states.total"></meter>
           <b>{{ s.count }}</b>
         </li>
       </ul>

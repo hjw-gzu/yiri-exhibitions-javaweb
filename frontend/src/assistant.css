@@ -29,7 +29,7 @@
   background: #fffdf426;
 }
 .assistant-entry-action svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.assistant-panel { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(560px, calc(100vw - 24px)); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; border: 0; background: #f8f5ec; color: #30372e; box-shadow: -12px 12px 50px #20291e33; }
+.assistant-panel { position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(560px, calc(100vw - 24px)); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; border: 0; background: #f8f5ec; color: #30372e; box-shadow: none; }
 .assistant-panel[open] { display: flex; flex-direction: column; }
 .assistant-panel::backdrop { background: #22281d40; }
 .assistant-top { display: grid; grid-template-columns: 94px 1fr 44px; align-items: center; gap: 8px; padding: 14px 16px 8px; background: #e9eddf; flex-shrink: 0; border-bottom: 1px solid #bbc3ad; }

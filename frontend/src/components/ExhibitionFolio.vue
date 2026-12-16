@@ -52,12 +52,16 @@ async function select(next, event, automatic = false) {
           </a>
         </Transition>
         <div v-else class="cover-loading" aria-hidden="true"></div>
-        <time v-if="selected?.openingDate" class="cover-date" :datetime="selected.openingDate" :aria-label="selected.openingDate + ' 开幕'">
+        
+      </div>
+      </div>
+      <time v-if="selected?.openingDate" class="cover-date" :datetime="selected.openingDate" :aria-label="selected.openingDate + ' 开幕'">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60 3L71 15 85 9 89 25 105 25 103 42 117 50 107 62 116 76 100 82 101 100 84 98 78 114 63 106 51 118 42 103 26 108 24 91 8 88 14 72 2 62 15 50 7 35 24 31 26 14 42 19Z" fill="var(--pink)" stroke="black" stroke-width="3.4" stroke-linejoin="round"/>
+          </svg>
           <small>{{ Number(selected.openingDate.slice(5, 7)) }} 月开幕</small>
           <b>{{ selected.openingDate.slice(8, 10) }}</b>
         </time>
-      </div>
-      </div>
     </div>
     <div class="floating-caption" :aria-live="enabled && allowed ? 'off' : 'polite'" aria-atomic="true">
       <h2 v-if="selected">{{ selected.title }}</h2>
@@ -90,7 +94,7 @@ async function select(next, event, automatic = false) {
   </div>
 </template>
 <style scoped>
-.folio-sheets { background: #fcfaf3; padding: clamp(7px, .8vw, 13px); box-shadow: 0 13px 28px -10px #242f2c4a; }
+.folio-sheets { background: #fcfaf3; padding: clamp(7px, .8vw, 13px); box-shadow: none; }
 .cover-loading { position: absolute; inset: 0; background: #e8e5d9; }
 .cover-date {
   position: absolute; inset: 0 clamp(12px, 2vw, 28px) auto auto;

@@ -1,20 +1,20 @@
 # 一日策展
 
-城市微展览的前后端协作系统。新版增加了未关联作品删除、版本检查与归属保护。作品已有实物或图片时保留档案。
+在书店、画廊和社区空间中组织一场微展览。作品提供者提交借展申请，策展人审批并安排展位，现场工作人员接收实物、布展和处理异常，物主确认签收后完成归还。
 
-## 2026 年 12 月 15 日源码版
+## 2026 年 12 月 16 日源码版
 
-本版策展助理显示后端实际配置的模型。新增了两组[真实操作与数据库复查记录](docs/api-test/20261215/补充演示复核.md)。课程包中的主片沿用此前录制的业务流程。
+本版更新 Vue 前端和操作反馈，沿用原有 Java 接口、权限规则和数据库结构。首页展示六组馆藏主题，工作台可按借展状态筛选。三维助理小一可以从已批准作品起草介绍和展签，由策展人编辑后采用。
 
-本次更新范围为源码、接口文档、回归测试与运行说明。仓库原有课程附件保留历史版本。最新视频、报告、演示文稿和 AI 说明随个人课程压缩包单独交付。技术复现请使用本页与本次复测目录。
+- [前端及业务复测记录](docs/api-test/20261216/ui.json)覆盖五种屏幕宽度、借展归还、越权查询、并发保存与开幕事务回滚。
+- [接口契约](docs/api-doc/openapi-current.json) · [接口说明](docs/api-doc/api-design.md) · [测试集合与后端核验记录](docs/api-test/20261215/README.md)
+- [数据库结构](database/schema.sql) · [示例数据](database/seed.sql) · [本地启动说明](docs/local-startup.md)
 
-[接口契约](docs/api-doc/openapi-current.json) · [删除约束](docs/api-doc/api-design.md) · [本次自动化检查与 Postman 集合](docs/api-test/20261215/README.md) · [建库](database/schema.sql) · [初始数据](database/data.sql)
-
-本次增量由 Codex 辅助完成作品删除接口、Vue 交互、测试与文档整理。原始提交保持不变。
+仓库内原有课程附件保留历史版本。新版报告、答辩文稿、配音视频与可直接运行的构建成品随课程压缩包交付。GitHub 源码需先执行下文的构建步骤。
 
 ## 技术与数据
 
-后端采用 Java 21、Spring Boot 3.x、Maven、MyBatis-Plus、MySQL 8、jjwt、BCrypt 和 Knife4j。Controller、Service、Mapper分层，使用Entity、DTO、VO和统一Result。前端采用Vue 3与Vue Router，保持米白纸张、灰绿与陶红的画册风格。Three.js形象、DeepSeek和高级动效属于扩展功能。
+后端采用 Java 21、Spring Boot 3.x、Maven、MyBatis-Plus、MySQL 8、jjwt、BCrypt 和 Knife4j。Controller、Service、Mapper分层，使用Entity、DTO、VO和统一Result。前端使用 Vue 3、Vue Router 和 Vite，采用雾蓝和低饱和粉色、奶油黄操作按钮与黑色轮廓。页面支持键盘操作和减少动态效果设置。Three.js形象、DeepSeek和高级动效属于扩展功能。
 
 数据库18张表、2363条初始记录、56个外键、87个非主键索引。17张主要业务及审计表各不少于10条；助手请求历史表由实际使用产生，初始为空。66个REST操作包括60个核心操作和6个助手操作。正常借展有七个状态，包含损伤复核分支、逐日资源占用、布局版本检查和多表事务。
 

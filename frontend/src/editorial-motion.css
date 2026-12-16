@@ -5,7 +5,7 @@ html { scroll-padding-top: 112px; scrollbar-color: #a4ac96 var(--paper); }
 input, textarea { caret-color: var(--accent); }
 .header { position: sticky; top: 0; z-index: 30; transition: box-shadow 200ms var(--ease-paper); }
 .header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 1px; background: var(--accent); transform: scaleX(var(--reading-progress)); transform-origin: left; pointer-events: none; }
-.page-scrolled .header { box-shadow: 0 6px 18px #26292308; }
+.page-scrolled .header { box-shadow: none; }
 .header nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 24px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 180ms var(--ease-paper); }
 .header nav a.active::after, .header nav a:hover::after, .header nav a:focus-visible::after { transform: scaleX(1); }
 .brand-seal { transition: transform 220ms var(--ease-paper); transform-origin: 50% 75%; }
@@ -113,7 +113,7 @@ input, textarea { caret-color: var(--accent); }
 .folio-stage { position: relative; isolation: isolate; padding: 32px 0 28px; perspective: 1200px; }
 .print-desk .folio-sheets { width: 80%; margin-inline: 10%; z-index: 2; transform: perspective(1200px) translateY(calc(var(--desk-open) * -28px)) rotateX(var(--desk-rx)) rotateY(var(--desk-ry)) rotate(calc(-2deg + var(--desk-open) * 8deg)) scale(calc(1 - var(--desk-open) * .17)); transition: transform 260ms var(--ease-paper); }
 .print-desk .hero-image-wrap { height: clamp(300px,45svh,440px); }
-.folio-companion { position: absolute; top: 12%; width: 52%; height: 76%; padding: 9px 9px 30px; background: var(--paper); border: 0; box-shadow: 0 12px 26px #26292314; transition: transform 260ms var(--ease-paper); }
+.folio-companion { position: absolute; top: 12%; width: 52%; height: 76%; padding: 9px 9px 30px; background: var(--paper); border: 0; box-shadow: none; transition: transform 260ms var(--ease-paper); }
 .folio-companion img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .folio-companion > span { position: absolute; bottom: 8px; left: 10px; right: 10px; color: var(--ink); font-size: 12px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .folio-companion-1 { left: 7%; z-index: 1; transform: translate(calc(var(--desk-open) * -10%),calc(var(--desk-open) * 6%)) rotate(calc(-8deg - var(--desk-open) * 13deg)); }
@@ -122,8 +122,8 @@ input, textarea { caret-color: var(--accent); }
 [data-input-mode=keyboard] .folio-companion { transition: none; }
 .print-desk .floating-caption { margin-top: 0; }
 .print-desk .folio-controls { margin-top: 12px; }
-.scene-visible .folio-stage { animation: desk-arrive 900ms var(--ease-paper) backwards; }
-.scene-visible .hero-line { animation: desk-title 800ms var(--ease-paper) both; }
+.scene-visible .folio-stage { animation: desk-arrive 670ms var(--ease-paper) backwards; }
+.scene-visible .hero-line { animation: desk-title 670ms var(--ease-paper) backwards; }
 .scene-visible .hero-line + .hero-line { animation-delay: 110ms; }
 @keyframes desk-arrive { from { clip-path: inset(12% 0 3% 0); transform: translateY(20px); } to { clip-path: inset(0 0 0 0); transform: translateY(0); } }
 @keyframes desk-title { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
@@ -171,3 +171,4 @@ input, textarea { caret-color: var(--accent); }
   ::view-transition-group(exhibition-cover), ::view-transition-old(exhibition-cover), ::view-transition-new(exhibition-cover),
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
+

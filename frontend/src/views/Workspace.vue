@@ -290,7 +290,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
                     :aria-label="`查看${statuses[item.status] || item.status}的借展记录，共 ${item.count} 单`"
                   >
                     <span>{{ statuses[item.status] || item.status }}</span>
-                    <div class="state-bar" aria-hidden="true">
+                    <div class="state-bar" v-reveal aria-hidden="true">
                       <i :style="{ width: `${(item.count / Math.max(totalLoans, 1)) * 100}%` }"></i>
                     </div>
                     <strong>{{ item.count }}</strong>

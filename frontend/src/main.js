@@ -19,6 +19,10 @@ import './editorial-motion.css';
 import './promenade-motion.css';
 import './browse-and-desk.css';
 import './editorial-details.css';
+import './poster.css';
+import './gallery.css';
+import './desks.css';
+import { reveal } from './reveal';
 import { installMotion } from './motion';
 
 export const router = createRouter({
@@ -56,6 +60,6 @@ window.addEventListener('yiri:session-expired', () => {
   if (router.currentRoute.value.meta.requiresAuth)
     router.replace({ path: '/login', query: { expired: '1' } });
 });
-createApp(App).use(router).mount('#app');
+createApp(App).directive('reveal', reveal).use(router).mount('#app');
 const disposeMotion = installMotion();
 if (import.meta.hot) import.meta.hot.dispose(disposeMotion);
