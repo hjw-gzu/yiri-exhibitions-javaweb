@@ -1,0 +1,17 @@
+{
+  "httpRequests": 28,
+  "publicWorks": 5,
+  "routeWorks": 3,
+  "ownLoanMatched": true,
+  "foreignSameAsMissing": true,
+  "authRequired": 401,
+  "invalidInput": 400,
+  "actualMemberTool": [
+    {
+      "tool": "my_loans",
+      "label": "本人可见借展",
+      "count": 6
+    }
+  ],
+  "guestIsolated": true
+}

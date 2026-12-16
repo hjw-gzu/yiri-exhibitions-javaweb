@@ -20,7 +20,11 @@ const server = http.createServer((req, res) => {
       res.writeHead(reply.statusCode, reply.headers);
       reply.pipe(res);
     });
-    upstream.setTimeout(pathname === '/api/assistant/drafts' && req.method === 'POST' ? 80000 : 30000,
+    const agent = pathname === '/api/agent/ask' || pathname === '/api/public/agent/ask';
+    const timeout = req.method !== 'POST' ? 30000
+      : pathname === '/api/assistant/drafts' ? 80000
+      : agent ? 45000 : 30000;
+    upstream.setTimeout(timeout,
       () => upstream.destroy(Error('Backend timeout')));
     upstream.on('error', () => {
       if (res.destroyed) return;

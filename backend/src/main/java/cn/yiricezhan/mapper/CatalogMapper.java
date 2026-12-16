@@ -10,6 +10,8 @@ public interface CatalogMapper {
 
     List<Map<String, Object>> publicExhibitions(Map<String, Object> q);
 
+    List<Map<String, Object>> searchPublic(Map<String, Object> q);
+
     long countPublicExhibitions(Map<String, Object> q);
 
     Map<String, Object> publicExhibition(Map<String, Object> q);

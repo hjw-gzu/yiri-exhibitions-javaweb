@@ -36,8 +36,9 @@ public class AuthInterceptor implements HandlerInterceptor {
                         || path.matches("/api/public/exhibitions/[1-9][0-9]*")
                         || path.matches("/api/public/media/[1-9][0-9]*"))) return true;
         if (method.equals("POST")
-                && (path.equals("/api/auth/login") || path.equals("/api/auth/register")))
-            return true;
+                && (path.equals("/api/auth/login")
+                        || path.equals("/api/auth/register")
+                        || path.equals("/api/public/agent/ask"))) return true;
         try {
             String header = request.getHeader("Authorization");
             if (header == null || !header.startsWith("Bearer ") || header.length() < 8)

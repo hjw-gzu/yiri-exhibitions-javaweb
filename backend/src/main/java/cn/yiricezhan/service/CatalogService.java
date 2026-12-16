@@ -39,6 +39,13 @@ public class CatalogService {
                 size);
     }
 
+    /** 展名、城市、场地和已授权图录共用公开可见性规则。 */
+    public List<Views.PublicExhibition> searchPublic(String keyword) {
+        return mapper.searchPublic(Map.of("keyword", keyword)).stream()
+                .map(r -> publicView(r, List.of()))
+                .toList();
+    }
+
     public Views.PublicExhibition publicDetail(long id) {
         var q = new HashMap<String, Object>();
         q.put("id", id);

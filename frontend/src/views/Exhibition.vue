@@ -1,5 +1,5 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { inject, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { request, statuses, dateRange, auth } from '../api';
 import ArtImage from '../components/ArtImage.vue';
@@ -8,6 +8,7 @@ import ArtworkFigure from '../components/ArtworkFigure.vue';
 import IllustratedAction from '../components/IllustratedAction.vue';
 import { takePublicExhibition } from '../publicExhibitionTransfer';
 const route = useRoute();
+const askXiaoyi = inject('askXiaoyi');
 const exhibition = ref(null);
 const loading = ref(true);
 const error = ref('');
@@ -29,6 +30,7 @@ async function load() {
     if (current === controller) {
       loading.value = false;
       await nextTick();
+      if (/^#artwork-[0-9]+$/.test(route.hash)) document.getElementById(route.hash.slice(1))?.scrollIntoView({block:'center'});
       const page = document.querySelector('.detail-page');
       if (page && document.activeElement === page) page.querySelector('h1')?.focus({ preventScroll: true });
     }
@@ -87,7 +89,7 @@ onBeforeUnmount(() => controller?.abort());
             <article
               v-for="(work, index) in exhibition.artworks"
               :key="`${work.id}-${index}`"
-              class="work-card" v-reveal
+              :id="'artwork-' + work.id" class="work-card" v-reveal
               :class="{ 'opening-plate': !index && exhibition.artworks.length % 2 === 1 }"
             >
               <div class="work-image">
@@ -103,6 +105,7 @@ onBeforeUnmount(() => controller?.abort());
                 </div>
                 <span class="work-number" :aria-label="`图版 ${index + 1}`">{{ String(index + 1).padStart(2, '0') }}</span>
               </div>
+              <button class="work-ask" @click="askXiaoyi({ promptText: '这场展的《' + work.title + '》有哪些图录信息？' })">问小一这件作品 ↗</button>
               <p class="work-dimensions">{{ work.widthMm }} × {{ work.heightMm }} mm · 登记展件尺寸</p>
               <p v-if="work.sourceCredit" class="source-credit">{{ work.sourceCredit }}</p>
               <a v-if="work.sourceUrl?.startsWith('https://')" class="source-link" :href="work.sourceUrl" target="_blank" rel="noopener noreferrer">馆藏来源 ↗</a>

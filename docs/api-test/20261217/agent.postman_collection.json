@@ -1,0 +1,296 @@
+{
+  "info": {
+    "name": "一日策展 · 小一问答与权限",
+    "description": "前六项不需要登录。最后两项需将本机演示账号登录后获得的访问令牌保存在本地 token 变量中。默认仅查本地。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18096"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 公开展览检索",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/public/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"找花鸟展\",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"校验响应\", () => { const a = pm.response.json().data; pm.expect(a.cards[0].kind).to.eql(\"show\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 一次提问串联检索与编排",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/public/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"帮我安排一条 15 分钟的花鸟看展路线\",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"校验响应\", () => { const a = pm.response.json().data; pm.expect(a.cards).to.have.length(3); pm.expect(a.steps.map(s=>s.tool)).to.eql([\"find_shows\",\"visit_route\"]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 游客不能读借展单",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/public/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"查我的借展进度\",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"校验响应\", () => { const a = pm.response.json().data; pm.expect(a.cards[0].kind).to.eql(\"login\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 空问题校验",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/public/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \" \",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 业务接口需要登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"我的借展统计\",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 不能由请求体自选身份",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/public/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"我的借展进度\",\n  \"localOnly\": true,\n  \"role\": \"ADMIN\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 本人进度（填入 token）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"我的借展进度\",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"校验响应\", () => { const a = pm.response.json().data; pm.expect(a.steps[0].tool).to.eql(\"my_loans\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 本人统计（填入 token）",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/agent/ask",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"我的借展统计\",\n  \"localOnly\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"校验响应\", () => { const a = pm.response.json().data; pm.expect(a.steps[0].tool).to.eql(\"my_overview\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

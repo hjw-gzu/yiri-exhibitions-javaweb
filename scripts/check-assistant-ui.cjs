@@ -16,6 +16,7 @@ const checks=[],errors=[],external=[];function ok(name,value=true){assert.ok(val
   await p.goto(base+'/login');await p.getByLabel('登录账号',{exact:true}).fill('demo_curator');await p.getByLabel('密码',{exact:true}).fill(process.env.DEMO_PASSWORD);
   await p.getByRole('button',{name:'登录工作台',exact:true}).click();await p.waitForURL('**/workspace');
   await p.goto(base+'/exhibitions/60001');await p.getByRole('button',{name:'打开小一策展助理',exact:true}).click();
+  await p.locator('.draft-switch').click();
   await p.locator('.assistant-source').first().waitFor();
   ok('读取真实已批准作品',await p.locator('.assistant-source').count()===5);
   ok('未配置状态明确',await p.locator('.assistant-connection').isVisible());
@@ -43,7 +44,7 @@ const checks=[],errors=[],external=[];function ok(name,value=true){assert.ok(val
    return r.fulfill({contentType:'application/json',body:envelope(fixture)});
   });
   await p.route('**/api/assistant/drafts/900000001/acceptance',async r=>{captured=r.request().postDataJSON();return r.fulfill({contentType:'application/json',body:envelope({...fixture,status:'ACCEPTED',acceptedJson:JSON.stringify(captured)})})});
-  await p.getByRole('button',{name:'打开小一策展助理',exact:true}).click();await p.locator('.assistant-source input').first().check();await p.getByLabel('说说你的策展想法',{exact:true}).fill('面向邻里的温柔风景展');
+  await p.getByRole('button',{name:'打开小一策展助理',exact:true}).click();if(await p.locator('.draft-switch').isVisible()) await p.locator('.draft-switch').click();await p.locator('.assistant-source input').first().check();await p.getByLabel('说说你的策展想法',{exact:true}).fill('面向邻里的温柔风景展');
   await p.getByRole('button',{name:'请小一起草',exact:true}).click();await p.getByLabel('展览介绍',{exact:true}).waitFor();
   await p.getByLabel('展览介绍',{exact:true}).fill('人工编辑过的最终文案');await p.getByRole('button',{name:'确认采用为展览介绍',exact:true}).click();await p.locator('.assistant-notice').waitFor();
   ok('界面替身流程传递人工编辑与原版本号',captured.body==='人工编辑过的最终文案'&&captured.expectedVersion===context.exhibition.version);

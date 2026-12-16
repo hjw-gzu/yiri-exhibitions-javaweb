@@ -56,26 +56,54 @@ public class AssistantModelClient {
         if (!configured())
             throw new BusinessException(
                     503, "AI_NOT_CONFIGURED", "小一还没有连接模型服务，请联系部署者完成配置。其他策展功能可正常使用。");
+        var body =
+                Map.of(
+                        "model",
+                        model,
+                        "stream",
+                        false,
+                        "max_tokens",
+                        2200,
+                        "thinking",
+                        Map.of("type", "disabled"),
+                        "response_format",
+                        Map.of("type", "json_object"),
+                        "messages",
+                        List.of(
+                                Map.of("role", "system", "content", system),
+                                Map.of("role", "user", "content", context)));
+        var choice = exchange(body, 65);
+        if (!"stop".equals(choice.path("finish_reason").asText())) {
+            LOG.warn("assistant response rejected reason=unfinished");
+            throw invalid();
+        }
+        String text = choice.path("message").path("content").asText();
+        if (text.isBlank() || text.length() > 18000) throw invalid();
+        return text;
+    }
+
+    // 与草稿共享受信任的 HTTPS 端点。每轮仅发送已注册的函数描述。
+    public com.fasterxml.jackson.databind.JsonNode turn(
+            List<Map<String, Object>> messages, List<Map<String, Object>> tools, int seconds) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("model", model);
+        body.put("stream", false);
+        body.put("thinking", Map.of("type", "disabled"));
+        body.put("temperature", 0.2);
+        body.put("max_tokens", 560);
+        body.put("messages", messages);
+        if (!tools.isEmpty()) body.put("tools", tools);
+        var choice = exchange(body, seconds);
+        if (!Set.of("stop", "tool_calls").contains(choice.path("finish_reason").asText()))
+            throw invalid();
+        return choice.path("message");
+    }
+
+    private com.fasterxml.jackson.databind.JsonNode exchange(Object body, int seconds) {
         try {
-            var body =
-                    Map.of(
-                            "model",
-                            model,
-                            "stream",
-                            false,
-                            "max_tokens",
-                            2200,
-                            "thinking",
-                            Map.of("type", "disabled"),
-                            "response_format",
-                            Map.of("type", "json_object"),
-                            "messages",
-                            List.of(
-                                    Map.of("role", "system", "content", system),
-                                    Map.of("role", "user", "content", context)));
             var request =
                     HttpRequest.newBuilder(endpoint)
-                            .timeout(Duration.ofSeconds(65))
+                            .timeout(Duration.ofSeconds(seconds))
                             .header("Authorization", "Bearer " + key)
                             .header("Content-Type", "application/json")
                             .POST(
@@ -89,13 +117,7 @@ public class AssistantModelClient {
             }
             if (response.body().length() > 200000) throw invalid();
             var choice = json.readTree(response.body()).path("choices").path(0);
-            if (!"stop".equals(choice.path("finish_reason").asText())) {
-                LOG.warn("assistant response rejected reason=unfinished");
-                throw invalid();
-            }
-            String text = choice.path("message").path("content").asText();
-            if (text.isBlank() || text.length() > 18000) throw invalid();
-            return text;
+            return choice;
         } catch (HttpTimeoutException e) {
             throw new BusinessException(504, "AI_TIMEOUT", "小一这次准备得有些久，请稍后重试。");
         } catch (InterruptedException e) {

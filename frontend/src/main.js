@@ -22,6 +22,7 @@ import './editorial-details.css';
 import './poster.css';
 import './gallery.css';
 import './desks.css';
+import './agent.css';
 import { reveal } from './reveal';
 import { installMotion } from './motion';
 

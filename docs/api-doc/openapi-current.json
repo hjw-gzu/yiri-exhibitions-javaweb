@@ -355,6 +355,37 @@
         ]
       }
     },
+    "/api/public/agent/ask": {
+      "post": {
+        "tags": [
+          "agent-controller"
+        ],
+        "summary": "小一访客问答：检索公开展览、作品与操作指南",
+        "operationId": "visit",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAgentReply"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/loans": {
       "get": {
         "tags": [
@@ -1870,6 +1901,42 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ResultArt"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/agent/ask": {
+      "post": {
+        "tags": [
+          "agent-controller"
+        ],
+        "summary": "小一业务问答：在本人可见范围查询借展、归还与异常统计",
+        "operationId": "member",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultAgentReply"
                 }
               }
             }
@@ -3561,6 +3628,136 @@
           },
           "data": {
             "$ref": "#/components/schemas/Slot"
+          }
+        }
+      },
+      "AgentQuestion": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          },
+          "trail": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 0
+            },
+            "maxItems": 4,
+            "minItems": 0
+          },
+          "exhibitionId": {
+            "type": "integer",
+            "format": "int64",
+            "exclusiveMinimum": 0
+          },
+          "loanId": {
+            "type": "integer",
+            "format": "int64",
+            "exclusiveMinimum": 0
+          },
+          "visibleTitles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 140,
+              "minLength": 0
+            },
+            "maxItems": 10,
+            "minItems": 0
+          },
+          "localOnly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "AgentReply": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            }
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            }
+          }
+        }
+      },
+      "Card": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "showId": {
+            "type": "string"
+          },
+          "fromDate": {
+            "type": "string"
+          },
+          "toDate": {
+            "type": "string"
+          }
+        }
+      },
+      "ResultAgentReply": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AgentReply"
+          }
+        }
+      },
+      "Step": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },

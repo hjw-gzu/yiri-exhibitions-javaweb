@@ -1,0 +1,102 @@
+[
+  {
+    "view": "home",
+    "viewport": 1366,
+    "content": 1366
+  },
+  {
+    "view": "chat",
+    "viewport": 1366,
+    "content": 1366
+  },
+  {
+    "view": "answer",
+    "viewport": 1366,
+    "content": 1366
+  },
+  {
+    "view": "detail",
+    "viewport": 1366,
+    "content": 1366
+  },
+  {
+    "view": "home",
+    "viewport": 390,
+    "content": 390
+  },
+  {
+    "view": "chat",
+    "viewport": 390,
+    "content": 390
+  },
+  {
+    "view": "answer",
+    "viewport": 390,
+    "content": 390
+  },
+  {
+    "view": "detail",
+    "viewport": 390,
+    "content": 390
+  },
+  {
+    "view": "home",
+    "viewport": 320,
+    "content": 320
+  },
+  {
+    "view": "chat",
+    "viewport": 320,
+    "content": 320
+  },
+  {
+    "view": "answer",
+    "viewport": 320,
+    "content": 320
+  },
+  {
+    "view": "detail",
+    "viewport": 320,
+    "content": 320
+  },
+  {
+    "view": "home",
+    "viewport": 768,
+    "content": 768
+  },
+  {
+    "view": "chat",
+    "viewport": 768,
+    "content": 768
+  },
+  {
+    "view": "answer",
+    "viewport": 768,
+    "content": 768
+  },
+  {
+    "view": "detail",
+    "viewport": 768,
+    "content": 768
+  },
+  {
+    "view": "home",
+    "viewport": 1024,
+    "content": 1024
+  },
+  {
+    "view": "chat",
+    "viewport": 1024,
+    "content": 1024
+  },
+  {
+    "view": "answer",
+    "viewport": 1024,
+    "content": 1024
+  },
+  {
+    "view": "detail",
+    "viewport": 1024,
+    "content": 1024
+  }
+]

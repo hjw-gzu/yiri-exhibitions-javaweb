@@ -1,4 +1,6 @@
 <script setup>
+import { inject } from 'vue';
+const askXiaoyi = inject('askXiaoyi');
 import IllustratedAction from '../components/IllustratedAction.vue';
 import { auth } from '../api';
 const stepRoles = [['ADMIN'], ['PROVIDER'], ['CURATOR'], ['PROVIDER','CURATOR'], ['CURATOR','STAFF'], ['CURATOR','STAFF'], ['CURATOR','STAFF','PROVIDER']];
@@ -16,7 +18,7 @@ const steps = [
   <div class="guide-page shell">
     <RouterLink class="back-link" to="/workspace">返回我的工作台</RouterLink>
     <header class="guide-heading">
-      <div><h1>完成一次策展</h1><p>从空间、作品到安心归还，按顺序完成这七步。</p><p class="guide-intro">这里的表单会写入真实数据库，图片会保存为文件。搬运、安装和检查在现场完成，再由对应人员如实登记。</p></div>
+      <div><h1>完成一次策展</h1><p>从空间、作品到安心归还，按顺序完成这七步。</p><p class="guide-intro">这里的表单会写入真实数据库，图片会保存为文件。搬运、安装和检查在现场完成，再由对应人员如实登记。</p><button class="work-ask guide-ask" @click="askXiaoyi()">有问题？问小一 ↗</button></div>
       <div class="guide-plates" aria-hidden="true">
         <img class="guide-plate-binding" src="/art/editorial/bamboo-album.webp" alt="" width="430" height="655" />
         <img class="guide-plate-birds" src="/art/editorial/flowers-and-birds.webp" alt="" width="690" height="694" />

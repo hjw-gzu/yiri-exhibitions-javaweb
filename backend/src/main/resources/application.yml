@@ -29,6 +29,7 @@ mybatis-plus:
     banner: false
 app:
   assistant:
+    chat-per-hour: ${ASSISTANT_CHAT_PER_HOUR:24}
     api-key: ${DEEPSEEK_API_KEY:}
     base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
     model: ${DEEPSEEK_MODEL:deepseek-v4-pro}

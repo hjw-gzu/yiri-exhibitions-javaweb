@@ -9,6 +9,13 @@ const mobileOpen = ref(false);
 const menuToggle = ref(null);
 const assistantMount = ref(null);
 provide('assistantMount', assistantMount);
+const xiaoyi = ref(null);
+function askXiaoyi(options = {}) {
+  if (mobileOpen.value) menuToggle.value?.focus();
+  closeMenu();
+  xiaoyi.value?.open(options);
+}
+provide('askXiaoyi', askXiaoyi);
 function closeMenu(returnFocus = false) {
   if (!mobileOpen.value) return;
   mobileOpen.value = false;
@@ -61,6 +68,10 @@ function logout() {
           策展工作台
           <span aria-hidden="true">↗</span>
         </RouterLink>
+        <button class="ask-nav" type="button" aria-haspopup="dialog" @click="askXiaoyi()">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-6 4v-4H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9v3m4-3v3m4-3v3" stroke="currentColor" stroke-width="2"/></svg>
+          问小一
+        </button>
       </nav>
       <div class="header-account" v-if="auth.user">
         <RouterLink class="account-link" to="/workspace" @click="closeMenu()">
@@ -81,7 +92,7 @@ function logout() {
       </div>
     </div>
   </header>
-  <main id="main"><RouterView /><CuratorAssistant /></main>
+  <main id="main"><RouterView /><CuratorAssistant ref="xiaoyi" /></main>
   <footer class="footer">
     <div class="footer-top">
       <RouterLink class="footer-brand" to="/">

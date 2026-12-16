@@ -1,0 +1,164 @@
+/* 小一：雾蓝书脊、档案索引、纸质图版。 */
+#app .ask-nav, #app .work-ask, #app .draft-switch, #app .back-to-agent {
+ display:inline-flex; align-items:center; gap:7px; border:var(--rule); background:var(--cream); border-radius:7px;
+ color:var(--ink); padding:8px 13px; font:700 14px/1.4 var(--cjk); box-shadow:var(--tap); white-space:nowrap; cursor:pointer;
+}
+#app .work-ask {margin-block:14px 6px; background:var(--sky-soft)}
+#app .back-to-agent {background:var(--surface);margin:0 0 16px}
+#app .assistant-panel.ask-mode {
+ inset:0; margin:auto; width:min(1010px,96vw); height:min(830px,94dvh);
+ background:var(--surface); color:var(--ink); border:var(--frame); border-radius:15px;
+ box-shadow:7px 7px #000; overflow:hidden; font:500 15px/1.55 var(--cjk); text-align:left
+}
+#app .ask-mode::backdrop {background:rgb(14 27 40 / 50%)}
+#app .ask-mode .assistant-top {
+ grid-template-columns:78px minmax(0,1fr) auto auto; padding:4px 22px 4px 17px; gap:20px;
+ background:var(--grain),var(--mount);border-bottom:var(--frame)
+}
+#app .ask-mode .assistant-mascot {width:72px;height:98px;cursor:pointer}
+#app .ask-mode .assistant-top h2 {font:900 31px/1.15 var(--display);margin:0 0 5px; color:var(--ink)}
+#app .ask-mode .assistant-top p {font:600 13px/1.45 var(--cjk); color:#233f51}
+#app .ask-mode .assistant-close {grid-column:4;align-self:center;background:var(--surface);margin:0}
+#app .yi {flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:26% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.yi * {box-sizing:border-box}
+#app .yi :where(button,a) {border:0;background:none;color:inherit;font:inherit;min-height:32px;cursor:pointer;padding:0;text-align:left;text-decoration:none;transition:transform .16s,box-shadow .16s,background-color .16s}
+#app .yi :is(button,a):disabled {cursor:default;opacity:.58}
+#app .yi :is(button,a):focus-visible,#app .ask-nav:focus-visible,#app .work-ask:focus-visible {outline:3px solid #17518a;outline-offset:3px}
+#app .yi-bar {grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:14px; background:var(--ice);border-right:var(--rule)}
+#app .yi-bar button {font-size:13px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+#app .yi-bar .yi-tree-btn {display:none}
+#app .yi-bar .yi-open-shelf {padding:6px 9px;background:var(--surface);border:var(--rule);border-radius:6px;box-shadow:2px 2px #000}
+#app .yi-bar [aria-pressed=true] {background:var(--cream)}
+.yi-map {grid-column:1;grid-row:2;padding:0 15px 22px;overflow:auto;overscroll-behavior:contain;background:var(--ice);border-right:var(--rule);min-width:0}
+.yi-map-title,.yi-heading,.yi-privacy {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.yi-map-title {border-top:1px solid #7992a0;padding-top:16px}
+.yi-map-title strong {font:800 19px/1.3 var(--display)}
+#app .yi-map-title button,#app .yi-heading button:not(.yi-press),#app .yi-wait button {font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.yi-index {display:grid;grid-template-columns:32px 1fr;align-items:center;gap:23px 10px;position:relative;margin:28px 0 23px;font-size:14px}
+.yi-index::before {content:"";position:absolute;left:15px;inset-block:8px;width:2px;background:#000}
+.yi-index-number {display:grid;place-items:center;position:relative;aspect-ratio:1;border:var(--rule);border-radius:50%;background:var(--surface);font:600 13px var(--mono)}
+.yi-index-number:first-child {background:var(--cream)}
+#app .yi-map p {font-size:13px;color:#344e5d;line-height:1.75}
+.yi-tree {margin:14px 0}
+.yi-twig {margin:10px 2px 15px calc(var(--depth) * 9px);position:relative}
+#app .yi-node {display:block;width:100%;padding:9px;border-left:2px solid #587589;font-size:14px;overflow-wrap:anywhere}
+.yi-node small {display:block;font:600 12px/1.6 var(--mono);color:#284454;margin-bottom:3px}
+.yi-node span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#app .yi-node[aria-current] {background:var(--surface);border:var(--rule);border-radius:7px;box-shadow:var(--tap);font-weight:700}
+#app .yi-pair {font-size:12px;font-weight:700;color:#264c64;margin:0 10px;text-decoration:underline;text-underline-offset:3px}
+.yi-main {min-width:0;min-height:0;grid-row:1/3;grid-column:2;display:flex;flex-direction:column;position:relative}
+.yi-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#789aaf transparent;padding:24px 28px;display:flex;flex-direction:column}
+.yi-scroll:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+#app .yi h3 {font:800 23px/1.4 var(--display);color:var(--ink);margin:6px 0 12px;overflow-wrap:anywhere}
+#app .yi p {margin:0}
+.yi-welcome {margin-block:auto;padding:4px 0 15px}
+#app .yi-welcome h3 {font-size:clamp(26px,3vw,38px);margin:0 0 5px;letter-spacing:-.035em}
+.yi-welcome p,.yi-collection>p {color:var(--muted)}
+.yi-prints {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 4px 10px}
+#app .yi-prints button {position:relative;background:var(--surface);border:var(--rule);padding:7px 7px 3px;box-shadow:4px 4px #000;transform:rotate(-2.5deg);font-weight:800}
+#app .yi-prints button:nth-child(2){transform:translateY(-7px) rotate(2deg)}
+#app .yi-prints button:nth-child(3){transform:rotate(-1deg)}
+.yi-prints img {width:100%;height:clamp(87px,15vh,147px);object-fit:cover;display:block;border:1px solid}
+.yi-prints span {display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:7px 2px}
+.yi-prints small {position:absolute;top:-7px;right:12px;background:var(--cream);border:2px solid;padding:2px 6px;font:600 12px var(--mono)}
+.yi-empty {margin-block:30px;display:grid;justify-items:start;gap:15px}
+.yi-answers {display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.yi-answers.duet {grid-template-columns:repeat(2,minmax(0,1fr))}
+.yi-answer {min-width:0;overflow-wrap:anywhere;animation:yi-in .26s ease-out}
+@keyframes yi-in {from{transform:translateY(9px);opacity:.35}}
+.yi-kicker {font:600 13px var(--mono);background:var(--sky-soft);border-left:3px solid;padding:3px 9px;color:var(--accent)}
+#app .yi-text {line-height:1.85;white-space:pre-line;font-size:16px;user-select:text;color:#172530}
+.yi-text::selection {background:var(--cream);color:var(--ink)}
+.yi-trace,.yi-related,.yi-tools,.yi-chips,.yi-order {display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px}
+.yi-trace {margin:15px 0 8px;font:600 12px/1.6 var(--mono);color:#364d5c}
+.yi-trace b {font-size:12px;color:#1a425c}
+.yi-trace span::before {content:"→ ";font-family:var(--cjk)}
+.yi-related {margin:10px 0 18px}
+#app .yi-related button,#app .yi-chips button,#app .yi-order button {display:inline-block;background:var(--surface);border:var(--rule);border-radius:7px;font-size:13px;font-weight:700;padding:5px 10px}
+#app .yi-related button:first-child {background:var(--mount)}
+#app .yi-related button:last-child:not(:first-child){background:var(--cream)}
+.yi-record,.yi-saved {display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1.5px solid #222}
+.yi-record img,.yi-saved img {width:100px;height:84px;object-fit:cover;border:var(--rule);border-radius:6px}
+.yi-saved img{width:63px;height:60px}
+.yi-record img,.yi-saved img{object-fit:contain;background:#f5f2eb}
+.yi-data,.yi-saved>div {min-width:0;overflow-wrap:anywhere}
+#app .yi-data .yi-title,#app .yi-saved a {font-size:17px;font-weight:800;line-height:1.4}
+.yi-title span {color:var(--accent)}
+.yi-data small,.yi-saved small {display:block;color:#3c505e;font-size:13px;line-height:1.6}
+#app .yi-tools :is(button,a) {font-size:13px;font-weight:700;color:#1a4866;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
+.yi-saved b {font:600 14px var(--mono)}
+.yi-order {margin-left:auto;gap:5px;flex-shrink:0}
+.duet .yi-record {align-items:flex-start;gap:10px}
+.duet .yi-record img {width:74px;height:78px;flex-shrink:0;object-fit:contain;background:#f5f2eb}
+#app .duet h3 {font-size:18px}
+#app .duet .yi-text {font-size:14px}
+.yi-notice,.yi-error {font-size:14px;font-weight:700;background:var(--cream);color:#111;padding:7px 16px;overflow-wrap:anywhere}
+.yi-compose {border-top:var(--rule);padding:14px 25px;background:var(--paper);flex-shrink:0}
+.yi-chips {gap:7px;margin-bottom:12px}
+#app .yi-chips button {font-size:13px;border-radius:20px}
+.yi-input {display:flex;align-items:flex-end;gap:8px;padding:7px;background:var(--surface);border:var(--rule);box-shadow:var(--tap);border-radius:10px}
+.yi-input:focus-within {outline:3px solid #6489a3;outline-offset:1px}
+#app .yi .yi-input textarea {flex:1;min-width:0;resize:none;background:none;box-shadow:none;border:0;font:500 15px/1.6 var(--cjk);margin:0;padding:6px;min-height:44px;max-height:86px;outline:none;color:var(--ink)}
+#app .yi-input textarea::placeholder {color:#485962}
+#app .yi .yi-press {background:var(--cream);border:var(--rule);border-radius:6px;box-shadow:2px 2px #000;min-height:42px;padding:7px 13px;white-space:nowrap;font-weight:800;color:var(--ink)}
+.yi-privacy {margin-top:13px;color:#394e5a;font-size:12px}
+.yi-privacy label {display:flex;align-items:center;white-space:nowrap;gap:5px;cursor:pointer}
+#app .yi-privacy input {margin:0;accent-color:#203f56;width:17px;height:17px}
+.yi-progress {height:9px;background:var(--ice);border:2px solid;border-radius:4px;margin:24px 0 13px;overflow:hidden}
+.yi-progress i {display:block;background:#315d74;height:100%;width:40%;animation:yi-load 1.2s alternate infinite}
+@keyframes yi-load {to{transform:translateX(150%)}}
+@media(hover:hover){
+ #app .yi :is(.yi-prints button,.yi-press,.yi-chips button,.yi-related button):hover:not(:disabled),#app .ask-nav:hover,#app .work-ask:hover {transform:translate(-2px,-3px) rotate(0);box-shadow:4px 5px #000}
+ #app .yi :is(.yi-title,.yi-tools button,.yi-node):hover {background:var(--ice);text-decoration:underline}
+}
+#app .yi :is(.yi-press,.yi-prints button,.yi-chips button,.yi-related button):active:not(:disabled),#app .ask-nav:active {transform:translate(2px,2px);box-shadow:none}
+@media(max-width:1040px){
+ #app .yi {grid-template-columns:230px minmax(0,1fr)}
+ #app .header nav {gap:15px}
+}
+@media(max-width:759px) {
+ #app .assistant-panel.ask-mode {inset:0;width:100vw;height:100dvh;border-radius:0;border-width:0;box-shadow:none}
+ #app .ask-mode .assistant-top {grid-template-columns:44px minmax(0,1fr) auto auto;gap:9px;padding:0 13px}
+ #app .ask-mode .assistant-top h2 {font-size:23px;margin:0}
+ #app .ask-mode .assistant-top p {display:none}
+ #app .ask-mode .assistant-mascot {width:43px;height:66px;margin-block:3px}
+ #app .draft-switch {font-size:12px;padding:6px 8px}
+ #app .yi {display:flex;flex-direction:column}
+ #app .yi-bar {border:0;border-bottom:var(--rule);gap:10px;padding:8px 15px}
+ #app .yi-bar .yi-tree-btn {display:inline-flex}
+ .yi-map:not(.mobile-tree),.yi-main.hide-mobile {display:none}
+ .yi-map,.yi-main {flex:1;border:0}
+ .yi-map-title {border:0}
+ .yi-scroll {padding:16px}
+ .yi-compose {padding:12px 13px max(12px,env(safe-area-inset-bottom))}
+ .yi-chips {gap:6px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:3px;margin-bottom:6px;scrollbar-width:thin}
+ #app .yi-chips button {font-size:12px;flex:none}
+ .yi-prints {gap:8px;margin:25px 0 8px}
+ #app .yi-prints button {padding:4px;font-size:12px;box-shadow:2px 3px #000}
+ .yi-prints small {font-size:10px;right:6px}
+ .yi-prints img {height:clamp(80px,14vh,130px)}
+ .yi-prints span {padding:4px 0 0}
+ #app .yi .yi-input textarea {font-size:16px;padding:4px}
+ .yi-privacy {font-size:11px;line-height:1.5;margin-top:10px}
+ .yi-privacy>span {max-width:65%;text-align:right}
+ .yi-answer h3 {font-size:20px}
+ .yi-answers.duet {grid-template-columns:1fr}
+ .duet .yi-answer:first-child {border-bottom:2px solid}
+ .yi-record,.yi-saved {gap:10px;flex-wrap:wrap}
+ .yi-record img {width:69px;height:71px}
+ .yi-data,.yi-saved>div:not(.yi-order) {flex:1}
+ .yi-order {width:100%;justify-content:flex-end}
+ .yi-saved {gap:6px}
+ .yi-tools {gap:3px 12px}
+ .yi-heading {flex-wrap:wrap}
+}
+@media(max-height:560px){#app .ask-mode .assistant-mascot{height:54px;width:40px}.yi-chips,.yi-privacy span{display:none}.yi-compose{padding-block:6px}.yi-privacy{margin-top:7px}#app .ask-mode .assistant-top p{display:none}}
+@media(prefers-reduced-motion:reduce){#app .yi * {transition:none!important;animation:none!important}}
+
+
+#app .yi .yi-term {
+ display:inline; border:0; padding:0; margin:0; background:none; box-shadow:none; color:#1f5174;
+ font:inherit; font-weight:800; min-height:0; text-decoration:underline; text-decoration-thickness:2px;
+ text-underline-offset:.21em; text-decoration-color:#84a9c6; cursor:pointer; white-space:normal;
+}
+#app .yi .yi-term:hover, #app .yi .yi-term:focus-visible {color:var(--ink);background:var(--cream)}

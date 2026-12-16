@@ -1,6 +1,6 @@
 # 一日策展接口设计
 
-当前版本按 HTTP 方法和路径共计 66 项操作，包括 60 项核心业务及 6 项策展助手操作。下文 A01—A58 对应第二周交付，账号调整历史及助手操作见本页末尾。注册成功返回 201，健康探针在数据库可用时返回 200、不可用时返回 503。[当前 OpenAPI](openapi-current.json) · [早期接口导出](openapi-1.0.0.json) · [注册与探针实测](../api-test/final/submission-audit.json)
+当前版本按 HTTP 方法和路径共计 68 项操作，包括 60 项核心业务及 8 项助手操作。下文 A01—A58 对应第二周交付，账号调整历史及助手操作见本页末尾。注册成功返回 201，健康探针在数据库可用时返回 200、不可用时返回 503。[当前 OpenAPI](openapi-current.json) · [早期接口导出](openapi-1.0.0.json) · [注册与探针实测](../api-test/final/submission-audit.json)
 
 依据：`../requirements.md`、`../database-design.md`、`../course-requirements-checklist.md`。表名与约束以数据库设计和 `database/schema.sql` 为准；接口使用驼峰 DTO/VO，不直接返回 Entity。
 
@@ -309,4 +309,15 @@ A29 返回展览和权限内成员 ID；A38 保留原字段并增加 handovers�
 
 ## 小一策展助理（2026-11-09）
 
-新增 6 个 JWT/CURATOR 接口，完整契约与错误码见[策展助理设计](../curator-assistant.md)。当前 OpenAPI 导出为 66 个操作。请求样例见 `../api-test/assistant.postman_collection.json`。
+新增 6 个 JWT/CURATOR 接口，完整契约与错误码见[策展助理设计](../curator-assistant.md)。该阶段 OpenAPI 导出为 66 个操作。请求样例见 `../api-test/assistant.postman_collection.json`。
+
+## 小一对话与工具调用（2026-12-17）
+
+| 方法和路径 | 可用身份 | 响应范围 |
+|---|---|---|
+| POST /api/public/agent/ask | 游客 | 已公开的展览、作品、操作指南。附带令牌也按游客处理 |
+| POST /api/agent/ask | 四类已登录账号 | 按当前账号的角色和业务归属查询进度与统计 |
+
+正文由 AgentQuestion 接收。question 必填，最多 500 字。trail 最多带上当前分支最近 4 问，visibleTitles 最多带上 10 个公开标题。exhibitionId 和 loanId 为可选正整数，仅用于定位。localOnly 为 true 时跳过模型。身份取自服务端，未知字段和非法参数返回 400，业务接口缺少有效令牌时返回 401。
+
+成功响应为 Result 包裹的 AgentReply。mode 标记 agent 或 local，steps 列出实际工具与结果卡片数量，cards 使用后端查到的标题、日期和编号。未授权单据与不存在的单据均返回无匹配记录。详见[实现说明](../小一Agent.md)和[测试集合](../api-test/20261217/agent.postman_collection.json)。

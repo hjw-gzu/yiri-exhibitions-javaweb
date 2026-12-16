@@ -6,6 +6,12 @@ import RemoteSelect from './RemoteSelect.vue';
 import PageControls from './PageControls.vue';
 import CuratorDoll from './CuratorDoll.vue';
 import '../assistant.css';
+import AgentChat from './AgentChat.vue';
+const mode = ref('chat'), chat = ref(null), asking = ref(false);
+function switchTo(next) {
+  mode.value = next;
+  if (next === 'chat') nextTick(() => chat.value?.focusBox());
+}
 
 const route = useRoute();
 const assistantMount = inject('assistantMount');
@@ -38,10 +44,13 @@ function safeLink(url) { return /^https:\/\/[^\s<>]+$/.test(url || '') ? url : '
 function initialShow() {
   return route.query.show || (/\/exhibitions\/\d+/.test(route.path) ? route.params.id : '') || '';
 }
-async function open() {
+defineExpose({ open });
+async function open(options = {}) {
+  mode.value = 'chat';
   returnFocus = document.activeElement;
   opened.value = true;
   await nextTick(); dialog.value.showModal();
+  chat.value?.start(options.promptText || '');
   if (!curator.value) return;
   error.value = '';
   try {
@@ -50,6 +59,7 @@ async function open() {
   } catch (e) { error.value = e.message; }
 }
 function close() {
+  chat.value?.stop();
   const wasOpen = opened.value;
   dialog.value?.close(); opened.value = false;
   if (wasOpen) nextTick(() => (returnFocus?.isConnected ? returnFocus : launcher.value)?.focus());
@@ -76,6 +86,7 @@ async function loadContext() {
 }
 watch(exhibitionId, loadContext);
 watch(kind, () => { chosen.value = []; error.value = ''; });
+watch(() => route.fullPath, () => { if (opened.value) close(); });
 watch(() => auth.user?.id, () => {
   controller?.abort(); contextRequest++; close(); exhibitionId.value = ''; context.value = null;
   history.value = null; draft.value = null; instruction.value = ''; service.value = null;
@@ -153,7 +164,7 @@ onBeforeUnmount(() => controller?.abort());
       </button>
       <div class="assistant-entry-copy">
         <h2>策展助理 · 小一</h2>
-        <p>构思展览、起草展签</p>
+        <p>查展、问借展、写展签</p>
         <button class="assistant-entry-motion" :aria-pressed="!moving" @click="moving = !moving">{{ moving ? '暂停动作' : '开启动作' }}</button>
       </div>
       <button ref="launcher" class="assistant-entry-action" aria-label="打开小一策展助理" aria-haspopup="dialog" @click="open">
@@ -164,13 +175,17 @@ onBeforeUnmount(() => controller?.abort());
       </button>
     </section>
   </Teleport>
-  <dialog ref="dialog" class="assistant-panel" aria-labelledby="assistant-title" @cancel.prevent="close" @close="opened = false">
+  <dialog ref="dialog" class="assistant-panel" :class="{ 'ask-mode': mode === 'chat' }" aria-labelledby="assistant-title" @cancel.prevent="close" @close="opened = false">
     <div class="assistant-top">
-      <button class="assistant-mascot" aria-label="向小一打招呼" @click="dollView?.greet()"><CuratorDoll v-if="opened" ref="dollView" :reading="busy" :paused="!moving" /></button>
-      <div><h2 id="assistant-title">和小一一起策展</h2><p>{{ busy ? '我在整理作品资料，请稍等一会儿。' : '从一个想法，到一份可以落笔的展览。' }}</p></div>
+      <button class="assistant-mascot" aria-label="向小一打招呼" @click="dollView?.greet()"><CuratorDoll v-if="opened" ref="dollView" :reading="busy || asking" :paused="!moving" /></button>
+      <div v-if="mode === 'chat'" class="agent-name"><h2 id="assistant-title">问小一</h2><p>一日策展  /  看展与借展服务</p></div>
+      <div v-else><h2 id="assistant-title">和小一一起策展</h2><p>{{ busy ? '我在整理作品资料，请稍等一会儿。' : '从一个想法，到一份可以落笔的展览。' }}</p></div>
+      <button v-if="curator && mode === 'chat'" class="draft-switch" :disabled="asking" @click="switchTo('draft')">策展草稿 ↗</button>
       <button class="assistant-close" aria-label="关闭策展助理" @click="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
     </div>
-    <div class="assistant-scroll">
+    <AgentChat ref="chat" v-show="mode === 'chat'" @reading="asking = $event" @close="close" @draft="switchTo('draft')" />
+    <div v-if="mode === 'draft'" class="assistant-scroll">
+      <button class="back-to-agent" @click="switchTo('chat')">← 返回小一对话</button>
       <div class="assistant-welcome" v-if="!curator">
         <h3>作品、空间，还有你的想法。</h3>
         <p>小一可以根据已批准的借展作品，和策展人一起起草展览介绍、打磨作品展签。每份文案都能编辑，再由策展人确认采用。</p>
@@ -234,7 +249,7 @@ onBeforeUnmount(() => controller?.abort());
         <p v-if="error" class="assistant-error" role="alert">{{ error }}</p><p v-if="notice" class="assistant-notice" role="status">{{ notice }}</p>
       </template>
     </div>
-    <div class="assistant-bottom"><span>小一 · 一日策展的立体伙伴</span><button :aria-pressed="!moving" @click="moving = !moving">{{ moving ? '暂停动作' : '开启动作' }}</button></div>
+    <div class="assistant-bottom"><span>{{ mode === 'chat' ? '审批和签收由本人确认' : '小一 · 一日策展的立体伙伴' }}</span><button :aria-pressed="!moving" @click="moving = !moving">{{ moving ? '暂停动作' : '开启动作' }}</button></div>
   </dialog>
 </template>
 <style scoped>

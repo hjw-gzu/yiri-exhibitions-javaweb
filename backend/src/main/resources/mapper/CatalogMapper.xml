@@ -50,6 +50,24 @@
         LIMIT #{size}
         OFFSET #{offset}
     </select>
+    <select id="searchPublic" resultType="map">
+        SELECT <include refid="publicColumns"/>
+        FROM exhibition e JOIN venue v ON v.id=e.venue_id
+        WHERE <include refid="publicVisible"/>
+        <if test="keyword != null and keyword != ''">
+            AND (LOCATE(#{keyword},e.title)>0 OR LOCATE(#{keyword},v.city)>0
+                OR LOCATE(#{keyword},v.name)>0 OR CONVERT(e.code USING utf8mb4)=#{keyword} OR EXISTS (
+                    SELECT 1 FROM loan_order l
+                    JOIN exhibit x ON x.id=l.exhibit_id AND x.enabled=1
+                    JOIN artwork a ON a.id=x.artwork_id AND a.enabled=1
+                    JOIN attachment f ON f.artwork_id=a.id AND f.purpose='ARTWORK_PROMO'
+                        AND f.public_authorized=1 AND f.bound_at IS NOT NULL
+                    WHERE l.exhibition_id=e.id AND l.status NOT IN ('SUBMITTED','REJECTED','CANCELLED')
+                    AND (LOCATE(#{keyword},a.title)>0 OR LOCATE(#{keyword},a.author_name)>0)))
+        </if>
+        ORDER BY (e.closing_date &gt;= CURRENT_DATE) DESC, e.opening_date DESC,e.id DESC
+        LIMIT 8
+    </select>
     <select id="countPublicExhibitions" resultType="long">
         SELECT COUNT(*)
         FROM exhibition e
@@ -270,8 +288,8 @@
         </if>
         <if test="keyword != null and keyword != ''">
             AND (a.title LIKE CONCAT('%',#{keyword},'%')
-            OR x.code LIKE CONCAT('%',#{keyword},'%')
-            OR l.order_no LIKE CONCAT('%',#{keyword},'%'))
+            OR CONVERT(x.code USING utf8mb4) LIKE CONCAT('%',#{keyword},'%')
+            OR CONVERT(l.order_no USING utf8mb4) LIKE CONCAT('%',#{keyword},'%'))
         </if>
         <if test="from != null">
             AND l.entry_date &gt;= #{from}
