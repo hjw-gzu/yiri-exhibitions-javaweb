@@ -14,7 +14,7 @@
 
 ## 技术与数据
 
-后端采用 Java 21、Spring Boot 3.x、Maven、MyBatis-Plus、MySQL 8、jjwt、BCrypt 和 Knife4j。Controller、Service、Mapper分层，使用Entity、DTO、VO和统一Result。前端使用 Vue 3、Vue Router 和 Vite，采用雾蓝和低饱和粉色、奶油黄操作按钮与黑色轮廓。页面支持键盘操作和减少动态效果设置。Three.js形象、DeepSeek和高级动效属于扩展功能。
+后端采用 Java 21、Spring Boot 3.x、Maven、MyBatis-Plus、MySQL 8、jjwt、BCrypt 和 Knife4j。Controller、Service、Mapper分层，使用Entity、DTO、VO和统一Result。前端使用 Vue 3、Vue Router 和 Vite，在雾蓝和米白底上使用黑色轮廓，主操作以奶油黄突出显示。页面支持键盘操作和减少动态效果设置。Three.js形象、DeepSeek和高级动效属于扩展功能。
 
 数据库18张表、2363条初始记录、56个外键、87个非主键索引。17张主要业务及审计表各不少于10条；助手请求历史表由实际使用产生，初始为空。66个REST操作包括60个核心操作和6个助手操作。正常借展有七个状态，包含损伤复核分支、逐日资源占用、布局版本检查和多表事务。
 

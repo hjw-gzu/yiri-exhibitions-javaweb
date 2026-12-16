@@ -4,11 +4,11 @@
 @font-face { font-family: Inter; font-weight: 500; src: url('/type/inter.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; font-weight: 600; src: url('/type/jetbrainsmono.woff2') format('woff2'); font-display: swap; }
 :root {
-  --paper: #f5f5f0; --surface: #fffefa; --ink: #0a0a0a; --muted: #45454e;
-  --pink: #efabc2; --pink-soft:#f8dce4; --blush:#fcedf1;
-  --sky:#aacdea; --sky-soft:#e0edf7; --cream:#f6df96;
-  --mint:#c4dece; --lilac:#d3c8e9; --apricot:#f3c5af;
-  --green:#223d58; --accent:#833151; --line:#9d9da0; --control-line:#000;
+  --paper: #f6f5ee; --surface: #fffefa; --ink: #0a0a0a; --muted: #45454e;
+  --mount: #aecbdc; --parchment:#f3f0e6; --ice:#e1ebf0;
+  --sky:#a0c2da; --sky-soft:#e1ecf3; --cream:#f3dfa0;
+  --mint:#c4dece; --lilac:#c2cfde; --apricot:#ebcca1;
+  --green:#223d58; --accent:#1e4664; --line:#9d9da0; --control-line:#000;
   --rule:2px solid #000; --frame:3px solid #000;
   --lift:5px 5px 0 #000; --tap:3px 3px 0 #000; --button-radius:7px;
   --cjk:'Noto Sans SC','HarmonyOS Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
@@ -20,7 +20,7 @@
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.14' filter='url(%23n)'/%3E%3C/svg%3E");
   color:var(--ink); background:var(--paper); font-family:var(--body); font-synthesis:weight;
 }
-::selection { color:var(--ink); background:var(--pink); }
+::selection { color:var(--ink); background:var(--mount); }
 body { color:var(--ink); font-family:var(--body); }
 #app :is(h1,h2,h3,h4,.brand-name,.footer-brand) { font-family:var(--display); font-weight:800; letter-spacing:-.02em; }
 #app :is(time,.loan-number,.card-bottom,.micro-label,.section-aside,.cover-facts,.status,.folio-page-number,.exhibition-code,.work-number,.promenade-page) {
@@ -31,7 +31,7 @@ body { color:var(--ink); font-family:var(--body); }
   border-bottom:var(--frame); box-shadow:none; gap:18px;
 }
 #app .brand-seal {
-  font:bold 20px/1 var(--cjk); color:var(--ink); background:var(--pink);
+  font:bold 20px/1 var(--cjk); color:var(--ink); background:var(--mount);
   border:var(--frame); box-shadow:var(--tap); rotate:-6deg; width:43px; height:50px; border-radius:5px;
 }
 #app .brand-name { font-size:25px; line-height:1.12; letter-spacing:.04em; }
@@ -54,7 +54,7 @@ body { color:var(--ink); font-family:var(--body); }
   transition:translate .15s ease-out,box-shadow .15s ease-out,background-color .15s;
 }
 #app :is(.btn:not(.outline),.plan-tools .btn,.assistant-result-actions .btn){background:var(--cream)}
-#app :is(.header .btn,.assistant-launch,.desk-buttons .btn,.auth-submit) { background:var(--pink); }
+#app :is(.header .btn,.assistant-launch,.desk-buttons .btn,.auth-submit) { background:var(--cream); }
 #app :is(.btn,.circle-link,.assistant-entry-action,.folio-arrows button,.promenade-navigation button,.page-controls button,.pagination button,.mobile-menu,.assistant-close,.desk-buttons button,.desk-heading button,.desk-line button,.remote-select button,.export-button,.plan-tools button,.recovery-actions button,.task-expand,.handover-print-action,.assistant-result-actions button,.assistant-new,.quiet-button,.loan-search button):not(:disabled):hover {
   translate:-2px -2px; box-shadow:var(--lift); background:var(--sky); color:var(--ink);
 }
@@ -62,7 +62,7 @@ body { color:var(--ink); font-family:var(--body); }
   translate:var(--offset,2px) var(--offset,2px); box-shadow:none; transition-duration:50ms;
 }
 #app :is(.folio-arrows button,.circle-link,.promenade-navigation button,.assistant-close) { padding:0; width:42px; height:42px; border-radius:50%; }
-#app :is(.circle-link,.assistant-entry-action) { background:var(--pink); }
+#app :is(.circle-link,.assistant-entry-action) { background:var(--mount); }
 #app :is(.folio-arrows,.promenade-navigation) { gap:10px; }
 #app :is(.folio-arrows,.circle-link,.promenade-navigation) svg { stroke-width:2; }
 #app :is(input:not([type=radio],[type=checkbox],[type=range],[type=hidden]),select,textarea) {
@@ -75,17 +75,17 @@ body { color:var(--ink); font-family:var(--body); }
 #app :is(input[type=checkbox],input[type=radio]) { accent-color:#194d71; }
 #app .status { color:var(--ink); background:var(--mint); border:var(--rule); font-size:13px; font-weight:700; border-radius:5px; padding:3px 8px; }
 #app .status::before { width:6px; height:6px; }
-#app .status:is([data-status=COLLECTING],[data-status=SUBMITTED],[data-status=PENDING_RETURN]) { background:var(--pink-soft); }
+#app .status:is([data-status=COLLECTING],[data-status=SUBMITTED],[data-status=PENDING_RETURN]) { background:var(--parchment); }
 #app .status:is([data-status=READY],[data-status=RECEIVED],[data-status=APPROVED]) { background:var(--sky); }
 #app .status:is([data-status=INSTALLED],[data-status=DISMANTLING]) { background:var(--lilac); }
 #app .status:is([data-status=ENDED],[data-status=DRAFT],[data-status=CANCELLED]) { background:#e7e7e5; }
 #app .status:is([data-status=EXCEPTION],[data-status=REJECTED]) { background:var(--apricot); }
-#app :is(.action-error,.assistant-error,.form-message.is-error,.error-state,.delete-art) { color:#6c193e; background:var(--pink-soft); border:var(--rule); border-radius:6px; padding:12px; }
+#app :is(.action-error,.assistant-error,.form-message.is-error,.error-state,.delete-art) { color:#802f10; background:#fff0d4; border:var(--rule); border-radius:6px; padding:12px; }
 #app :is(.save-notice,.assistant-notice,.form-message.is-success) { color:var(--ink); background:var(--mint); border:var(--rule); padding:10px; }
 #app .footer { background:#000; color:#fff; }
 #app .footer-top { border-color:#fff; }
 #app .footer :is(span,.footer-bottom) { color:var(--sky-soft); }
-#app .footer a:hover { color:var(--pink); }
+#app .footer a:hover { color:var(--mount); }
 #app .footer-brand { font-size:clamp(25px,3.1vw,48px); }
 #app .footer-brand span { font:500 15px/1.6 var(--body); }
 #app :focus-visible { outline:3px solid #194b9e; outline-offset:4px; }
