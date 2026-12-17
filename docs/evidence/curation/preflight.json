@@ -1,0 +1,174 @@
+[
+  {
+    "name": "未填申请备注时仍有提交人、操作时间与业务说明",
+    "actual": 3,
+    "expected": 3,
+    "passed": true
+  },
+  {
+    "name": "不同展览同时占同一展位",
+    "actual": [
+      200,
+      409
+    ],
+    "expected": [
+      200,
+      409
+    ],
+    "passed": true
+  },
+  {
+    "name": "失败方方案未部分保存",
+    "actual": [
+      0,
+      1
+    ],
+    "expected": [
+      0,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "name": "布局第二项冲突，旧分配、展签与版本全部恢复",
+    "actual": {
+      "layoutVersion": 1,
+      "items": [
+        {
+          "id": "35",
+          "loanId": "61021",
+          "slotId": "61022",
+          "labelText": "折页练习 / 铅笔与纸"
+        },
+        {
+          "id": "36",
+          "loanId": "61022",
+          "slotId": "61023",
+          "labelText": "折页练习 / 铅笔与纸"
+        }
+      ],
+      "venue": {
+        "id": "61005",
+        "name": "折页展厅",
+        "city": "杭州",
+        "address": "季风巷",
+        "description": "",
+        "planWidthMm": 9000,
+        "planHeightMm": 6000,
+        "enabled": true,
+        "version": 0
+      },
+      "objects": [
+        {
+          "loanId": "61021",
+          "orderNo": "LN-cb14d8157e4f4d488195080174e5700c",
+          "title": "折页练习",
+          "code": "TX1503c454460",
+          "status": "APPROVED",
+          "conditionStatus": "NORMAL",
+          "widthMm": 250,
+          "heightMm": 330,
+          "displayMethod": "WALL",
+          "installed": false,
+          "inCustody": false,
+          "assigned": true,
+          "fitted": true,
+          "labeled": true,
+          "exhibitBooked": true,
+          "slotBooked": true,
+          "incidentOpen": false
+        },
+        {
+          "loanId": "61022",
+          "orderNo": "LN-57ddd7b8eb924ceead359728b8458d29",
+          "title": "折页练习",
+          "code": "TX1503c454461",
+          "status": "APPROVED",
+          "conditionStatus": "NORMAL",
+          "widthMm": 250,
+          "heightMm": 330,
+          "displayMethod": "WALL",
+          "installed": false,
+          "inCustody": false,
+          "assigned": true,
+          "fitted": true,
+          "labeled": true,
+          "exhibitBooked": true,
+          "slotBooked": true,
+          "incidentOpen": false
+        }
+      ],
+      "history": []
+    },
+    "expected": {
+      "layoutVersion": 1,
+      "items": [
+        {
+          "id": "35",
+          "loanId": "61021",
+          "slotId": "61022",
+          "labelText": "折页练习 / 铅笔与纸"
+        },
+        {
+          "id": "36",
+          "loanId": "61022",
+          "slotId": "61023",
+          "labelText": "折页练习 / 铅笔与纸"
+        }
+      ],
+      "venue": {
+        "id": "61005",
+        "name": "折页展厅",
+        "city": "杭州",
+        "address": "季风巷",
+        "description": "",
+        "planWidthMm": 9000,
+        "planHeightMm": 6000,
+        "enabled": true,
+        "version": 0
+      },
+      "objects": [
+        {
+          "loanId": "61021",
+          "orderNo": "LN-cb14d8157e4f4d488195080174e5700c",
+          "title": "折页练习",
+          "code": "TX1503c454460",
+          "status": "APPROVED",
+          "conditionStatus": "NORMAL",
+          "widthMm": 250,
+          "heightMm": 330,
+          "displayMethod": "WALL",
+          "installed": false,
+          "inCustody": false,
+          "assigned": true,
+          "fitted": true,
+          "labeled": true,
+          "exhibitBooked": true,
+          "slotBooked": true,
+          "incidentOpen": false
+        },
+        {
+          "loanId": "61022",
+          "orderNo": "LN-57ddd7b8eb924ceead359728b8458d29",
+          "title": "折页练习",
+          "code": "TX1503c454461",
+          "status": "APPROVED",
+          "conditionStatus": "NORMAL",
+          "widthMm": 250,
+          "heightMm": 330,
+          "displayMethod": "WALL",
+          "installed": false,
+          "inCustody": false,
+          "assigned": true,
+          "fitted": true,
+          "labeled": true,
+          "exhibitBooked": true,
+          "slotBooked": true,
+          "incidentOpen": false
+        }
+      ],
+      "history": []
+    },
+    "passed": true
+  }
+]

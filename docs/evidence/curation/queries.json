@@ -1,0 +1,5 @@
+{
+  "exhibition": "SELECT id,status,version FROM exhibition WHERE id=61005",
+  "loans": "SELECT id,status,version FROM loan_order WHERE exhibition_id=61005 ORDER BY id",
+  "logcount": "SELECT COUNT(*) FROM state_change_log WHERE loan_id IN (61021,61022) AND to_status='ON_DISPLAY'"
+}

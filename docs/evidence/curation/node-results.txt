@@ -1,0 +1,14 @@
+✔ 入场到归还不超过一年，校验顺序与跨年 (4.6666ms)
+✔ 先补封面，开放征集后才邀请 (1.2247ms)
+✔ 审批、展位、接收与异常按实际单据定位 (0.2226ms)
+✔ 开幕检查、日期与结束状态不可跳过 (0.2252ms)
+✔ 非策展人不显示发布、就绪、开展、结束等管理动作 (0.2699ms)
+✔ closing a page before its image arrives leaves the preview available (257.5771ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 454.7909

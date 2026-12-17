@@ -1,0 +1,26 @@
+{
+  "branch": "curation-studio-20261217",
+  "base": "0b78c1e67fe439ae0ad5295c47c41b52cfdb0edd",
+  "commit": "decda566a34c5f9981156c9f810e77063ca82d5d",
+  "tree": "42bc54e05c2d007fc8f161507864dcf36050ca76",
+  "changes": [
+    "README.md",
+    "frontend/src/components/ExhibitionDesk.vue",
+    "frontend/src/components/InventoryDesk.vue",
+    "frontend/src/components/InvitePrint.vue",
+    "frontend/src/components/ShowEditor.vue",
+    "frontend/src/components/ShowOverview.vue",
+    "frontend/src/curation.css",
+    "frontend/src/curation.js",
+    "frontend/src/main.js",
+    "frontend/src/views/Auth.vue",
+    "frontend/src/views/Guide.vue",
+    "frontend/src/views/Home.vue",
+    "frontend/src/views/Studio.vue",
+    "frontend/src/views/Workspace.vue",
+    "scripts/curation.test.mjs",
+    "scripts/demo-open.ps1",
+    "停止一日策展.cmd",
+    "启动一日策展.cmd"
+  ]
+}

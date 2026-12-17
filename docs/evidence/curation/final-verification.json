@@ -1,0 +1,145 @@
+{
+  "mysql": "8.0.45",
+  "seed": {
+    "artwork": 50,
+    "assistant_draft": 0,
+    "attachment": 117,
+    "display_slot": 130,
+    "exhibit": 70,
+    "exhibition": 16,
+    "exhibition_member": 16,
+    "handover_record": 38,
+    "incident": 13,
+    "incident_record": 49,
+    "layout_assignment": 33,
+    "loan_order": 70,
+    "processing_record": 223,
+    "resource_reservation": 1078,
+    "state_change_log": 422,
+    "sys_user": 12,
+    "user_permission_audit": 10,
+    "venue": 16
+  },
+  "foreign_keys": 56,
+  "indexes": 87,
+  "health": 200,
+  "doc": 200,
+  "operations": 68,
+  "paths": 55,
+  "openapi_matches": true,
+  "tests": {
+    "tests": 62,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "verified": "2026-12-17",
+  "source": "decda566a34c5f9981156c9f810e77063ca82d5d",
+  "java": "21.0.13.0.2",
+  "maven": "3.9.9",
+  "schema": [
+    "database/schema.sql",
+    "database/seed.sql"
+  ],
+  "seed_total": 2363,
+  "suites": [
+    {
+      "name": "cn.yiricezhan.AgentServiceTest",
+      "tests": "8",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "5.385"
+    },
+    {
+      "name": "cn.yiricezhan.ArtworkDeletionIntegrationTest",
+      "tests": "6",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "5.064"
+    },
+    {
+      "name": "cn.yiricezhan.AssistantIntegrationTest",
+      "tests": "12",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "2.29"
+    },
+    {
+      "name": "cn.yiricezhan.AuthInterceptorTest",
+      "tests": "4",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.011"
+    },
+    {
+      "name": "cn.yiricezhan.AuthServiceTest",
+      "tests": "4",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.827"
+    },
+    {
+      "name": "cn.yiricezhan.AuthValidationTest",
+      "tests": "2",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.207"
+    },
+    {
+      "name": "cn.yiricezhan.DiagnosticsTest",
+      "tests": "2",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "cn.yiricezhan.FileServiceTest",
+      "tests": "4",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.039"
+    },
+    {
+      "name": "cn.yiricezhan.HandoverDossierIntegrationTest",
+      "tests": "2",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.024"
+    },
+    {
+      "name": "cn.yiricezhan.JwtServiceTest",
+      "tests": "9",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.146"
+    },
+    {
+      "name": "cn.yiricezhan.MapperSyntaxTest",
+      "tests": "1",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.233"
+    },
+    {
+      "name": "cn.yiricezhan.UserServiceTest",
+      "tests": "8",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.019"
+    }
+  ],
+  "node_passes": 6,
+  "core_files_unchanged": 319
+}

@@ -1,0 +1,106 @@
+{
+  "totals": {
+    "tests": 62,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "suites": [
+    {
+      "name": "cn.yiricezhan.AgentServiceTest",
+      "tests": "8",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "8.036"
+    },
+    {
+      "name": "cn.yiricezhan.ArtworkDeletionIntegrationTest",
+      "tests": "6",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "10.292"
+    },
+    {
+      "name": "cn.yiricezhan.AssistantIntegrationTest",
+      "tests": "12",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "3.154"
+    },
+    {
+      "name": "cn.yiricezhan.AuthInterceptorTest",
+      "tests": "4",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.019"
+    },
+    {
+      "name": "cn.yiricezhan.AuthServiceTest",
+      "tests": "4",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.918"
+    },
+    {
+      "name": "cn.yiricezhan.AuthValidationTest",
+      "tests": "2",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.296"
+    },
+    {
+      "name": "cn.yiricezhan.DiagnosticsTest",
+      "tests": "2",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "cn.yiricezhan.FileServiceTest",
+      "tests": "4",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.04"
+    },
+    {
+      "name": "cn.yiricezhan.HandoverDossierIntegrationTest",
+      "tests": "2",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.024"
+    },
+    {
+      "name": "cn.yiricezhan.JwtServiceTest",
+      "tests": "9",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.183"
+    },
+    {
+      "name": "cn.yiricezhan.MapperSyntaxTest",
+      "tests": "1",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.296"
+    },
+    {
+      "name": "cn.yiricezhan.UserServiceTest",
+      "tests": "8",
+      "skipped": "0",
+      "errors": "0",
+      "failures": "0",
+      "time": "0.029"
+    }
+  ]
+}

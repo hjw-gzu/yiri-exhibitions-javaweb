@@ -181,7 +181,7 @@
       "logs": 2
     },
     "reject-result": {
-      "date": "2026-12-16T10:16:12.405Z",
+      "date": "2026-12-16T12:45:23.669Z",
       "method": "POST",
       "action": "START",
       "path": "/api/exhibitions/61006/transitions",
@@ -190,7 +190,7 @@
       "message": "服务暂不可用，请稍后重试"
     },
     "success-result": {
-      "date": "2026-12-16T10:17:54.568Z",
+      "date": "2026-12-16T12:45:55.414Z",
       "method": "POST",
       "action": "START",
       "path": "/api/exhibitions/61006/transitions",

@@ -1,0 +1,26 @@
+{
+  "shows": [
+    "61005",
+    "61006"
+  ],
+  "loans": [
+    "61021",
+    "61022",
+    "61023"
+  ],
+  "slot": "61021",
+  "competition": [
+    {
+      "http": 409,
+      "code": "RESOURCE_CONFLICT"
+    },
+    {
+      "http": 200,
+      "code": "OK"
+    }
+  ],
+  "layouts": [
+    0,
+    1
+  ]
+}

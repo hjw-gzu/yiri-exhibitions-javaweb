@@ -1,0 +1,7 @@
+一日策展 · 策展室版  2026-12-17
+源码分支  https://github.com/hjw-gzu/yiri-exhibitions-javaweb/tree/curation-studio-20261217
+应用源码基线  decda566a34c5f9981156c9f810e77063ca82d5d
+终版标签  https://github.com/hjw-gzu/yiri-exhibitions-javaweb/tree/v1.3.0-final-20261217
+交付人  黄静雯
+Git 标签包含源码、数据库、测试和展示材料。完整 ZIP 另含前端构建结果及可执行 JAR。核对记录见 docs/终版技术核对.md。
+Java 归档 SHA-256  157a7691d1a84b1ab852103d7127666550b7f7e9b07478ea7e8d49288c6be4e4

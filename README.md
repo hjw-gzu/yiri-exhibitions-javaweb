@@ -1,12 +1,16 @@
 # 一日策展
 
-## 从首页开始策展
+[终版标签 v1.3.0-final-20261217](https://github.com/hjw-gzu/yiri-exhibitions-javaweb/tree/v1.3.0-final-20261217) · [后端技术核对](docs/终版技术核对.md) · [课堂演示与时间点](docs/版本与视频.md) · [课程报告](课程设计报告.pdf) · [答辩 PPT](项目演示.pptx)
 
-本分支提供分步建展、筹备进度、征集邀请函和按借展单定位布展。首页选择「我要策展」，使用策展人身份进入「我的策展室」。普通作品提供者可在参展台登记作品与实物，申请参加已开放的展览。
+软工2401班 · 黄静雯 · Java Web 后端开发技术个人课程设计。
 
-前端从 frontend 目录执行 npm ci 和 npm run build 后，可在项目根目录运行 node --test scripts/curation.test.mjs scripts/preview-local.test.cjs。Windows 的本机启动入口需要预先配置路径，换电脑请先按下方说明准备 MySQL 和运行环境。此分支更新程序源码，仓库中的原答辩材料保留作历史版本。
+面向书店、画廊和社区文化空间的微展览协作平台。作品资料与实体展品分别建模，通过四个角色完成征集、审批、二维布展、入场接收、安装、开幕、异常复核和物主签收。小一策展助手支持根据已批准作品生成介绍和展签，经人工编辑确认后保存。
 
-在书店、画廊和社区空间中组织一场微展览。作品提供者提交借展申请，策展人审批并安排展位，现场工作人员接收实物、布展和处理异常，物主确认签收后完成归还。
+## 先从「我要策展」开始
+
+使用策展人账号登录，进入「我的策展室」选择「新建展览」。依次定主题、排展期、看预览。保存后分派现场成员并开放征集。展览目录按名称、地点和阶段筛选，选中展览后可按提示继续审批、定位展位或处理异常。
+
+[现场验收指南](最终验收指南.md) · [提交前自查](docs/提交前自查.md) · [实测证据](docs/evidence/curation/README.md) · [应用源码基线](https://github.com/hjw-gzu/yiri-exhibitions-javaweb/tree/curation-studio-20261217)
 
 ## 小一问答与看展路线 · 2026 年 12 月 17 日
 
@@ -15,19 +19,17 @@
 - [交互方式、权限和后端实现](docs/小一Agent.md) · [问答测试集合](docs/api-test/20261217/agent.postman_collection.json)
 - [后端与数据库测试](docs/api-test/20261217/java-tests.json) · [角色与单据归属核验](docs/api-test/20261217/role-checks.json) · [浏览器实测](docs/api-test/20261217/browser-checks.json)
 
-## 2026 年 12 月 16 日版本记录
+本包包含可运行的前后端、源代码、数据库脚本和技术资料。沿用 12 月 16 日课程版的数据库结构，已有数据库无需重新导入。本包同时提供 149 页报告、28 页演示文稿、4 分 30 秒运行演示、2 分钟课堂演示和后端讲解。三段视频的章节与实测请求见[观看顺序](docs/版本与视频.md)。
 
-本版更新 Vue 前端和操作反馈，沿用原有 Java 接口、权限规则和数据库结构。首页展示六组馆藏主题，工作台可按借展状态筛选。三维助理小一可以从已批准作品起草介绍和展签，由策展人编辑后采用。
+## 核验入口
 
-- [前端及业务复测记录](docs/api-test/20261216/ui.json)覆盖五种屏幕宽度、借展归还、越权查询、并发保存与开幕事务回滚。
-- [接口契约](docs/api-doc/openapi-current.json) · [接口说明](docs/api-doc/api-design.md) · [测试集合与后端核验记录](docs/api-test/20261215/README.md)
-- [数据库结构](database/schema.sql) · [示例数据](database/seed.sql) · [本地启动说明](docs/local-startup.md)
-
-仓库内原有课程附件保留历史版本。新版报告、答辩文稿、配音视频与可直接运行的构建成品随课程压缩包交付。GitHub 源码需先执行下文的构建步骤。
+- [12 月 15 日构建、接口和操作记录](docs/api-test/20261215/README.md) · [版本核对](docs/提交前自查.md)
+- [课程要求与源码](docs/逐条验收.md) · [从零完成一次策展](docs/从零完成一次策展.md)
+- [OpenAPI](docs/api-doc/openapi-current.json) · [接口参数与错误码](docs/api-doc/api-design.md) · [数据库设计与 ER 图](docs/database-design.md)
 
 ## 技术与数据
 
-后端采用 Java 21、Spring Boot 3.x、Maven、MyBatis-Plus、MySQL 8、jjwt、BCrypt 和 Knife4j。Controller、Service、Mapper分层，使用Entity、DTO、VO和统一Result。前端使用 Vue 3、Vue Router 和 Vite，在雾蓝和米白底上使用黑色轮廓，主操作以奶油黄突出显示。页面支持键盘操作和减少动态效果设置。Three.js形象、DeepSeek和高级动效属于扩展功能。
+后端采用 Java 21、Spring Boot 3.x、Maven、MyBatis-Plus、MySQL 8、jjwt、BCrypt 和 Knife4j。Controller、Service、Mapper分层，使用Entity、DTO、VO和统一Result。前端采用Vue 3与Vue Router，以雾蓝和米白为底，用黑色轮廓区分操作区域，奶油黄标记主要操作。Three.js形象、DeepSeek和高级动效属于扩展功能。
 
 数据库18张表、2363条初始记录、56个外键、87个非主键索引。17张主要业务及审计表各不少于10条；助手请求历史表由实际使用产生，初始为空。68 个 REST 操作包括 60 个核心操作、6 个策展草稿操作和 2 个对话操作。正常借展有七个状态，包含损伤复核分支、逐日资源占用、布局版本检查和多表事务。
 
@@ -35,7 +37,7 @@
 
 ## 本机访问
 
-已具备演示配置的电脑可双击根目录 `启动一日策展.cmd`，启动成功后打开[页面](http://127.0.0.1:18096/)和[Knife4j](http://127.0.0.1:18098/doc.html)。使用期间保留启动窗口；结束时双击 `停止一日策展.cmd`。[本机启动说明](docs/local-demo-launcher.md)解释现有数据库和配置的保存位置。
+使用已配好数据库的本机启动脚本，访问 [一日策展](http://127.0.0.1:18096/?v=curation-1217) 或 [Knife4j](http://127.0.0.1:18098/doc.html)。显示“已就绪”后可关闭启动窗口。重启电脑后需再次双击启动脚本。启动配置与服务密钥仅保存在本机。首次换电脑运行请按下一节配置。
 
 演示账号：`demo_provider`、`demo_curator`、`demo_staff`、`demo_admin`，本地演示口令均为 `Cezhan2026!`。账号分别对应提供者、策展人、工作人员和管理员。
 
@@ -51,7 +53,7 @@ $env:SPRING_PROFILES_ACTIVE="dev"
 java -jar backend/target/exhibition-backend-1.0.0.jar
 ```
 
-保持后端运行，另开终端执行 `node scripts/preview-local.cjs`，访问 `http://127.0.0.1:5173/`。课程压缩包带有 JAR 和前端成品。使用 GitHub 源码时应先完成下方构建步骤，再运行上述启动命令。
+保持后端运行，另开终端执行 `node scripts/preview-local.cjs`，访问 `http://127.0.0.1:5173/`。完整ZIP带有JAR和前端成品，预览脚本只使用Node.js内置模块。GitHub源码仓库需先构建：
 
 ```powershell
 # 在 backend 目录
@@ -77,3 +79,4 @@ npm run build
 
 不同测试组的覆盖范围有交叉。Dockerfile、Compose、持久卷与健康探针配置随附，Docker 运行及公网部署未在本轮验证。[部署说明](docs/deployment.md)
 
+[个人贡献](docs/contribution-table.md) · [AI 使用说明](docs/ai-usage-statement.md)
