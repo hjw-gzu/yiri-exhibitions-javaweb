@@ -23,6 +23,7 @@ import './poster.css';
 import './gallery.css';
 import './desks.css';
 import './agent.css';
+import './curation.css';
 import { reveal } from './reveal';
 import { installMotion } from './motion';
 

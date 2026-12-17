@@ -3,16 +3,11 @@ import { computed, ref } from 'vue';
 import { statuses } from '../api';
 const props = defineProps({ show: Object, ready: Object, states: Object, operations: Object });
 const expanded = ref(false);
-const phases = ['DRAFT', 'COLLECTING', 'READY', 'ON_DISPLAY', 'DISMANTLING', 'ENDED'];
-const phaseIndex = computed(() => phases.indexOf(props.show.status));
 const visibleBlockers = computed(() => expanded.value ? props.ready?.blockers : props.ready?.blockers.slice(0, 4));
 const preparation = computed(() => ['COLLECTING', 'READY'].includes(props.show.status));
 const breakdown = computed(() => (props.states?.states || []).filter((s) => s.count > 0));
 </script>
 <template>
-  <ol v-if="phaseIndex >= 0" class="show-stages" aria-label="展览阶段">
-    <li v-for="(phase, i) in phases" :key="phase" :class="{ complete: i < phaseIndex, current: i === phaseIndex }" :aria-current="i === phaseIndex ? 'step' : undefined"><span class="phase-node" aria-hidden="true"></span><span>{{ statuses[phase] }}</span></li>
-  </ol>
   <div class="show-analysis">
   <section v-if="operations" class="show-overview">
     <div class="section-rule">
@@ -48,7 +43,7 @@ const breakdown = computed(() => (props.states?.states || []).filter((s) => s.co
       </ul>
     </details>
   </section>
-  <section v-if="ready && preparation" class="readiness-panel">
+  <section v-if="ready && preparation" class="readiness-panel" tabindex="-1">
     <header class="section-rule">
       <h3>开幕准备</h3>
       <span :class="ready.ready ? 'ok-tone' : 'warn-tone'">

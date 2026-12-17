@@ -1,9 +1,17 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, nextTick } from 'vue';
 import { auth } from '../api';
 import { read, readPage, upload, change, useOperation } from '../studio';
 import PageControls from './PageControls.vue';
-import IllustratedAction from './IllustratedAction.vue';
+const panel=ref(null);
+defineExpose({begin,canCreate:computed(()=>!busy.value && !mode.value)});
+function focusPanel(){
+ nextTick(()=>{
+   const formPanel=panel.value?.querySelector('.inventory-form');
+   (formPanel || panel.value)?.scrollIntoView({block:'start'});
+   formPanel?.querySelector('input:not([type=checkbox])')?.focus({preventScroll:true});
+ })
+}
 const parentPage = ref(null), childPage = ref(null), keyword = ref(''), selectedParent = ref(null);
 const admin = computed(() => auth.user.role === 'ADMIN');
 const parents = ref([]),
@@ -69,6 +77,7 @@ async function selectParent(row) {
 onMounted(() => execute(refresh));
 function begin(type, row) {
   mode.value = type;
+  focusPanel();
   image.value = null;
   form.value = row
     ? { ...row }
@@ -158,6 +167,7 @@ function persist() {
     mode.value = '';
     await refresh();
     message.value = '已保存';
+    focusPanel();
   });
 }
 </script>
@@ -167,7 +177,6 @@ function persist() {
       <div class="desk-heading">
         <h2>{{ admin ? '场地目录' : '我的作品' }}</h2>
       </div>
-      <IllustratedAction compact label="＋ 新增" :description="admin ? '登记空间与场地尺寸' : '录入作品并上传图片'" :image="admin ? '/art/city-scenes/cafe.jpg' : '/art/city-scenes/window.jpg'" :disabled="busy" @click="begin('parent')" />
       <form class="desk-search-form" @submit.prevent="execute(() => showPage(1))">
         <input v-model="keyword" :aria-label="admin ? '查找场地' : '查找作品'" placeholder="输入名称查找" maxlength="160" />
         <button :disabled="busy">查找</button>
@@ -179,7 +188,7 @@ function persist() {
         :aria-current="String(p.id) === String(selected)"
         @click="
           execute(async () => {
-            await selectParent(p);
+            await selectParent(p); if (matchMedia('(max-width: 820px)').matches) focusPanel();
           })
         "
       >
@@ -189,7 +198,14 @@ function persist() {
       <p v-if="!parents.length && !busy">{{ keyword ? '没有匹配记录，请修改关键词。' : '暂无记录，可在此新增。' }}</p>
       <PageControls :data="parentPage" :busy="busy" label="目录分页" @page="n => execute(() => showPage(n))" />
     </aside>
-    <section class="desk-paper">
+    <section class="desk-paper" ref="panel">
+      <div class="cue-band" v-if="!admin && !mode && parent">
+        <div><h3>{{childPage?.total ? '选择一场正在征集的展览' : '登记这件作品的实物'}}</h3>
+        <p>{{childPage?.total ? '申请时按实物编号选择，提交后可在借展档案跟进。' : '登记实物编号、尺寸和展示方式后，才能申请参展。'}}</p></div>
+        <RouterLink v-if="childPage?.total" class="print-btn" to="/studio?tab=shows&collect=1">去选展览 →</RouterLink>
+        <button v-else class="print-btn" @click="begin('child')">登记实物 →</button>
+      </div>
+      <p v-if="!admin && !parent && !mode && !busy && !keyword">先点「新增作品」，填写作品名称与作者，再登记实物。</p>
       <div v-if="parent" class="desk-heading">
         <h2>{{ parent.name || parent.title }}</h2>
         <div class="inventory-actions">
@@ -233,7 +249,7 @@ function persist() {
         </div>
       </div>
       <PageControls v-if="childPage" :data="childPage" :busy="busy" label="实物分页" @page="n => execute(() => loadChildren(n))" />
-      <form v-if="mode" class="desk-form" @submit.prevent="persist">
+      <form v-if="mode" class="desk-form inventory-form" @submit.prevent="persist">
         <h3>
           {{
             mode === 'condition'

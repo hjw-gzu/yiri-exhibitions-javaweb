@@ -19,7 +19,7 @@ const filters = computed(() => readLoanFilters(route.query));
 const draft = reactive(readLoanFilters(route.query));
 const role = computed(() => auth.user?.role);
 const entry = computed(() => ({
-  CURATOR: ['筹备我的展览', '创建展览、安排成员，逐项核对开幕准备', '/studio?tab=shows'],
+  CURATOR: ['我要策展', '新建展览，或接着上次的进度办展', '/studio?start=1'],
   PROVIDER: ['整理我的作品', '登记作品与实物，再选择一场展览参加', '/studio?tab=inventory'],
   STAFF: ['处理现场任务', '查看接收、安装、异常与归还交接', '/studio?tab=shows'],
   ADMIN: ['管理合作场地', '维护空间、展位与可用尺寸', '/studio?tab=inventory'],
@@ -133,7 +133,7 @@ onBeforeUnmount(() => controllers.forEach((controller) => controller.abort()));
         </div>
       </div>
       <nav aria-label="工作台导航">
-        <RouterLink class="desk-entry" to="/studio">展览协作 ↗</RouterLink>
+        <RouterLink class="desk-entry" to="/studio">{{ {CURATOR:'我要策展', PROVIDER:'我要参展',STAFF:'现场执行',ADMIN:'场地管理'}[role] || '展览协作' }} ↗</RouterLink>
         <button :class="{ selected: tab === 'overview' }" :aria-current="tab === 'overview' ? 'page' : undefined" @click="switchTab('overview')">
           <span aria-hidden="true">◫</span>
           工作概览

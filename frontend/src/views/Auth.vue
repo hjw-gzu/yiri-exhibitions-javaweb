@@ -62,7 +62,7 @@ async function submit() {
           password: form.value.password,
         },
       });
-      await router.replace('/login');
+      await router.replace({path:'/login',query:{redirect:route.query.redirect}});
       notice.value = '注册成功，你已成为作品提供者。请登录进入工作台。';
     } else {
       const data = await request('/auth/login', {
@@ -103,11 +103,13 @@ async function submit() {
       <span class="auth-art-credit">原创城市插画</span>
     </section>
     <section class="auth-form-panel">
-      <h2>{{ registering ? '你好，新的相遇。' : '欢迎回到一日。' }}</h2>
+      <h2>{{ registering ? '你好，新的相遇。' : route.query.redirect === '/studio?start=1' ? '登录，开始策展' : '欢迎回到一日。' }}</h2>
       <p class="auth-subtitle">
         {{
           registering
             ? '创建作品提供者账号，让下一场展览从这里开始。'
+            : route.query.redirect === '/studio?start=1'
+            ? '策展人可新建展览。新注册用户可作为作品提供者申请参展，策展权限由管理员分配。'
             : '登录你的账号，继续照顾作品的每一程。'
         }}
       </p>
@@ -184,7 +186,7 @@ async function submit() {
       </form>
       <p class="auth-switch">
         {{ registering ? '已经有账号？' : '第一次来到一日？' }}
-        <RouterLink :to="registering ? '/login' : '/register'">
+        <RouterLink :to="{path:registering ? '/login' : '/register',query:{redirect:route.query.redirect}}">
           {{ registering ? '登录' : '创建账号' }} ↗
         </RouterLink>
       </p>

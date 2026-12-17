@@ -1,6 +1,6 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
-import { request, statuses, dateRange } from '../api';
+import { auth, request, statuses, dateRange } from '../api';
 import ArtImage from '../components/ArtImage.vue';
 import AsyncState from '../components/AsyncState.vue';
 import ExhibitionFolio from '../components/ExhibitionFolio.vue';
@@ -83,8 +83,9 @@ onBeforeUnmount(() => controller?.abort());
           <path d="M4 73C41 91 98 32 62 29C34 26 56 112 144 12M110 21L145 10 141 44" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"/>
         </svg>
         <div class="cover-actions">
-          <RouterLink class="btn" to="/#exhibitions">展览目录 <span aria-hidden="true">↗</span></RouterLink>
-          <RouterLink v-if="featured.length > 2" class="text-link" to="/#exhibition-promenade">翻阅长卷 <span aria-hidden="true">↓</span></RouterLink>
+          <RouterLink class="btn launch-project" to="/studio?start=1">{{ {PROVIDER:'我要参展',STAFF:'现场执行',ADMIN:'场地管理'}[auth.user?.role] || '我要策展' }} <span aria-hidden="true">↗</span></RouterLink>
+          <RouterLink class="text-link" to="/#exhibitions">展览目录 <span aria-hidden="true">↗</span></RouterLink>
+          <RouterLink v-if="featured.length > 2" class="text-link promenade-shortcut" to="/#exhibition-promenade">翻阅长卷 <span aria-hidden="true">↓</span></RouterLink>
         </div>
         <div ref="assistantMount" class="editor-assistant-slot"></div>
       </div>

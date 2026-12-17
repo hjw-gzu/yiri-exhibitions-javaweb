@@ -7,6 +7,6 @@ if not exist "%YIRI_PWSH%" (
   pause
   exit /b 1
 )
-"%YIRI_PWSH%" -NoProfile -File "%~dp0scripts\demo-control.ps1" -Action Start
+"%YIRI_PWSH%" -NoProfile -File "%~dp0scripts\demo-open.ps1" -Action Start
 if errorlevel 1 pause
 endlocal
